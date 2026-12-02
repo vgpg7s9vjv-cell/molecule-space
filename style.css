@@ -1,7 +1,8 @@
 * {
   box-sizing: border-box;
   scrollbar-width: none;
-  }
+
+}
 
 :root {
   --radius-large: 28px;
@@ -30,15 +31,16 @@ body {
      }
 
 button {
-  font: inherit;  
+  font: inherit;
   outline: none;
-  border: none; 
-  border-radius: 16px;  
+  border: none;
+  border-radius: 16px;
   padding: 5px 15px;
   font-size: 16px;
   cursor: pointer;
   transition: all 0.4s ease-in-out;
-       }
+
+}
 
 button:hover {
   transform: translateY(-1px);
@@ -93,19 +95,15 @@ button:hover {
 
 .home-glow {
   position: absolute;
-  animation: pulse 1s linear infinite;
-
   width: 430px;
   height: 430px;
-
   border-radius: 77%;
-
-  filter: blur(30px);
-
+  filter: blur(20px) !important;
   pointer-events: none;
+  opacity: 0.35;
+  animation: fire-breathing 1.6s infinite alternate;
 
-  opacity: 0.65;
-            }
+}
 
 /*-пульсация шариков ⬇️ -*/
 
@@ -118,7 +116,8 @@ button:hover {
 .glow-one {
   top: -100px;
   left: -78px;
-  background: var(--accent-soft);
+  background: var(--accent);
+
 }
 
 /*-нижний шарик ⬇️ -*/
@@ -126,7 +125,8 @@ button:hover {
 .glow-two {
   right: -78px;
   top: 58%;
-  background: var(--line);
+  background: var(--accent-strong);
+
 }
 
 /* ==================================================
@@ -2411,7 +2411,6 @@ pointer-events: none;
 
 /* Закрепленные Табы сверху */
 .sections-list {
-
   background: var(--line);
   margin: 0 24px 16px 24px;
   padding: 4px;
@@ -2424,6 +2423,7 @@ pointer-events: none;
   margin-right: 8px !important;
   margin-left: 8px !important;
   width: 336px !important;
+
 }
 
 .section-tab {
@@ -2454,15 +2454,15 @@ pointer-events: none;
 
 /* Скользящая подложка под активный таб */
 .tab-indicator {
-position: absolute;
-z-index: 1;
-transition: transform 0.4s cubic-bezier(0.92, 0.03, 0.12, 0.99);
-box-shadow: inset 0 0 0 1px #ffffff08,inset 2px 1px 0 -1px #ffffff45,inset -1.5px -1px 0 -1px #ffffff3d,inset -2px -6px 1px -5px #ffffff2e,inset -1px 2px 3px -1px #0006,inset 0 -4px 1px -2px #0003,0 3px 6px #00000029;
-background-color: var(--tab-bg);
-width: calc(100% / 4 + 5px);
-top: 2px;
-bottom: 2px;
-border-radius: 80px;
+  position: absolute;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.92, 0.03, 0.12, 0.99);
+  box-shadow: inset 0 0 0 1px #ffffff08,inset 2px 1px 0 -1px #ffffff45,inset -1.5px -1px 0 -1px #ffffff3d,inset -2px -6px 1px -5px #ffffff2e,inset -1px 2px 3px -1px #0006,inset 0 -4px 1px -2px #0003,0 3px 6px #00000029;
+  width: calc(100% / 4 + 10.5px);
+  top: 2px;
+  bottom: 2px;
+  border-radius: 80px;
+
 }
 
 /* Контейнер страниц со свайпом */
@@ -2568,28 +2568,31 @@ overflow: hidden;
 }
 
 .water-glass-btn {
-flex: 1 1 0;
-max-width: 52px;
-min-width: 0;
-height: 44px;
-border-radius: 8px;
-background: var(--tab-bg);
-box-shadow: inset 0 0 0 1px #ffffff08,inset 2px 1px 0 -1px #ffffff45,inset -1.5px -1px 0 -1px #ffffff3d,inset -2px -6px 1px -5px #ffffff2e,inset -1px 2px 3px -1px #0006,inset 0 -4px 1px -2px #0003,0 3px 6px #00000029;
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-color: var(--bg);
-padding: 0;
-transition: border-color .2s ease,background-color .2s ease,color .2s ease,transform .18s cubic-bezier(.22,.61,.36,1);
-appearance: none;
--webkit-tap-highlight-color: transparent;
-touch-action: manipulation;
-outline: none;
+  flex: 1 1 0;
+  max-width: 52px;
+  min-width: 0;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--tab-bg);
+  box-shadow: inset 0 0 0 1px #ffffff08,inset 2px 1px 0 -1px #ffffff45,inset -1.5px -1px 0 -1px #ffffff3d,inset -2px -6px 1px -5px #ffffff2e,inset -1px 2px 3px -1px #0006,inset 0 -4px 1px -2px #0003,0 3px 6px #00000029;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--bg);
+  padding: 0;
+  transition: border-color .2s ease,background-color .2s ease,color .2s ease,transform .18s cubic-bezier(.22,.61,.36,1);
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  outline: none;
+
 }
 
 .water-glass-btn.filled {
-background: var(--muted-light);
+  background: var(--accent-strong);
+  color: var(--input);
+
 }
 
 .lucide.lucide-glass-water {
@@ -2608,9 +2611,10 @@ background: var(--muted-light);
 .water-progress-track {
   width: 100%;
   height: 8px;
-  background: #dbeafe;
+  background: var(--line);
   border-radius: 4px;
   overflow: hidden;
+
 }
 
 .water-progress-text {
@@ -3097,18 +3101,18 @@ color: var(--button-text);
   flex: 0 0 38px;
   height: 38px;
   color: var(--card-light);
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 700;
   margin-right: 0px !important;
   border-radius: 40px;
   background: var(--line);
+
 }
 .section-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 18px 18px;
   background: var(--line-light);
   color: var(--text);
   text-align: left;
@@ -3116,6 +3120,8 @@ color: var(--button-text);
   border: 1px var(--line);
   border-radius: 29px;
   margin-bottom: 12px;
+  font-size: 10px;
+
 }
 .section-card-description {
   margin: 8px 0 0;
@@ -3124,18 +3130,13 @@ color: var(--button-text);
   line-height: 1.45;
 
 }
-.section-arrow {
-  flex: 0 0 auto;
-  margin-left: 15px;
-  color: var(--muted);
-  font-size: 20px;
-
-}
+.section-arrow {}
 .section-list {
-  display: flex;
+  display: grid;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   margin-top: 12px;
+  grid-template-columns: repeat(2, 0fr);
 
 }
 .stat-card-v2 {
@@ -3589,8 +3590,7 @@ input[type="radio"] {
   font-size: 16px;
   cursor: pointer;
   transition: all 0.4s ease-in-out;
-  background: var(--tab-bg);
-  box-shadow: var(--tab-shadow);
+  background: none;
   padding: 7px 10px !important;
 
 }
