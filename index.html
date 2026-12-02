@@ -473,7 +473,24 @@ margin: 8px auto 28px;
   <div class="screens-container" id="screensContainer">
     <!-- Экран 1: Главная -->
   <div class="screen-page">
+
+      <button class="diary-quick-card" id="quickDiaryButton" type="button">
+        <span class="diary-quick-icon">✎</span>
+        <span class="diary-quick-content">
+                <strong>добавить запись в дневник</strong>
+                <small>быстрая запись о том, как ты себя чувствуешь</small>
+        </span>
+        <span class="diary-quick-arrow">›</span>
+        </button>
       
+        <button class="tracker-card" data-section="tools" type="button">
+        <span class="tracker-icon">⌁</span>
+        <span class="tracker-card-content">
+                <strong>калькуляторы</strong>
+                <small>узнай свои ИМТ и дефицит калорий</small>
+        </span>
+        </button>
+    
 <div class="card-base water-card" style="opacity: 1; transform: none;">
   <div class="water-top">
     <div class="water-left">
@@ -630,24 +647,6 @@ margin: 8px auto 28px;
   // На случай, если скрипт подключен в самом низу body и DOM уже готов:
   updateWaterUI();
 </script>
-
-    
-      <button class="diary-quick-card" id="quickDiaryButton" type="button">
-        <span class="diary-quick-icon">✎</span>
-        <span class="diary-quick-content">
-                <strong>добавить запись в дневник</strong>
-                <small>быстрая запись о том, как ты себя чувствуешь</small>
-        </span>
-        <span class="diary-quick-arrow">›</span>
-        </button>
-      
-        <button class="tracker-card" data-section="tools" type="button">
-        <span class="tracker-icon">⌁</span>
-        <span class="tracker-card-content">
-                <strong>калькуляторы</strong>
-                <small>узнай свои ИМТ и дефицит калорий</small>
-        </span>
-        </button>
       
   <div class="home-trackers">
         <button class="tracker-card supplements-tracker-card active" id="supplementsTrackerButton" type="button">
@@ -725,7 +724,6 @@ margin: 8px auto 28px;
     <span-measurements>Жир, %</span-measurements>
     <input type="text" inputmode="decimal" placeholder="с весов" data-prop="fat">
   </label>
-  <p class="measurements-fat-note">Если весы показывают процент жира — впиши его. Оставь пустым и мы посчитаем сами по шее, талии и росту</p>
   
   <div class="wv2-form-buttons">
     <button class="wv2-btn-save" id="wv2-measurements-save" disabled>Сохранить</button>
