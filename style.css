@@ -3101,7 +3101,7 @@ color: var(--button-text);
   flex: 0 0 38px;
   height: 38px;
   color: var(--card-light);
-  font-size: 12px;
+  /* font-size: 12px; */
   font-weight: 700;
   margin-right: 0px !important;
   border-radius: 40px;
@@ -3114,8 +3114,8 @@ color: var(--button-text);
   justify-content: space-between;
   width: 100%;
   background: var(--line-light);
-  color: var(--text);
-  text-align: left;
+  /* color: var(--text); */
+  /* text-align: left; */
   cursor: pointer;
   border: 1px var(--line);
   border-radius: 29px;
@@ -3136,7 +3136,7 @@ color: var(--button-text);
   flex-direction: column;
   gap: 6px;
   margin-top: 12px;
-  grid-template-columns: repeat(2, 0fr);
+  grid-template-columns: repeat(2, 2fr);
 
 }
 .stat-card-v2 {
