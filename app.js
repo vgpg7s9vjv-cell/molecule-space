@@ -422,18 +422,18 @@ content:`
           эффектов всегда совпадают</b>
           </div>
 
-          <img src="./images/upackovki.jpg"
-          alt="upackovki" 
+          <img src="./images/welcome.jpg"
+          alt="welcome" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
 
-<h3>⟣Сухость во рту⟢</h3>
+<h3>⟣Жажда⟢</h3>
           <p>
           Кофеин/экстракт кофе в составе большинства БАДов вытягивает воду из всего организма
           </p>
           
-          <img src="./images/waterbottles.JPG"
-          alt="upackovki" 
+          <img src="./images/бутылки воды.JPG"
+          alt="жажда" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0.px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -446,7 +446,7 @@ content:`
           Именно поэтому мы рекомендуем пить БАДы для похудения не позднее, чем за 7-8 часов
           до сна
           </p>
-          <img src="./images/IMG_6237.jpg"
+          <img src="./images/бессонница.jpg"
           alt="бессонница" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -456,7 +456,7 @@ content:`
           Кофеин вызывает повышение норадреналина в крови, который запускает симпатичесую систему "бей или беги"
           и повышает "стрессовое" потоотделение, которое еще называют "холодный пот"
           </p>
-          <img src="./images/IMG_6238.JPG"
+          <img src="./images/потливость.JPG"
           alt="пот" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -466,8 +466,8 @@ content:`
           По той же причине кофеин выбрасывает в кровь норадреналин и кортизол, которые запускают
           симпатическую систему "выживания", а она в свою очередь увеличивает частоту сердечных сокращений
           </p>
-          <img src="./images/IMG_6240.JPG"
-          alt="сердешко" 
+          <img src="./images/кардио экран.JPG"
+          alt="кардио экран" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -479,7 +479,7 @@ content:`
           <p>
           В тяжелых случаях может вызывать тремор и судороги конечностей, кратковременное онемение языка
           </p>
-          <img src="./images/IMG_6241.JPG"
+          <img src="./images/обморок.JPG"
           alt="обморок" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -492,7 +492,7 @@ content:`
           <p>
           Обезвоживание приводит к замедлению работы перистальтики и застою содержимого кишечного тракта
           </p>
-          <img src="./images/IMG_6243.jpg"
+          <img src="./images/запор.jpg"
           alt="запор" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -502,8 +502,8 @@ content:`
           Могут быть вызваны некоторыми вышеперечисленными факторами, например, бессонницей
           или слишком высоким дефицитом калорий/голодания
           </p>
-          <img src="./images/IMG_6242.jpg"
-          alt="память" 
+          <img src="./images/забывчивость.jpg"
+          alt="забывчивость" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -513,8 +513,8 @@ content:`
 heading: "Общие противопоказания",
 content:`          
 <h2>➀ Нарушения сердечно-сосудистой системы</h2>
-          <img src="./images/IMG_6246.jpg"
-          alt="сердечко" 
+          <img src="./images/фанендоскоп.jpg"
+          alt="фанендоскоп" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -544,7 +544,7 @@ content:`
           <br>
 
 <h2>➁ Нарушения эндокринной системы</h2>
-          <img src="./images/IMG_6247.jpg"
+          <img src="./images/скальпель.jpg"
           alt="скальпель" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -569,7 +569,7 @@ content:`
           <br>
 
 <h2>➂ Нарушение работы печени и почек</h2>
-          <img src="./images/IMG_6248.jpg"
+          <img src="./images/руки.jpg"
           alt="руки" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -594,7 +594,7 @@ content:`
           <br>
 
 <h2>➃ Общие нарушения организма</h2>
-          <img src="./images/IMG_6249.JPG"
+          <img src="./images/лаборатория.JPG"
           alt="лаборатория" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -662,8 +662,8 @@ content:`
           А чтобы сдвинуться с мертвой точки, нужно изменить привычную нагрузку, рацион или режим отдыха
           </p>
           
-          <img src="./images/IMG_6250.jpg"
-          alt="пробирки" 
+          <img src="./images/ano2.jpg"
+          alt="ano2" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -787,6 +787,11 @@ content:`
           ⚠ Такие проблемы БАДы <b>НЕ решают</b>, с этим работают квалифицированные специалисты
           </p>
           </div>
+
+          <img src="./images/ano2.jpg"
+          alt="ano2" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `  
         },
 
@@ -918,7 +923,7 @@ content:`
           </p>
           
           <img src="./images/medical.JPG"
-          alt="upackovki" 
+          alt="ЗАМЕНИТЬ ФОТО" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -985,8 +990,8 @@ content:`
           и производилась Молекула в 2018-2019 годах <i>(очень сомнительно)</i>
           </p>
           
-          <img src="./images/memsiba.jpg"
-          alt="upackovki" 
+          <img src="./images/сибутрамин мем.jpg"
+          alt="мем сибутрамин" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -1047,8 +1052,8 @@ content:`
 
 <h2>🧪 Теперь перейдем к Молекуле</h2>
 
-          <img src="./images/mlk-blue2.jpg"
-          alt="upackovki" 
+          <img src="./images/коробочки плюс.jpg"
+          alt="коробочки" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -1178,8 +1183,8 @@ content:`
           ⋆ Затем, чтобы быть перед нашими покупателями честными
           </p2>
           
-          <img src="./images/arttmolecule3.jpg"
-          alt="logomolecule" 
+          <img src="./images/логотип.jpg"
+          alt="логотип" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
