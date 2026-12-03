@@ -789,7 +789,7 @@ content:`
           </div>
 
           <img src="./images/ano2.jpg"
-          alt="ano2" 
+          alt="ЗАМЕНИТЬ ФОТО" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `  
@@ -811,6 +811,12 @@ content:`
           </p>
           </div>
 
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+
 <h2>💧 Недостаточное количество воды</h2>
           <p>
           Правильно рассчитать свою норму выпиваемой воды в сутки:
@@ -821,12 +827,22 @@ content:`
           35 мл * твой вес в килограммах
           </p>
           </div>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>🧘🏻‍♀️ Слишком частые тренировки</h2>
           <p>
           Делай перерывы между днями когда тренируешься с минимальным интервалом
           — «день тренировка/день отдых/день тренировка…»
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
 
 <h2>⏱️ Недостаточное время перерыва</h2>
           <p>
@@ -852,6 +868,11 @@ content:`
           </p>
           </div>
 
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+
 <h2>💤 Недосып</h2>
           <p>
           Спать не менее 8-9 часов на курсе БАДов
@@ -870,6 +891,11 @@ content:`
           - Доксиламин
           </p>
 
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
 <h2>🔞 Неподходящий возраст</h2>
           <p>
           К сожалению относительно этой причины <b>мы не сможем дать объективных рекомендаций</b>, кроме одной:       
@@ -880,12 +906,18 @@ content:`
           </p>
           </div>
 
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
 <h2>📋 Пренебрежение противопоказаниями</h2>
           <p>
           Полная отмена БАДа и наблюдение специалиста
           </p> 
+          
           <img src="./images/arttmolecule2.jpg"
-          alt="krolik" 
+          alt="ЗАМЕНИТЬ" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -923,7 +955,7 @@ content:`
           </p>
           
           <img src="./images/medical.JPG"
-          alt="ЗАМЕНИТЬ ФОТО" 
+          alt="ЗАМЕНИТЬ" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -1012,30 +1044,55 @@ content:`
           Стала, пожалуй, самым известным примером того, как полноценное лекарство может пройти путь от
           официального рецептурного препарата до полного исчезновения с национального рынка
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h3>・ Линдакса</h3>
           <p>
           Была одним из официальных препаратов с сибутрамином, доступных на европейском
           и СНГ рынках до общеевропейской приостановки продаж в 2010 году
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h3>・ Zelixa</h3>
           <p>
           Все перечисленные выше препараты являлись фактически капсулами в желатиновой оболочке,
           а Zelixa была обычными прессованными таблетками, но с тем же составом
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h3>・ Obesan</h3>
           <p>
           Был 16-ым и последним официально зарегистрированным препаратом, в составе которого
           есть сибутрамин, до запрета продажи подобных препаратов
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h3>Sibutral, Ectiva, Reduxil и другие препараты</h3>
           <p>
           Они по сути являются просто торговыми марками для разных стран,
           но с одним составом, производителем и единой европейской лицензией на продажу
           </p>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h3>Но вот незадача:</h3>
           <div class="info-box">
@@ -1100,6 +1157,11 @@ content:`
           и в которой обнаружили сибутрамин и фенолфталеин
           </p>
           </div>
+
+          <img src="./images/ano2.jpg"
+          alt="ЗАМЕНИТЬ" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
           <p>
           ⚛︎ Это является <b>самым первым</b> и <b>единственным</b> появлением торговой марки "Молекула" вообще
