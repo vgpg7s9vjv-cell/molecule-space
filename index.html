@@ -7,7 +7,7 @@
 >
 
 <meta name="pink" content="#24131f">
-<title>molecule adjutant</title>
+<title>hospital nurse/113</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@ rel="stylesheet"
 <style id="molecule-tracker-styles">
   
 /* ==================================================
-   molecule adjutant — tracker / themes layer
+   hosp nurse — tracker / themes layer
    подключается ПОСЛЕ основного style.css
 ================================================== */
 
@@ -461,9 +461,7 @@ margin: 8px auto 28px;
     <button type="button" role="tab" aria-selected="true" class="section-tab section-tab-active" data-screen="0">главная</button>
     <button type="button" role="tab" aria-selected="false" class="section-tab" data-screen="1"> статьи</button>
     <button type="button" role="tab" aria-selected="false" class="section-tab" data-screen="2">ссылки</button>
-    <button class="settings-trigger-btn" data-section="settings" type="button">
-    ⚙️
-    </button>
+    <button class="settings-trigger-btn" data-section="settings" type="button">⚙️</button>
   </div>
     
 
@@ -475,7 +473,7 @@ margin: 8px auto 28px;
   <div class="screen-page">
 
       <button class="diary-quick-card" id="quickDiaryButton" type="button">
-        <span class="diary-quick-icon">✎</span>
+        <span class="diary-quick-icon">✏️</span>
         <span class="diary-quick-content">
                 <strong>добавить запись в дневник</strong>
                 <small>быстрая запись о том, как ты себя чувствуешь</small>
@@ -484,7 +482,7 @@ margin: 8px auto 28px;
         </button>
       
         <button class="tracker-card" data-section="tools" type="button">
-        <span class="tracker-icon">⌁</span>
+        <span class="tracker-icon">㎉</span>
         <span class="tracker-card-content">
                 <strong>калькуляторы</strong>
                 <small>узнай свои ИМТ и дефицит калорий</small>
@@ -494,103 +492,157 @@ margin: 8px auto 28px;
 <div class="card-base water-card" style="opacity: 1; transform: none;">
   <div class="water-top">
     <div class="water-left">
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets water-top-icon" aria-hidden="true">
-        <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path>
-        <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets water-top-icon" 
+        aria-hidden="true">
+        <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 
+          6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3
+          11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+          </path>
+        <path d="M12.56 6.6A10.97 10.97 0 0 0 14
+          3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+          </path>
       </svg>
+      
       <h3 class="water-card-title">Вода</h3>
     </div>
     <div class="water-right">
-      <!-- Сюда добавили id="water-current-glasses" -->
       <span class="water-card-count" id="water-current-glasses">0</span>
       <span class="water-card-count-total">/ 8 стаканов</span>
     </div>
   </div>
   
   <div class="water-glass-row">
-    <!-- К кнопкам добавили data-index и общий вызов функции toggleGlass -->
     <button type="button" class="water-glass-btn" data-index="1" onclick="toggleGlass(1)" aria-label="Стакан 1">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="2" onclick="toggleGlass(2)" aria-label="Стакан 2">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="3" onclick="toggleGlass(3)" aria-label="Стакан 3">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11 
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="4" onclick="toggleGlass(4)" aria-label="Стакан 4">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11 
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="5" onclick="toggleGlass(5)" aria-label="Стакан 5">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20"
+        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" 
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="6" onclick="toggleGlass(6)" aria-label="Стакан 6">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20"
+        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+        stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11 
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="7" onclick="toggleGlass(7)" aria-label="Стакан 7">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
     
     <button type="button" class="water-glass-btn" data-index="8" onclick="toggleGlass(8)" aria-label="Стакан 8">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
-        <path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20"
+        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" class="lucide lucide-glass-water" aria-hidden="true">
+        <path d="M5.116 4.104A1 1 0 0 1 6.11
+          3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 
+          22H8.8a2 2 0 0 1-2-1.79z">
+          </path>
         <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"></path>
       </svg>
     </button>
   </div>
     
   <div class="water-progress-row">
-    <!-- Сюда добавили id="water-track" -->
     <div class="water-progress-track" id="water-track" role="progressbar" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0">
-      <!-- Сюда добавили id="water-fill" -->
       <div class="water-progress-fill" id="water-fill" style="width: 0%;"></div>
     </div>
     
     <div class="water-progress-text">
       <div class="water-progress-left">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets water-progress-left-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" 
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+          stroke-width="2" stroke-linecap="round" 
+          stroke-linejoin="round" class="lucide lucide-droplets water-progress-left-icon" 
+          aria-hidden="true">
           <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path>
           <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path>
         </svg>
-        <!-- Сюда добавили id="water-left-ml" -->
         <span id="water-left-ml">Осталось 2000 мл</span>
       </div>
       
-      <!-- Сюда добавили id="water-liters-status" -->
       <span class="water-progress-right" id="water-liters-status">0.00 л / 2 л</span>
     </div>
   </div>
 </div>
 
 <script>
-  // Константы для расчетов
   const TOTAL_GLASSES = 8;
   const GLASS_VOLUME = 250; // 250 мл в одном стакане
   const TOTAL_VOLUME = TOTAL_GLASSES * GLASS_VOLUME; // 2000 мл
@@ -604,18 +656,15 @@ margin: 8px auto 28px;
     const progressPercent = (currentVolume / TOTAL_VOLUME) * 100;
     const litersText = `${(currentVolume / 1000).toFixed(2)} л / 2 л`;
 
-    // 1. Обновляем текстовые значения
     document.getElementById('water-current-glasses').innerText = currentGlasses;
     document.getElementById('water-left-ml').innerText = `Осталось ${leftVolume} мл`;
     document.getElementById('water-liters-status').innerText = litersText;
 
-    // 2. Обновляем прогресс-бар и его accessibility-атрибуты
     const track = document.getElementById('water-track');
     const fill = document.getElementById('water-fill');
     if (track) track.setAttribute('aria-valuenow', currentVolume);
     if (fill) fill.style.width = `${progressPercent}%`;
 
-    // 3. Обновляем классы ".filled" у стаканов-кнопок
     const buttons = document.querySelectorAll('.water-glass-btn');
     buttons.forEach(button => {
       const index = parseInt(button.getAttribute('data-index'));
@@ -626,7 +675,6 @@ margin: 8px auto 28px;
       }
     });
 
-    // 4. Сохраняем состояние в localStorage
     localStorage.setItem('water_glasses_count', currentGlasses);
   }
 
@@ -650,7 +698,7 @@ margin: 8px auto 28px;
       
   <div class="home-trackers">
         <button class="tracker-card supplements-tracker-card active" id="supplementsTrackerButton" type="button">
-        <span class="tracker-icon">💊</span>
+        <span class="tracker-icon">📆</span>
         <span class="tracker-card-content">
                 <strong>календарь</strong>
                 <small id="supplementsTrackerSummary">1 таблетка  отметь сегодняшний прием</small>
@@ -659,10 +707,8 @@ margin: 8px auto 28px;
         </button>
   </div>
     
-  <!-- Ваша карточка -->
 <!-- Главный контейнер модуля веса -->
 <div id="wv2-weight-module-wrapper">
-  <!-- Сюда JavaScript автоматически добавит либо кнопку "Добавить свой вес", либо карточку -->
 </div>
 
 <!-- БЛОК ИСТОРИИ ВЕСА (По умолчанию скрыт) -->
@@ -679,7 +725,6 @@ margin: 8px auto 28px;
 
 <!-- Главный контейнер модуля замеров -->
 <div id="wv2-measurements-module-wrapper">
-  <!-- Сюда JavaScript автоматически подставит нужный интерфейс -->
 </div>
 
 <!-- ФОРМА ДОБАВЛЕНИЯ ЗАМЕРОВ (Изначально скрыта через CSS) -->
@@ -707,11 +752,11 @@ margin: 8px auto 28px;
       <input type="text" inputmode="decimal" placeholder="см" data-prop="waist">
     </label>
     <label class="measurements-input-row">
-      <span-measurements>Бёдра</span-measurements>
+      <span-measurements>Бедра</span-measurements>
       <input type="text" inputmode="decimal" placeholder="см" data-prop="hips">
     </label>
     <label class="measurements-input-row">
-      <span-measurements>Бедро</span-measurements>
+      <span-measurements>Одно бедро</span-measurements>
       <input type="text" inputmode="decimal" placeholder="см" data-prop="thigh">
     </label>
     <label class="measurements-input-row">
@@ -719,11 +764,6 @@ margin: 8px auto 28px;
       <input type="text" inputmode="decimal" placeholder="см" data-prop="bicep">
     </label>
   </div>
-  
-  <label class="measurements-input-row measurements-fat-row">
-    <span-measurements>Жир, %</span-measurements>
-    <input type="text" inputmode="decimal" placeholder="с весов" data-prop="fat">
-  </label>
   
   <div class="wv2-form-buttons">
     <button class="wv2-btn-save" id="wv2-measurements-save" disabled>Сохранить</button>
@@ -741,46 +781,37 @@ margin: 8px auto 28px;
   <button class="section-card" type="button" data-section="supplements" style="">
 
     <span>
-      <div class="section-icon" style="">🔬 &nbsp;&nbsp;Библиотека БАДов&nbsp;</div>
+      <div class="section-icon" style="">🔬 Библиотека БАДов</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            вся информация, внешний вид, правила приема</p>
     </span>
-
-    <span class="section-arrow">›</span>
   </button>
 
   <button class="section-card" type="button" data-section="base" style="">
 
     <span>
-      <div class="section-icon">🧬&nbsp;Что нужно знать&nbsp;</div>
+      <div class="section-icon">🧬 Что нужно знать</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            побочки, противопоказания, плато</p>
     </span>
-    <span class="section-arrow">›</span>
   </button>
 
   <button class="section-card" type="button" data-section="medical">
 
     <span>
-      <div class="section-icon">🚑 медицина&nbsp;</div>
+      <div class="section-icon">🚑 Медицина</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            анализы, витамины, препараты</p>
     </span>
-    <span class="section-arrow">›</span>
   </button>
 
   <button class="section-card" type="button" data-section="delicate">
 
     <span>
-      <div class="section-icon">💭&nbsp;delicate&nbsp;</div>
+      <div class="section-icon">💭 delicate</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            деликатные темы</p>
     </span>
-    <span class="section-arrow">›</span>
   </button>
 
   <button class="section-card" type="button" data-section="rpp">
@@ -788,24 +819,19 @@ margin: 8px auto 28px;
     <span>
       <div class="section-icon">🍽️ рпп</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            разбираемся в поведении и внешности</p>
     </span>
-    <span class="section-arrow">›</span>
   </button>
 
   <button class="section-card" type="button" data-section="care">
 
     <span>
-      <div class="section-icon">🧴&nbsp;molecular care&nbsp;</div>
+      <div class="section-icon">🧴 molecular care</div>
       <p class="section-card-description">
-                            побочки, противопоказания, плато
-                          </p>
+                            уход за собой на курсе</p>
     </span>
-    <span class="section-arrow">›</span>
   </button>
 </div>
-
   
 </div>
 
@@ -820,7 +846,7 @@ margin: 8px auto 28px;
             <div class="official-link-icon">✦</div>
             <div class="official-link-info">
                 <strong>основной Telegram-канал</strong>
-                <span>публикуем новые артикулы ежедневно</span>
+                <span>артикулы ежедневно после 16:00 по МСК и много информации</span>
             </div>
             <span class="official-link-arrow">→</span>
         </a>
@@ -828,8 +854,8 @@ margin: 8px auto 28px;
         <a class="official-link-card" href="https://t.me/+LXe1omT2myIxYzNh" target="_blank" rel="noopener noreferrer">
             <div class="official-link-icon">☁</div>
             <div class="official-link-info">
-                <strong>общий чат</strong>
-                <span>самый лояльный чат, где тебя поддержат и помогут</span>
+                <strong>общий чатик</strong>
+                <span>самый лояльный чат, где тебя поддержат и помогут в любое время</span>
             </div>
             <span class="official-link-arrow">→</span>
         </a>
@@ -838,7 +864,7 @@ margin: 8px auto 28px;
             <div class="official-link-icon">♡</div>
             <div class="official-link-info">
                 <strong>канал с отзывами</strong>
-                <span>не менее важный и информативный тгк с отзывами</span>
+                <span>убедись в оригинальности или оставь свой отзыв</span>
             </div>
             <span class="official-link-arrow">→</span>
         </a>
@@ -855,7 +881,7 @@ margin: 8px auto 28px;
         <a class="official-link-card" href="https://www.tiktok.com/@moleculehospital113" target="_blank" rel="noopener noreferrer">
             <div class="official-link-icon">♪</div>
             <div class="official-link-info">
-                <strong>TikTok</strong>
+                <strong>tiktok</strong>
                 <span>тикитоки, шутки, сотрудничество</span>
             </div>
             <span class="official-link-arrow">→</span>
@@ -864,8 +890,8 @@ margin: 8px auto 28px;
         <a class="official-link-card" href="https://www.tiktok.com/@mlchospital" target="_blank" rel="noopener noreferrer">
             <div class="official-link-icon">♪</div>
             <div class="official-link-info">
-                <strong>второй TikTok</strong>
-                <span>тикитоки, шутки, сотрудничество</span>
+                <strong>второй tiktok</strong>
+                <span>также тикитоки, шутки, сотрудничество</span>
             </div>
             <span class="official-link-arrow">→</span>
         </a>
