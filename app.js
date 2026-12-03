@@ -12,39 +12,6 @@ if (tg.setBackgroundColor) {tg.setBackgroundColor("#CCCCFF");}
 }
 
 /* ==================================================
-   мотивационные фразы
-================================================== */
-
-const quotes = [
-"срыв — не повод бросать все",
-
-"лучшая мотивация — это шмотки, которые лежат в шкафу и ждут, когда ты в них влезешь",
-
-"твой самый трудный день не отменяет весь путь, который был пройден",
-
-"в любой непонятной ситуации — ложись спать, ведь во сне невозможно пойти к холодильнику",
-
-"не делай покупку абонемента в зал своим любимым видом благотворительности",
-
-"тебе можно уставать и остановиться",
-
-"минутная слабость во рту не стоит часов разочарования перед зеркалом",
-
-"дисциплина — это решение делать то, чего ты не хочешь, чтобы достичь того, чего ты хочешь больше всего",
-
-"сделай свое тело местом, в котором тебе приятно жить",
-
-"уважение к себе начинается с того, чем ты наполняешь свой день и свою тарелку",
-
-"твоя лень не сделает тебя увереннее в себе",
-
-"перестань искать «идеальный понедельник»! идеального времени не будет никогда, есть только здесь и сейчас"
-];
-
-let currentQuote = 0;
-
-
-/* ==================================================
  разделы скролл-кнопок
 ================================================== */
 
@@ -67,7 +34,7 @@ content: `
            <div class="official-links">
           <a
             class="official-link-card"
-            href="https://t.me/+8m49Mte-Um5lMGUy"
+            href="https://t.me/+rIxQ0nEROKtkN2I5"
             target="_blank"
             rel="noopener noreferrer"
            >
@@ -80,7 +47,7 @@ content: `
           
           <a
             class="official-link-card"
-            href="https://t.me/+77xMDKXa0Zk3MTIy"
+            href="https://t.me/+LXe1omT2myIxYzNh"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -93,20 +60,20 @@ content: `
     
           <a
             class="official-link-card"
-            href="https://t.me/+v9wqv4HaBlIxNjBi"
+            href="https://t.me/rewievspurchase"
             target="_blank"
             rel="noopener noreferrer"
           >
             <div class="official-link-icon">♡</div>
             <div class="official-link-info">
-              <strong>канал с информацией</strong>
-              <span>не менее важный и информативный тгк</span>
+              <strong>канал с отзывами</strong>
+              <span>не менее важный и информативный тгк для отзывов</span>
             </div>
             <span class="official-link-arrow">→</span>
           
           <a
             class="official-link-card"
-            href="https://t.me/anonaskbot?start=molecule"
+            href="http://t.me/anonaskbot?start=hv343s8gifay7"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -119,13 +86,26 @@ content: `
         
           <a
             class="official-link-card"
-            href="https://www.tiktok.com/@arttmolecule1?_r=1"
+            href="https://www.tiktok.com/@moleculehospital113"
             target="_blank"
             rel="noopener noreferrer"
           >
             <div class="official-link-icon">♪</div>
             <div class="official-link-info">
               <strong>TikTok</strong>
+              <span>тикитоки, шутки, сотрудничество</span>
+            </div>
+            <span class="official-link-arrow">→</span>
+
+          <a
+            class="official-link-card"
+            href="https://www.tiktok.com/@mlchospital"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="official-link-icon">♪</div>
+            <div class="official-link-info">
+              <strong>второй TikTok</strong>
               <span>тикитоки, шутки, сотрудничество</span>
             </div>
             <span class="official-link-arrow">→</span>
