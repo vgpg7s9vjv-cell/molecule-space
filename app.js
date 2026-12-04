@@ -2600,30 +2600,27 @@ content:`
           похудения среди взрослой аудитории наших покупателей, но о нем мало говорят
           </div>  
           
-          <img src="./images/ozempic.jpg"
+          <img src="./images/оземпик описание.jpg"
           alt="ozepmic" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что из себя представляет</h2>
           <p> 
-          Идентичен по действию Минералу, 60 капсул
+          Идентичен по действию Минералу, 30 или 60 капсул
           </p>
           
 <h2>Курс на одну упаковку</h2>
           <p> 
-          30 дней
+          60 капсул / 30 дней
+          30 капсул / 15 дней
            </p>
          
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
-          1 упаковка
+          60 капсул / 1 упаковка
+          30 капсул / 2 упаковки
            </p>
-         
-<h2>Стоимость</h2>
-          <p> 
-          ± 650₽
-          </p>
 
 <h2>Подходит если</h2>
           <p> 
@@ -2654,13 +2651,20 @@ content:`
 <h2>Перерывы после курса Ozempic Pro/Turbo</h2>
           <ul>
             <li>ozempic → ozempic — <b>14 дней</b></li>
+          </ul> 
+          <ul>
             <li>ozempic → жб — <b>14 дней</b></li>
             <li>ozempic → ultra — <b>10-14 дней</b></li>
             <li>ozempic → plus — <b>7 дней</b></li>
             <li>ozempic → premium — <b>7 дней</b></li>
+          </ul> 
+          <ul>
             <li>ozempic → supressa — <b>14 дней</b></li>
             <li>ozempic → mineral — <b>7-10 дней</b></li>
-            <li>ozempic → heedly slimcomplex — <b>14 дней</b></li> 
+            <li>ozempic → Берберин — <b>14 дней</b></li>
+            <li>ozempic → А1 — <b>14 дней</b></li>
+          </ul> 
+          <ul>
             <li>ozempic → neo — <b>14 дней</b></li> 
             <li>ozempic → pro — <b>14 дней</b></li> 
           </ul>     
