@@ -1337,18 +1337,25 @@ content:`
            </ul> 
 
 <h2>Перерывы после курса Molecule Plus</h2>
-           <ul>
+          <ul>
             <li>plus → plus — <b>30 дней</b></li>
+          </ul>
+          <ul>
             <li>plus → жб — <b>31 день</b></li> 
             <li>plus → ultra — <b>21 день</b></li>
             <li>plus → premium — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>plus → supressa — <b>14 дней</b></li>
             <li>plus → mineral — <b>5-7 дней</b></li>
-            <li>plus → heedly slimcomplex — <b>5-7 дней</b></li>         
+            <li>plus → Берберин — <b>7 дней</b></li>
             <li>plus → ozempic — <b>7 дней</b></li>
+            <li>plus → А1 — <b>7 дней</b></li>
+          </ul>
+          <ul>
             <li>plus → neo — <b>14 дней</b></li>      
             <li>plus → pro — <b>14 дней</b></li> 
-           </ul>   
+          </ul>    
         `
         },
 
@@ -1550,13 +1557,19 @@ content:`
 <h2>Перерывы после курса Molecule Premium</h2>
           <ul>
             <li>premium → premium — <b>30 дней</b></li>
+          </ul>
+          <ul>
             <li>premium → жб — <b>31 день</b></li>
-            <li>premium → ultra — <b>14 дней</b></li> 
-            <li>premium → plus — <b>14 дней</b></li>
+            <li>premium → ultra/plus — <b>14 дней</b></li> 
+          </ul>
+          <ul>
             <li>premium → supressa — <b>14 дней</b></li> 
             <li>premium → mineral — <b>5-7 дней</b></li>
-            <li>premium → heedly slimcomplex — <b>5-7 дней</b></li>  
+            <li>premium → Берберин — <b>7 дней</b></li>
             <li>premium → ozempic — <b>7 дней</b></li>
+            <li>premium → А1 — <b>7 дней</b></li>
+          </ul>
+          <ul>
             <li>premium → neo — <b>14 дней</b></li>             
             <li>premium → pro — <b>14 дней</b></li> 
           </ul>    
@@ -1717,16 +1730,22 @@ content:`
 <h2>Перерывы после курса Molecule Ultra</h2>
           <ul>
             <li>ultra → ultra — <b>60 дней</b></li>
-            <li>ultra → жб — <b>31 день</b></li>
-            <li>ultra → plus — <b>31 день</b></li>
+          </ul>
+          <ul>
+            <li>ultra → жб/plus — <b>31 день</b></li>
             <li>ultra → premium — <b>21 день</b></li>
+          </ul>
+          <ul>
             <li>ultra → supressa — <b>14 дней</b></li>
             <li>ultra → mineral — <b>14 дней</b></li>
-            <li>ultra → heedly slimcomplex — <b>5-7 дней</b></li>
-            <li>ultra → ozempic — <b>7 дней</b></li>
+            <li>ultra → Берберин — <b>14 дней</b></li>
+            <li>ultra → ozempic — <b>14 дней</b></li>
+            <li>ultra → А1 — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>ultra → neo — <b>14 дней</b></li>  
             <li>ultra → pro — <b>14 дней</b></li> 
-          </ul>  
+          </ul> 
 
 <h2>Пакетик и капсулы:</h2>
           <img src="./images/ультра упаковка.JPG"
@@ -1843,14 +1862,21 @@ content: `
 <h2>Перерывы послее курса Molecule ЖБ</h2>
           <ul>
             <li>жб → жб — <b>30 дней</b></li>
+          </ul>
+          <ul>
             <li>жб → ultra/plus/premium — <b>31 день</b></li>
+          </ul>
+          <ul>
             <li>жб → supressa — <b>20 дней</b></li>
             <li>жб → mineral — <b>14 дней</b></li>
-            <li>жб → heedly slimcomplex — <b>14 дней</b></li>   
+            <li>жб → Берберин — <b>14 дней</b></li>
             <li>жб → ozempic — <b>14 дней</b></li>
+            <li>жб → А1 — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>жб → neo — <b>30 дней</b></li>             
             <li>жб → pro — <b>30 дней</b></li> 
-          </ul>     
+          </ul>   
 
           <img src="./images/жб фото серое.jpg"
           alt="mlkzhb" 
@@ -1924,7 +1950,7 @@ content:`
             <li><b>Выше</b> нормы: 7-10 кг</li>
           </ul> 
 
-          <img src="./images/images/супресса коробка.jpg"
+          <img src="./images/супресса.jpg"
           alt="upack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1938,16 +1964,23 @@ content:`
 <h2>Перерывы после курса Supressa</h2>
           <ul>
             <li>supressa → supressa — <b>21 день</b></li>
+          </ul>
+          <ul>
             <li>supressa → жб — <b>14-20 дней</b></li>
             <li>supressa → ultra — <b>14 дней</b></li>
             <li>supressa → premium — <b>14 дней</b></li>
             <li>supressa → plus — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>supressa → mineral — <b>7-10 дней</b></li>
-            <li>supressa → heedly slimcomplex — <b>14 дней</b></li>  
             <li>supressa → ozempic — <b>7 дней</b></li>
+            <li>supressa → Берберин — <b>14 дней</b></li>
+            <li>supressa → А1 — <b>7 дней</b></li>
+          </ul>
+          <ul>
             <li>supressa → neo — <b>14 дней</b></li> 
-            <li>supressa → pro — <b>14 дней</b></li>   
-          </ul>    
+            <li>supressa → pro — <b>14 дней</b></li> 
+          </ul>   
 
 <h2>Что внутри:</h2>
           <img src="./images/супресса капсула.jpg"
@@ -2040,16 +2073,23 @@ content: `
 <h2>Перерывы после курса Mineral</h2>
           <ul>
             <li>mineral → mnieral — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>mineral → жб — <b>14 дней</b></li>
             <li>mineral → ultra — <b>7 дней</b></li>
             <li>mineral → plus — <b>7 дней</b></li>
             <li>mineral → premium — <b>7 дней</b></li>
+          </ul>
+          <ul>
             <li>mineral → supressa — <b>14 дней</b></li>
             <li>mineral → ozempic — <b>7 дней</b></li>
-            <li>mineral → heedly slimcomplex — <b>7 дней</b></li> 
-            <li>mineral → neo — <b>14 дней</b></li> 
-            <li>mineral → pro — <b>14 дней</b></li> 
-          </ul>  
+            <li>mineral → Берберин — <b>14 дней</b></li>
+            <li>mineral → А1 — <b>7 дней</b></li>
+          </ul>
+          <ul>
+            <li>mineral → neo — <b>14 дней</b></li>
+            <li>mineral → pro — <b>14 дней</b></li>
+          </ul>
 
 <h2>Пакетик и капсулы:</h2>
 
@@ -2068,26 +2108,28 @@ content: `
         },
 
 /*--------------------------
-          Heedly
+            А1
 --------------------------*/
       
-  "supplements-heedly": {
+  "supplements-a1": {
    
 section: "supplements",
 title: "Сложности выбора и как его сделать",
 category: "библиотека БАДов", 
 pages:  [      
         {
-heading: "Heedly Slim-Complex",
+heading: "A1",
 content:`
-          <img src="./images/heedlyupack.JPG"
+          <img src="./images/А1 описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Что из себя представляет</h2>
           <p> 
-          Один из самых деликатных БАДов, 60 капсул
+          БАД на рынке с 2001 года 
+          <br>
+          30 капсул 
           </p>
           
 <h2>Курс на одну упаковку</h2>
@@ -2099,60 +2141,148 @@ content:`
           <p> 
           1 упаковка
           </p>
-          
-<h2>Стоимость</h2>
-          <p> 
-          ± 700₽
-          </p>
 
 <h2>Подходит если</h2> 
           <p> 
-          Ты уже похудел/а и хочется поддерживать свой вес; если не знаешь с
-          чего начать похудение и хочется мягко переходить с курса на курс
+          хочется начать с чего-то сильнее Минерала, Берберина и Оземпика,
+          но не сильнее Молекулы Плюс
           </p>
           
 <h2>Состав</h2>
           <ul>
-            <li>Спирулина</li>
-            <li>Хром</li>
+            <li>Имбирь</li>
+            </li>Кардамон</li>
+            </li>Галангал</li>
+            </li>Фенхель</li>
+            </li>Корица</li>
+            </li>Гвоздика</li>
+            </li>Кора крушины</li>
+            </li>Клоповник или Лепидий</li>
+            </li>Семена укропа</li>
+            </li>L-карнитин</li>
+            </li>Гарциния камбоджийская</li>
           </ul> 
-
-          <img src="./images/heedly.jpg"
-          alt="heedly" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                    
 <h2>Если твой ИМТ</h2>
           <ul>
-            <li><b>Ниже</b> нормы: поддерживает вес и не снижает его</li>
-            <li><b>В пределах</b> нормы: 0,5-2 кг</li>
-            <li><b>Выше</b> нормы: 1-3 кг</li>
+            <li><b>Ниже</b> нормы: 4-6 кг</li>
+            <li><b>В пределах</b> нормы: 7-10 кг</li>
+            <li><b>Выше</b> нормы: 8-12 кг</li>
           </ul> 
 
 <h2>Правила приема</h2>
           <ul>
-            <li><b>1ая капсула</b>: до или во время первого приема пищи</li> 
-            <li><b>2ая капсула</b>: до или во время приема пищи, не позднее, чем за 7-8 часов до сна</li>         
+            <li>1 капсулу рекомендуется принимать утром прямо перед завтраком, запивая большим количеством воды</li>         
           </ul>          
 
-<h2>Перерывы после курса Heedly SlimComplex</h2>
+<h2>Перерывы после курса А1</h2>
           <ul>
-            <li>heedly → heedly — <b>14 дней</b></li>
-            <li>heedly → жб — <b>14 дней</b></li>
-            <li>heedly → ultra — <b>7 дней</b></li>
-            <li>heedly → plus — <b>7 дней</b></li>
-            <li>heedly → premium — <b>7 дней</b></li>
-            <li>heedly → supressa — <b>7 дней</b></li>
-            <li>heedly → mineral — <b>7 дней</b></li>
-            <li>heedly → ozempic — <b>7 дней</b></li> 
-            <li>heedly → neo — <b>14 дней</b></li>
-            <li>heedly → pro — <b>14 дней</b></li> 
+            <li>А1 → А1 — <b>20 дней</b></li>
+          </ul>
+          <ul>
+            <li>А1 → жб — <b>30 дней</b></li>
+            <li>А1 → ultra — <b>14 дней</b></li>
+            <li>А1 → plus — <b>14 дней</b></li>
+            <li>А1 → premium — <b>14 дней</b></li>
+          </ul>
+          <ul>
+            <li>А1 → supressa — <b>14 дней</b></li>
+            <li>А1 → mineral — <b>7-10 дней</b></li>
+            <li>А1 → ozempic — <b>10 дней</b></li>
+            <li>А1 → Берберин — <b>14 дней</b></li>
+          </ul>
+          <ul>
+            <li>А1 → pro — <b>14 дней</b></li>
+            <li>А1 → neo — <b>14 дней</b></li>
           </ul>     
         `
         }
         ]
         },
+      
+/*--------------------------
+          Берберин
+--------------------------*/
+      
+  "supplements-berberin": {
+   
+section: "supplements",
+title: "Сложности выбора и как его сделать",
+category: "библиотека БАДов", 
+pages:  [      
+        {
+heading: "Берберин",
+content:`
+          <img src="./images/берберин описание.jpg"
+          alt="pack" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+                    
+<h2>Что из себя представляет</h2>
+          <p> 
+          легкий БАД для преодоления тяги к сладкому 
+          <br>
+          40 веган капсул 
+          </p>
+          
+<h2>Курс на одну упаковку</h2>
+          <p> 
+          20 дней
+          </p>
+          
+<h2>Количество упаковок на 30дневный курс</h2>
+          <p> 
+          2 упаковки
+          </p>
 
+<h2>Подходит если</h2> 
+          <p> 
+          Ты хочешь снизить тягу к сладкому, убрать постоянные перекусы и 
+          держать дефицит калорий без стресса для организма
+          </p>
+          
+<h2>Состав</h2>
+          <ul>
+            <li>Гидрохлорид берберина 500 мг</li>
+          </ul> 
+                   
+<h2>Если твой ИМТ</h2>
+          <ul>
+            <li><b>Ниже</b> нормы: 2-3 кг</li>
+            <li><b>В пределах</b> нормы: 4-6 кг</li>
+            <li><b>Выше</b> нормы: 7-8 кг</li>
+          </ul> 
+
+<h2>Правила приема</h2>
+          <ul>
+            <li>На протяжении всего курса: 2 раза в день за 30 минут до еды, запивая достаточным количеством воды</li>         
+          </ul>          
+
+<h2>Перерывы после курса А1</h2>
+          <ul>
+            <li>Берберин → Берберин — <b>14 дней</b></li>
+          </ul>
+          <ul>
+            <li>Берберин → жб — <b>20 дней</b></li>
+            <li>Берберин → ultra — <b>20 дней</b></li>
+            <li>Берберин → plus — <b>20 дней</b></li>
+            <li>Берберин → premium — <b>20 дней</b></li>
+          </ul>
+          <ul>
+            <li>Берберин → supressa — <b>14 дней</b></li>
+            <li>Берберин → mineral — <b>7 дней</b></li>
+            <li>Берберин → ozempic — <b>7 дней</b></li>
+            <li>Берберин → А1 — <b>10 дней</b></li>
+          </ul>
+          <ul>
+            <li>Берберин → pro — <b>14 дней</b></li>
+            <li>Берберин → neo — <b>14 дней</b></li>
+          </ul>
+        `
+        }
+        ]
+        },
+      
 /*--------------------------
           Reductil
 --------------------------*/
@@ -2167,7 +2297,7 @@ pages:  [
 heading: "Редуксин",
 content: `
 
-          <img src="./images/reduksin.jpg"
+          <img src="./images/редуксин описание.jpg"
           alt="reduksin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2187,13 +2317,6 @@ content: `
           <p> 
           1 упаковка
           </p>
-          
-<h2>Стоимость</h2>
-          <p> 
-          В аптеках ± 4000₽
-          <br>
-          На маркетплейсах ± 900₽
-          </p>
 
 <h2>Подходит если</h2> 
           <p> 
@@ -2202,13 +2325,18 @@ content: `
           
 <h2>Состав</h2>
           <ul>
-            <li>15 мг сибутрамин</li>
+            <li>15/10 мг сибутрамин</li>
             <li>153 мг целлюлоза микрокристаллическая(наполнитель)</li>
             <li>Кальция стеарат</li>
           </ul> 
 
           <div class="info-box">
           <b>❗️ Важно</b>: "Редуксин Лайт" в жестяной квадратной банке <b>не является аналогом или другой формой упаковки</b>
+          <br>
+          <img src="./images/редуксин описание.jpg"
+          alt="заменить" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
           <br>
           Это абсолютно другой БАД, в составе которого <b>нет сибутрамина</b>
           </div>   
@@ -2219,15 +2347,22 @@ content: `
             <li><b>В пределах</b> нормы: 8-10 кг</li>
             <li><b>Выше</b> нормы: 12-15 кг</li>
           </ul> 
-
+          
+          <img src="./images/редуксин коробка 1.jpg"
+          alt="sostav" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
+          
 <h2>Правила приема</h2>
           <ul>
-            <li><b>На протяжении всего курса</b>: по 1 капсуле до или во время первого приема пищи</li>         
+            <li><b>На протяжении всего курса</b>: по 1 капсуле до или во время первого приема пищи
+            <br>
+            Прием Редуксина можно продлевать без перерыва до 4х месяцев, то есть <b>4х курсов</b></li>         
           </ul>   
 
 <h2>Что внутри:</h2>
 
-          <img src="./images/reducsostav.jpg"
+          <img src="./images/редуксин капсула.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2250,7 +2385,7 @@ pages:  [
 heading: "Swapx Neo/Pro",
 content: `
 
-          <img src="./images/IMG_6219.JPG"
+          <img src="./images/свапиксы.JPG"
           alt="packsneopro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2261,7 +2396,7 @@ content: `
           
 <h2>Swapx Neo</h2>
 
-          <img src="./images/IMG_6220.JPG"
+          <img src="./images/свапикс нео описание.jpg"
           alt="packsneopro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2279,11 +2414,6 @@ content: `
 <h2>Количество упаковок на 30дневный курс</h2>
           <p>
           1 упаковка
-          </p>
-          
-<h2>Стоимость</h2>
-          <p>
-          ± 1400₽
           </p>
 
 <h2>Подходит если</h2> 
@@ -2303,11 +2433,6 @@ content: `
             <li>Форсколин</li>
             <li>Гуарана</li>
           </ul> 
-
-          <img src="./images/swapxneo.jpg"
-          alt="swapxneo" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Если твой ИМТ</h2>
           <ul>
@@ -2325,27 +2450,34 @@ content: `
 <h2>Перерывы после курса Swapx NEO</h2>
           <ul>
             <li>neo → neo — <b>20 дней</b></li>
+          </ul>
+          <ul>
             <li>neo → pro — <b>20 дней</b></li>
+          </ul>
+          <ul>
             <li>neo → жб — <b>30 дней</b></li>
             <li>neo → ultra — <b>14 дней</b></li>
             <li>neo → plus — <b>14 дней</b></li>
             <li>neo → premium — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>neo → supressa — <b>14 дней</b></li>
             <li>neo → mineral — <b>7-10 дней</b></li>
-            <li>neo → heedly slimcomplex — <b>10 дней</b></li>
+            <li>neo → Берберин — <b>10 дней</b></li>
+            <li>neo → А1 — <b>10 дней</b></li>
             <li>neo → ozempic — <b>10 дней</b></li>
           </ul>
 
 <h2>Как выглядят капсулы:</h2>
 
-          <img src="./images/IMG_6223.jpg"
-          alt="swapxprokaps" 
+          <img src="./images/нео упаковка.jpg"
+          alt="swapxneo" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что внутри:</h2>
 
-          <img src="./images/IMG_6225.jpg"
+          <img src="./images/нео капсула.jpg"
           alt="swapxneokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2356,7 +2488,7 @@ content: `
 heading: "Swapx Pro",
 content:`       
 
-          <img src="./images/IMG_6221.JPG"
+          <img src="./images/свапикс про описание.jpg"
           alt="packpro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2375,11 +2507,6 @@ content:`
           <p> 
           1 упаковка
           </p>
-          
-<h2>Стоимость</h2>
-          <p> 
-          ± 1600₽
-          </p>
         
 <h2>Подходит если</h2>
           <p> 
@@ -2397,11 +2524,6 @@ content:`
             <li>Форсколин</li>
             <li>Гуарана</li>
           </ul>
-
-          <img src="./images/swapxpro.jpg"
-          alt="swapxpro" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Если твой ИМТ</h2>
           <ul>
@@ -2419,27 +2541,34 @@ content:`
 <h2>Перерывы после курса Swapx PRO</h2>
           <ul>
             <li>pro → pro — <b>20 дней</b></li>
+          </ul>      
+          <ul>
             <li>pro → neo — <b>20 дней</b></li>
+          </ul> 
+          <ul>
             <li>pro → жб — <b>30 дней</b></li>
             <li>pro → ultra — <b>14 дней</b></li>
             <li>pro → plus — <b>14 дней</b></li>
             <li>pro → premium — <b>14 дней</b></li>
+          </ul>
+          <ul>
             <li>pro → supressa — <b>14 дней</b></li>
             <li>pro → mineral — <b>7-10 дней</b></li>
-            <li>pro → heedly slimcomplex — <b>10 дней</b></li>
+            <li>pro → А1 — <b>10 дней</b></li>
+            <li>pro → Берберин — <b>10 дней</b></li>
             <li>pro → ozempic — <b>10 дней</b></li>
           </ul>  
-          
+
 <h2>Как выглядят капсулы:</h2>
 
-          <img src="./images/IMG_6222.jpg"
+          <img src="./images/про упаковка.jpg"
           alt="swapxprokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что внутри:</h2>
 
-          <img src="./images/IMG_6226.jpg"
+          <img src="./images/про капсула.jpg"
           alt="swapxprokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
