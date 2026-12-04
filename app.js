@@ -789,7 +789,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/декорации.jpg"
+          <img src="./images/decor.JPG"
           alt="крылышки" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -814,7 +814,7 @@ content:`
           </div>
 
 
-          <img src="./images/продукты.jpg"
+          <img src="./images/def.JPG"
           alt="прилавок" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -830,7 +830,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/вода.jpg"
+          <img src="./images/water.JPG"
           alt="хк вода" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -841,7 +841,7 @@ content:`
           — «день тренировка/день отдых/день тренировка…»
           </p>
 
-          <img src="./images/фитнесс.jpg"
+          <img src="./images/fit.JPG"
           alt="дорожки" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -870,7 +870,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/ано6.jpg"
+          <img src="./iimages/ано6.JPG"
           alt="тучка" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -893,7 +893,7 @@ content:`
           - Доксиламин
           </p>
 
-          <img src="./images/бессонница1.jpg"
+          <img src="./images/бессонница1.JPG"
           alt="кролик" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -908,7 +908,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/ано3.jpg"
+          <img src="./images/ано3.JPG"
           alt="юбка" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -918,7 +918,7 @@ content:`
           Полная отмена БАДа и наблюдение специалиста
           </p> 
           
-          <img src="./images/ано4.jpg"
+          <img src="./images/ано4.JPG"
           alt="книжка" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1276,7 +1276,7 @@ pages:  [
 heading: "Molecule Plus",
 content:`
 
-          <img src="./images/mlk-blue3.jpg"
+          <img src="./images/плюс описание.jpg"
           alt="plus1" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1323,7 +1323,7 @@ content:`
             <li>Цветы гибискуса</li>             
            </ul>  
 
-          <img src="./images/mlk-blue1.jpg"
+          <img src="./images/плюс синий 1.jpg"
           alt="blue" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1369,7 +1369,7 @@ content:`
           ♡ белый, глянцевый с серебряными надписями «molecule plus» по диагонали
           </p>
 
-          <img src="./images/plusupack.jpg"
+          <img src="./images/плюс коробка.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1378,24 +1378,20 @@ content:`
           <p>
           ♡ белая, без надписей
           </p>
-          <img src="./images/mlk-tabletki.jpg"
+          <img src="./images/плюс таблетки.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
           <p>
           ♡ внутри желто-коричневый порошок, пахнущий травами
-          </p>
-          <img src="./images/plussostav.jpg"
-          alt="sostav" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          </p> 
                                                              
 <h2>Даты сроков годности и описание коробок оригинальных упаковок</h2>
 
 <h3>Вариант с радужными деталями и кьюар-кодом</h3>
 
-          <img src="./images/plus-golofraphy.jpg"
+          <img src="./images/плюс радужный ориг.jpg"
           alt="orig plusrainbow" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1444,7 +1440,7 @@ content:`
           
 <h3>Вариант с серебряными деталями и без кьюар-кода</h3>
 
-          <img src="./images/plus-silver.jpg"
+          <img src="./images/плюс серебр ориг.jpg"
           alt="origplussilver" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1465,7 +1461,7 @@ content:`
 
 <h2>Сравнение двух разных партий</h2>
 
-          <img src="./images/sravnenije.jpg"
+          <img src="./images/сравнение плюс капсул.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
