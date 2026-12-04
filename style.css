@@ -893,7 +893,7 @@ margin-top: 12px;
 .calculator-button {
   width: 100%;
   min-height: 44px;
-  background: var(--line-soft);
+  background: var(--line);
   border: 1px solid var(--line-light);
   color: var(--text);
   font-size: 12px;
@@ -909,7 +909,7 @@ calculator-button:hover {
   margin-top: 12px;
   padding: 13px 14px;
   border-radius: 13px;
-  background: var(--line);
+  background: var(--card-soft);
   border: 1px solid rgba(121, 201, 255, 0.12);
   color: var(--article-title);
   font-size: 12px;
