@@ -669,7 +669,7 @@ content:`
           А чтобы сдвинуться с мертвой точки, нужно изменить привычную нагрузку, рацион или режим отдыха
           </p>
           
-          <img src="./images/ano2.jpg"
+          <img src="./images/фитнесс2.jpg"
           alt="ano2" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2365,8 +2365,8 @@ content: `
           <div class="info-box">
           <b>❗️ Важно</b>: "Редуксин Лайт" в жестяной квадратной банке <b>не является аналогом или другой формой упаковки</b>
           <br>
-          <img src="./images/редуксин описание.jpg"
-          alt="заменить" 
+          <img src="./images/reduclight.jpg"
+          alt="light" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
           <br>
@@ -2742,7 +2742,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/himiya.jpg"
+          <img src="./images/анализы пробирки.JPG"
           alt="chemistry"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2772,7 +2772,7 @@ content:`
           </p>
           </div>
           
-          <img src="./images/blood.JPG"
+          <img src="./images/маска и шприц.JPG"
           alt="blood"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2789,7 +2789,7 @@ content:`
           не дай бог, в тесте на наркотики, не более, чем просто <b>МИФ</b>
           </p>
 
-          <img src="./images/testnarkotiki.jpg"
+          <img src="./images/тест нарк.jpg"
           alt="test"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2820,7 +2820,7 @@ content:`
             <li>Понижение лимфоцитов (стресс организма от быстрой потери веса)</li>
           </ul>
           
-          <img src="./images/analizy.jpg"
+          <img src="./images/мои анализы.jpg"
           alt="analizy"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3057,7 +3057,7 @@ content:`
             <li>Фексофенадин (Аллегра)</li>
           </ul> 
 
-          <img src="./images/pills2.JPG"
+          <img src="./images/таблетки розовые.jpg"
           alt="pills"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3126,7 +3126,7 @@ content:`
             <li>Изотретиноин (Акнекутан, Роаккутан, Сотрет)</li>
           </ul> 
 
-          <img src="./images/tabletki4.jpg"
+          <img src="./images/таблетки упаковки.jpg"
           alt="tabletki"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3219,7 +3219,7 @@ content:`
           от времени суток и приема еды
           </p>
 
-          <img src="./images/tabletki3.jpg"
+          <img src="./images/таблетки в тарелке.JPG"
           alt="tabletki"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3245,7 +3245,7 @@ content:`
             усугубиться проблемы с ЖКТ</li>
           </ul>    
      
-          <img src="./images/pinkpills.jpg"
+          <img src="./images/таблетки в тарелке 2.jpg"
           alt="pills" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3276,7 +3276,7 @@ content:`
           время кровотечения и, соответственно, ухудшает свертываемость крови
           </div>
           
-          <img src="./images/period.JPG"
+          <img src="./images/месячные.JPG"
           alt="period" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3349,7 +3349,7 @@ content:`
           </p>
           </div>   
           
-          <img src="./images/periodcare.JPG"
+          <img src="./images/месячные2.jpg"
           alt="period" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3400,7 +3400,7 @@ content:`
           </p>
           </div>
           
-          <img src="./images/delicate.jpg"
+          <img src="./images/свеча в ванне.JPG"
           alt="delicate" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3454,7 +3454,7 @@ content:`
           кто пьет БАДы для похудения
           </div>
           
-          <img src="./images/poop.jpg"
+          <img src="./images/запор 2.jpg"
           alt="poop" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3720,6 +3720,12 @@ content:`
 <h2>❌ Какие препараты мы НЕ рекомендуем использовать для слабительного эффекта на курсе</h2>
 <h2>Бисакодил</h2>
 <h3>Почему в нашем блэк-листе стоит именно он?</h3>
+
+          <img src="./images/бисак.jpg"
+          alt="бисакодил" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
           <p>
           ・ Потому что бисакодил действует очень «варварским» способом, что оправдывает его
           низкую цену в аптеке, но очень высокую цену в виде последствий
@@ -3812,8 +3818,8 @@ content:`
           на таком же уровне, как и фраза сломанной электронике: «просто не зависай и работай»
           </p>
 
-          <img src="./images/ano8.JPG"
-          alt="ano" 
+          <img src="./images/еда 2.jpg"
+          alt="хк еда" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -3866,7 +3872,7 @@ content:`
           </p>
           </div>
 
-          <img src="./images/kosti.jpg"
+          <img src="./images/ано2.jpg"
           alt="Фото2"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -3891,7 +3897,12 @@ content:`
           что боится поправиться от лишних калорий в спиртном
           </p>
           </div>
-            
+
+          <img src="./images/ано1.JPG"
+          alt="Фото1"
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
+          
 <h2>⟣Булимия⟢</h2>
           <p>
           — замкнутый круг «срыв-наказание»
@@ -3910,6 +3921,11 @@ content:`
           </p>
           </div>
 
+          <img src="./images/ano8.JPG"
+          alt="Фото8"
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
+          
 <h2>⟣Преорексия⟢</h2>
           <p>
           — одержимость спортом в положении
@@ -3920,6 +3936,11 @@ content:`
           вес во время вынашивания ребенка
           </p>
 
+          <img src="./images/разбитые весы.JPG"
+          alt="весы"
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
+          
 <h2>⟣Бигорексия⟢</h2>
           <p>
           (мужская анорексия) — когда человеку кажется, что он слишком худой и «хилый», 
@@ -3928,8 +3949,8 @@ content:`
           Он живет в зале и одержим ростом мышц
           </p>
           
-          <img src="./images/holodilnik.JPG"
-          alt="holodilnik" 
+          <img src="./images/фигура с мишкой.JPG"
+          alt="мишка" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3961,15 +3982,20 @@ content:`
           а люди среднего или полного телосложения с зелено-серым цетом кожи, плохим запахом из рта
           из-за разрушающихся зубов и частого вызова рвоты с желудочным соком
           </p>
-
+          
+          <img src="./images/холодильник.JPG"
+          alt="холодильник" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
           <p>
           <b>Люди с анорексией</b> – не исчезающие романтизированные девушки из фильмов,
           а измученные своей болезнью люди с очаговыми залысинами на голове из-за недостатка витаминов,
           с вечно болезненными пролежнями на копчике из-за недостатка жировой массы и отсутствия сил двигаться
           </p>
           
-          <img src="./images/cleanfood2.jpg"
-          alt="cleanfood" 
+          <img src="./images/ано5.JPG"
+          alt="анокукла" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4071,7 +4097,7 @@ content:`
             <li>Мысленно рассчитывать, сколько придется пройти шагов после определенного блюда</li>
           </ul>
           
-          <img src="./images/bulochka.jpg"
+          <img src="./images/булка.jpg"
           alt="fearfood"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4089,17 +4115,17 @@ content:`
             <li>Есть ли ощущение, что некоторые продукты мне нужно «заслужить» тренировкой или ограничениями?</li>
           </ul>
 
+          <img src="./images/еда 1.jpg"
+          alt="hkfood"
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+
           <div class="info-box">
           <p>
           <b>Фанфакт</b>: Со временем у тревожных и контролирующих людей список «чистых»
           продуктов становится все меньше и скуднее
           </p>
           </div>
-
-          <img src="./images/hellokittyfood.jpg"
-          alt="hkfood"
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
         },
 
@@ -4116,7 +4142,7 @@ content:`
             <li>Продукты с маркировкой «фитнес», «лайт», «0%»</li>
           </ul>
 
-          <img src="./images/food.jpg"
+          <img src="./images/еда 3.jpg"
           alt="Фото16" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4125,12 +4151,11 @@ content:`
           <ul>
             <li>Хлеб</li>
             <li>Масло, сыр, орехи</li>
-            <li>Кабачки, брокколи, яблоки</li>
             <li>Выпечка, арахисовая паста, пицца, мороженое</li>
             <li>Шоколад, фастфуд, макароны</li>
           </ul>
           
-          <img src="./images/tortik.jpg"
+          <img src="./images/торт.jpg"
           alt="tortik" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4168,7 +4193,7 @@ content:`
           отвечающие за рпп-привычки, могут активироваться снова, <b>что приведет к рецидиву</b>
           </p>
 
-          <img src="./images/zavtrak.jpg"
+          <img src="./images/каша.jpg"
           alt="zavtrak" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4206,7 +4231,7 @@ content:`
           </p>
           </div>        
 
-          <img src="./images/screenarttmlk.jpg"
+          <img src="./images/сон.JPG"
           alt="donteat" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4232,7 +4257,7 @@ pages:  [
 heading: "Реально ли сохранить зубы на курсе и обязательно ли нужен кальций",
 content:`
 
-          <img src="./images/dentist.jpg"
+          <img src="./images/клиника стом.JPG"
           alt="teeth" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4285,7 +4310,7 @@ content:`
           ✓ Обратиться к стоматологу для осмотра и составления анамнеза
           </p>
 
-          <img src="./images/teethinside.JPG"
+          <img src="./images/зуб изнутри.jpg"
           alt="teeth" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4345,6 +4370,11 @@ content:`
           но и на качество рациона
           </p>
 
+          <img src="./images/установка стом.jpg"
+          alt="teeth" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
           <p>
           ↪︎ Кальций важен, но принимать его автоматически всем подряд не нужно
           <br>
@@ -4426,13 +4456,7 @@ content:`
           кожа просто постоянно находится во влажном и раздраженном состоянии
           </p>
           </div>
-
-          <img src="./images/skincare2.JPG"
-          alt="skin" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
-
 <h2>❸ Третий вариант: Влияние на уже существующую болезнь</h2>
 <h3>Если у тебя есть склонность к:</h3>
           <p>
@@ -4488,6 +4512,11 @@ content:`
           ❌ А вот системные ретиноиды требуют гораздо большей осторожности
           </p>
 
+          <img src="./images/skincare2.JPG"
+          alt="skin" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
 <h2>К наружным ретиноидам относятся:</h2>
           <p>
           ✧ Третиноин
@@ -4673,7 +4702,7 @@ content:`
           </p>
           </div>
           
-          <img src="./images/hairbrush.jpg"
+          <img src="./images/расческа.jpg"
           alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4773,7 +4802,7 @@ content:`
           
 <h2>１Никотиновая кислота</h2>
 
-          <img src="./images/IMG_6227.jpg"
+          <img src="./images/никотинка.jpg"
           alt="nikotinka" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4804,7 +4833,7 @@ content:`
 
 <h2>𝟚 Кислотный пилинг для кожи головы</h2>
 
-          <img src="./images/IMG_6228.jpg"
+          <img src="./images/пилинг.jpg"
           alt="piling" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4834,7 +4863,7 @@ content:`
 
 <h2>𝟛 Масло розмарина</h2>
 
-          <img src="./images/IMG_6229.jpg"
+          <img src="./images/масло розмарина.jpg"
           alt="maslo" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4874,7 +4903,7 @@ content:`
 
 <h2>𝟜 Эсвицин</h2>
 
-          <img src="./images/IMG_6230.jpg"
+          <img src="./images/эсвицин.jpg"
           alt="esvicin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4902,7 +4931,7 @@ content:`
 
 <h2>𝟝 Маска для корней волос</h2>
 
-          <img src="./images/IMG_6231.JPG"
+          <img src="./images/маска.JPG"
           alt="maska" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -4930,7 +4959,7 @@ content:`
 
 <h2>𝟞 Аппликатор для нанесения средств на кожу головы</h2>
 
-          <img src="./images/IMG_6232.jpg"
+          <img src="./images/аппликатор.jpg"
           alt="applikator" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -5006,7 +5035,7 @@ content:`
           потому что волосы у разных людей растут в исключительно разной скорости
           </p>
 
-          <img src="./images/haircut.JPG"
+          <img src="./images/стрижка.JPG"
           alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -5030,7 +5059,7 @@ content:`
           </p>
           </div>
           
-          <img src="./images/longhair.JPG"
+          <img src="./images/волосы.JPG"
           alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
