@@ -870,7 +870,7 @@ content:`
           </p>
           </div>
 
-          <img src="./iimages/ано6.JPG"
+          <img src="./images/tucha.JPG"
           alt="тучка" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1295,11 +1295,6 @@ content:`
           <p>
           2 упаковки (всего потребуется 45 капсул)
           </p>
-          
-<h2>Стоимость</h2>
-          <p>
-          ± 850₽ в нашем тгк
-          </p>
          
 <h2>Подходит если</h2>
           <p>
@@ -1323,7 +1318,7 @@ content:`
             <li>Цветы гибискуса</li>             
            </ul>  
 
-          <img src="./images/плюс синий 1.jpg"
+          <img src="./images/plus1.jpg"
           alt="blue" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1391,7 +1386,7 @@ content:`
 
 <h3>Вариант с радужными деталями и кьюар-кодом</h3>
 
-          <img src="./images/плюс радужный ориг.jpg"
+          <img src="./images/rainbowplus.jpg"
           alt="orig plusrainbow" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1489,7 +1484,7 @@ pages:  [
 heading: "Molecule Premium",
 content:`
 
-          <img src="./images/premupack2.jpg"
+          <img src="./images/млк прем описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1537,7 +1532,7 @@ content:`
             <li>Цветы гибискуса</li>             
           </ul>  
 
-          <img src="./images/premupack.jpg"
+          <img src="./images/прем коробка.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1587,7 +1582,7 @@ content:`
           ♡ матовый, с белыми надписями «molecule plus premium» по диагонали         
           </p>
           
-          <img src="./images/premupack3.jpg"
+          <img src="./images/прем упаковка.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1600,14 +1595,14 @@ content:`
           ♡ внутри желто-коричневый порошок, пахнущий травами
           </p>
           
-          <img src="./images/premsostav.jpg"
+          <img src="./images/прем капсула.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Даты сроков годности и описание коробок оригинальных упаковок</h2>
 
-          <img src="./images/prem-orig.jpg"
+          <img src="./images/премиум ориг.jpg"
           alt="orig prem" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
