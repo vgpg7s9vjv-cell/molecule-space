@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link
-href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap"
 rel="stylesheet"
   >
 
@@ -433,6 +433,25 @@ margin: 8px auto 28px;
     font-size:22px; 
   } }
 
+
+/* ---------- DAILY HEART PROGRESS ---------- */
+.daily-heart-card{margin:14px 0 16px;padding:17px 15px 13px;border:1px solid var(--line);border-radius:23px;background:var(--card);color:var(--text);box-shadow:0 14px 38px rgba(0,0,0,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+.daily-heart-heading{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.daily-heart-heading>span{font-size:15px;font-weight:800;letter-spacing:.02em}
+.daily-heart-heading small{font-size:10px;color:var(--muted)}
+.daily-heart-visual{width:min(100%,270px);margin:2px auto -3px}
+.daily-heart-svg{display:block;width:100%;height:auto;overflow:visible}
+.daily-heart-track{fill:var(--card);stroke:var(--accent-soft);stroke-width:7;stroke-linejoin:round}
+.daily-heart-percent{fill:var(--text);font-size:43px;font-weight:800;letter-spacing:-1.5px}
+.daily-heart-caption{fill:var(--button-text);font-size:12px;font-weight:600}
+#dailyHeartFill{transition:y .75s cubic-bezier(.2,.75,.25,1)}
+.daily-heart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:3px}
+.daily-heart-stats>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:14px;background:var(--line-soft)}
+.daily-heart-stats>div>span{font-size:16px}
+.daily-heart-stats strong{font-size:12px;font-weight:800}
+.daily-heart-stats small{font-size:9px;color:var(--muted)}
+.daily-heart-note{margin:10px 0 0;text-align:center;color:var(--muted);font-size:9px;line-height:1.4}
+
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -447,9 +466,13 @@ margin: 8px auto 28px;
   <div class="home-glow glow-two"></div> 
   <div class="home-content">
     
-  <div class="home-topbar">    
-    
-
+  <div class="home-topbar">
+    <div class="hospital-wordmark" aria-label="hospital nurse slash 113">
+      <span class="hospital-wordmark-sparkle" aria-hidden="true">✦</span>
+      <span class="hospital-wordmark-title">hospital nurse<span class="hospital-wordmark-slash">/</span><span class="hospital-wordmark-number">113</span></span>
+      <span class="hospital-wordmark-caption">by molecule hospital</span>
+      <span class="hospital-wordmark-sparkle hospital-wordmark-sparkle-right" aria-hidden="true">✧</span>
+    </div>
   </div>
     
   <div class="app-wrapper">
@@ -489,6 +512,36 @@ margin: 8px auto 28px;
         </span>
         </button>
     
+<section class="daily-heart-card" aria-label="Прогресс за день">
+  <div class="daily-heart-heading">
+    <span>твой день</span>
+    <small>заполни все сердечко ♡₊⋆</small>
+  </div>
+  <div class="daily-heart-visual">
+    <svg class="daily-heart-svg" viewBox="0 0 300 270" role="img" aria-labelledby="dailyHeartTitle dailyHeartDesc">
+      <title id="dailyHeartTitle">Прогресс за день</title>
+      <desc id="dailyHeartDesc">Сердце заполняется по мере выполнения отмеченных задач</desc>
+      <defs>
+        <clipPath id="dailyHeartClip"><path d="M150 246 C126 222 22 139 22 78 C22 8 111 -12 150 55 C189 -12 278 8 278 78 C278 139 174 222 150 246Z"/></clipPath>
+        <linearGradient id="dailyHeartGradient" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--accent-soft)"/><stop offset="100%" stop-color="var(--accent-soft)"/>
+        </linearGradient>
+      </defs>
+      <path class="daily-heart-track" d="M150 246 C126 222 22 139 22 78 C22 8 111 -12 150 55 C189 -12 278 8 278 78 C278 139 174 222 150 246Z"/>
+      <g clip-path="url(#dailyHeartClip)">
+        <rect id="dailyHeartFill" x="0" y="246" width="300" height="260" fill="url(#dailyHeartGradient)"/>
+      </g>
+      <text id="dailyHeartPercent" x="150" y="126" text-anchor="middle" class="daily-heart-percent">0%</text>
+      <text id="dailyHeartCaption" x="150" y="153" text-anchor="middle" class="daily-heart-caption">выполнено</text>
+    </svg>
+  </div>
+  <div class="daily-heart-stats">
+    <div><span>💧</span><strong id="dailyHeartWater">0%</strong><small>вода</small></div>
+    <div><span>💊</span><strong id="dailyHeartSupplements">0 / 0</strong><small>витамины</small></div>
+    <div><span>♡</span><strong id="dailyHeartTasks">0 / 0</strong><small>всего задач</small></div>
+  </div>
+</section>
+
 <div class="card-base water-card" style="opacity: 1; transform: none;">
   <div class="water-top">
     <div class="water-left">
