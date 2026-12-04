@@ -1503,11 +1503,6 @@ content:`
           <p>
           2 упаковки (всего потребуется 60 капсул)
           </p>
-          
-<h2>Стоимость</h2>
-          <p>
-          ± 800₽ в нашем тгк
-          </p>
          
 <h2>Подходит если</h2>
           <p>
@@ -1653,7 +1648,7 @@ pages:  [
 heading: "Molecule Ultra",
 content:`
 
-          <img src="./images/ultraupack.jpg"
+          <img src="./images/ультра описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1671,11 +1666,6 @@ content:`
 <h2>Количество упаковок на курс</h2>
           <p>
           1 упаковка
-          </p>
-          
-<h2>Стоимость</h2>
-          <p>
-          ± 1200₽
           </p>
 
 <h2>Подходит если</h2>
@@ -1739,13 +1729,13 @@ content:`
           </ul>  
 
 <h2>Пакетик и капсулы:</h2>
-          <img src="./images/ultratabletki.JPG"
+          <img src="./images/ультра упаковка.JPG"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Что внутри:</h2>
-          <img src="./images/ultrasostav.jpg"
+          <img src="./images/ультра капсула.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1768,7 +1758,7 @@ pages:  [
 heading: "Molecule Plus/Premium ЖБ",
 content: `
 
-          <img src="./images/zbupack.jpg"
+          <img src="./images/жб описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1818,15 +1808,15 @@ content: `
           </ul>
           
           <p>          
-          <b>Есть два варианта упаковки:</b>
+          <b>Есть два варианта таблеток:</b>
           <ul>
-            <li><b>2024-2029г</b> бело-голубые капсулы Premium</li>
-            <li><b>2025-2030г</b> полностью белые капсулы Plus</li>
+            <li><b>бело-голубые капсулы</b></li>
+            <li><b>полностью белые капсулы</b></li>
           </ul>
           Обе версии оригинальные и не отличаются составом
           </p>
 
-          <img src="./images/mlkzhb.jpg"
+          <img src="./images/жб синяя 2.jpg"
           alt="mlkzhb" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1861,6 +1851,11 @@ content: `
             <li>жб → neo — <b>30 дней</b></li>             
             <li>жб → pro — <b>30 дней</b></li> 
           </ul>     
+
+          <img src="./images/жб фото серое.jpg"
+          alt="mlkzhb" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
         }
         ]
@@ -1880,7 +1875,7 @@ pages:  [
 heading: "Supressa",
 content:`
 
-          <img src="./images/supressabanka.jpg"
+          <img src="./images/супресса описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1899,11 +1894,6 @@ content:`
 <h2>Количество упаковок на 30дневный курс<h2>
           <p> 
           1 упаковка
-          </p>
-          
-<h2>Стоимость</h2>
-          <p> 
-          ± 900₽
           </p>
 
 <h2>Подходит если</h2>
@@ -1926,12 +1916,6 @@ content:`
             <li>Экстракт зеленого кофе</li>
             <li>Экстракт зеленого чая</li>            
           </ul> 
-
-<h2>Что внутри:</h2>
-          <img src="./images/supressasostav.jpg"
-          alt="sostav" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Если твой ИМТ</h2>
           <ul>
@@ -1940,6 +1924,11 @@ content:`
             <li><b>Выше</b> нормы: 7-10 кг</li>
           </ul> 
 
+          <img src="./images/images/супресса коробка.jpg"
+          alt="upack" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+          
 <h2>Правила приема</h2>
           <ul>
             <li><b>1ая неделя</b>: по 1 капсуле <b>день через день</b> сразу после плотного приема пищи, независимо от времени суток</li>
@@ -1959,6 +1948,12 @@ content:`
             <li>supressa → neo — <b>14 дней</b></li> 
             <li>supressa → pro — <b>14 дней</b></li>   
           </ul>    
+
+<h2>Что внутри:</h2>
+          <img src="./images/супресса капсула.jpg"
+          alt="sostav" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
         }
         ]
@@ -1978,7 +1973,7 @@ pages:  [
 heading: "Mineral Balance",
 content: `
 
-          <img src="./images/mineralupack.JPG"
+          <img src="./images/минерал описание.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1997,11 +1992,6 @@ content: `
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
           1 упаковка
-          </p>
-          
-<h2>Стоимость</h2>
-          <p> 
-          ± 500₽ в нашем тгк
           </p>
 
 <h2>Подходит если</h2>
@@ -2023,7 +2013,7 @@ content: `
             <li>Экстракт померанца</li>
           </ul> 
 
-          <img src="./images/mineralbears.jpg"
+          <img src="./images/минерал коробка.JPG"
           alt="минерал" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2063,20 +2053,13 @@ content: `
 
 <h2>Пакетик и капсулы:</h2>
 
-          <img src="./images/mineralupack2.jpg"
+          <img src="./images/минерал упаковка.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
-          <img src="./images/mineraltabletki.jpg"
+          <img src="./images/минерал капсула.jpg"
           alt="kapsulki" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-                    
-<h2>Что внутри:</h2>
-
-          <img src="./images/mineralsostav.jpg"
-          alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
