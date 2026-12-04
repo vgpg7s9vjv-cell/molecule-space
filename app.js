@@ -408,6 +408,10 @@ topics: []
     Общие правила БАДов
 --------------------------*/
       
+/*--------------------------
+    Общие правила БАДов
+--------------------------*/
+      
   "base-basic": {
 
 section: "base",
@@ -641,7 +645,6 @@ content:`
           </p>
         `
         }, 
-   
         {
 heading: "Плато",
 content:`
@@ -686,7 +689,6 @@ content:`
           организм воспринимает низкий дефицит(менее 10% от bmi) как обычный дневной обмен веществ,
           не запускает процесс похудения и даже БАДы не способны будут помочь
           </p>
-          
 <h3>➁ Недостаточное количество выпиваемой жидкости в сутки</h3>
           <p>
           ✧ Отсутствие нормального количества чистой воды = отеки
@@ -775,8 +777,7 @@ content:`
           <p>
           Игнорирование своего диагноза в любом из этих перечней ведет к <b>неизвестным последствиям</b>
           </p>
-          </div>
-
+          </div>          
 <h3>➇ Эмоциональный/стрессовый голод</h3>
           <p>
           Ощущение голода и высокий аппетит на фоне стресса/скуки = <b>нарушение в работе естественной
@@ -794,6 +795,7 @@ content:`
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `  
         },
+
 
         {
 heading: "Как избежать плато?",
@@ -921,7 +923,7 @@ content:`
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
-        }
+        }          
         ]
         },
 
@@ -942,7 +944,7 @@ content:`
 <h2>🧬 Что вообще такое сибутрамин?</h2>
           <p>
           <b><i>Сибутрамин</i></b> — это синтетический лекарственный препарат, который разработала
-          компания <b>«Knoll Pharmaceuticals»</b> в 1980х годах
+          компания <b>«Knoll Pharmaceuticals»</b> в 1980х годах
           </p>
           <p>
           Изначально его пытались исследовать как антидепрессант, но выраженного антидепрессивного эффекта не получили
@@ -950,8 +952,8 @@ content:`
           Зато, обнаружили сильное снижение аппетита
           </p>
           <p>
-          Позже права перешли к <b>«Abbott Laboratories»</b>, которая выпустила его под торговым названием <b>«Meridia»</b>
-          (США) и <b>«Reductil»</b> (Европа)
+          Позже права перешли к <b>«Abbott Laboratories»</b>, которая выпустила его под торговым названием <b>«Meridia»</b>
+          (США) и <b>«Reductil»</b> (Европа)
           </p>
           
           <img src="./images/сибутрамин.jpg"
@@ -959,6 +961,7 @@ content:`
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
+
 <h2>🔬 Как работает сибутрамин?</h2>
           <p>
           Он блокирует обратный захват серотонина, норадреналина и немного дофамина
@@ -1154,7 +1157,7 @@ content:`
           <p>
           в 2023 году ведомство Рейнланд-Пфальц(Германия) отправила на экспертизу неизвестный китайский препарат
           под названием «Молекула», которую местный житель <b>заказал с Amazon'а из Гонконга</b>,
-          и в которой обнаружили сибутрамин и фенолфталеин
+          и в которой обнаружили сибутрамин и фенолфталеин
           </p>
           </div>
 
@@ -1273,7 +1276,7 @@ pages:  [
 heading: "Molecule Plus",
 content:`
 
-          <img src="./images/плюс описание.jpg"
+          <img src="./images/mlk-blue3.jpg"
           alt="plus1" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1291,6 +1294,11 @@ content:`
 <h2>Количество упаковок на 30дневный курс</h2>
           <p>
           2 упаковки (всего потребуется 45 капсул)
+          </p>
+          
+<h2>Стоимость</h2>
+          <p>
+          ± 850₽ в нашем тгк
           </p>
          
 <h2>Подходит если</h2>
@@ -1315,7 +1323,7 @@ content:`
             <li>Цветы гибискуса</li>             
            </ul>  
 
-          <img src="./images/плюс синий 3.jpg"
+          <img src="./images/mlk-blue1.jpg"
           alt="blue" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1345,8 +1353,6 @@ content:`
             <li>plus → ozempic — <b>7 дней</b></li>
             <li>plus → neo — <b>14 дней</b></li>      
             <li>plus → pro — <b>14 дней</b></li> 
-            <li>plus → А1 — <b>14 дней</b></li>
-            <li>plus → Берберин — <b>10 дней</b></li>
            </ul>   
         `
         },
@@ -1363,7 +1369,7 @@ content:`
           ♡ белый, глянцевый с серебряными надписями «molecule plus» по диагонали
           </p>
 
-          <img src="./images/плюс коробка.jpg"
+          <img src="./images/plusupack.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1372,7 +1378,7 @@ content:`
           <p>
           ♡ белая, без надписей
           </p>
-          <img src="./images/плюс таблетки.jpg"
+          <img src="./images/mlk-tabletki.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1389,7 +1395,7 @@ content:`
 
 <h3>Вариант с радужными деталями и кьюар-кодом</h3>
 
-          <img src="./images/плюс радужный ориг.jpg"
+          <img src="./images/plus-golofraphy.jpg"
           alt="orig plusrainbow" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1438,7 +1444,7 @@ content:`
           
 <h3>Вариант с серебряными деталями и без кьюар-кода</h3>
 
-          <img src="./images/плюс серебр ориг.jpg"
+          <img src="./images/plus-silver.jpg"
           alt="origplussilver" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1459,7 +1465,7 @@ content:`
 
 <h2>Сравнение двух разных партий</h2>
 
-          <img src="./images/сравнение плюс капсул.jpg"
+          <img src="./images/sravnenije.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1487,7 +1493,7 @@ pages:  [
 heading: "Molecule Premium",
 content:`
 
-          <img src="./images/млк прем описание.jpg"
+          <img src="./images/premupack2.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1505,6 +1511,11 @@ content:`
 <h2>Количество упаковок на 30дневный курс</h2>
           <p>
           2 упаковки (всего потребуется 60 капсул)
+          </p>
+          
+<h2>Стоимость</h2>
+          <p>
+          ± 800₽ в нашем тгк
           </p>
          
 <h2>Подходит если</h2>
@@ -1530,7 +1541,7 @@ content:`
             <li>Цветы гибискуса</li>             
           </ul>  
 
-          <img src="./images/прем коробка.jpg"
+          <img src="./images/premupack.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1562,8 +1573,6 @@ content:`
             <li>premium → ozempic — <b>7 дней</b></li>
             <li>premium → neo — <b>14 дней</b></li>             
             <li>premium → pro — <b>14 дней</b></li> 
-            <li>premium → А1 — <b>14 дней</b></li>
-            <li>premium → Берберин — <b>10 дней</b></li>
           </ul>    
         `
         },
@@ -1582,7 +1591,7 @@ content:`
           ♡ матовый, с белыми надписями «molecule plus premium» по диагонали         
           </p>
           
-          <img src="./images/прем упаковка.jpg"
+          <img src="./images/premupack3.jpg"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1595,14 +1604,14 @@ content:`
           ♡ внутри желто-коричневый порошок, пахнущий травами
           </p>
           
-          <img src="./images/прем капсула.jpg"
+          <img src="./images/premsostav.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Даты сроков годности и описание коробок оригинальных упаковок</h2>
 
-          <img src="./images/премиум ориг.jpg"
+          <img src="./images/prem-orig.jpg"
           alt="orig prem" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1653,7 +1662,7 @@ pages:  [
 heading: "Molecule Ultra",
 content:`
 
-          <img src="./images/ультра описание.jpg"
+          <img src="./images/ultraupack.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1671,6 +1680,11 @@ content:`
 <h2>Количество упаковок на курс</h2>
           <p>
           1 упаковка
+          </p>
+          
+<h2>Стоимость</h2>
+          <p>
+          ± 1200₽
           </p>
 
 <h2>Подходит если</h2>
@@ -1731,18 +1745,16 @@ content:`
             <li>ultra → ozempic — <b>7 дней</b></li>
             <li>ultra → neo — <b>14 дней</b></li>  
             <li>ultra → pro — <b>14 дней</b></li> 
-            <li>ultra → А1 — <b>14 дней</b></li>
-            <li>ultra → Берберин — <b>10 дней</b></li>
           </ul>  
 
 <h2>Пакетик и капсулы:</h2>
-          <img src="./images/ультра упаковка.JPG"
+          <img src="./images/ultratabletki.JPG"
           alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Что внутри:</h2>
-          <img src="./images/ультра капсула.jpg"
+          <img src="./images/ultrasostav.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1765,7 +1777,7 @@ pages:  [
 heading: "Molecule Plus/Premium ЖБ",
 content: `
 
-          <img src="./images/жб описание.jpg"
+          <img src="./images/zbupack.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1783,6 +1795,11 @@ content: `
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
           2 упаковки (всего потребуется 40 капсул)
+          </p>
+          
+<h2>Стоимость</h2>
+          <p> 
+          ± 1500₽
           </p>
 
 <h2>Подходит если:</h2>
@@ -1812,13 +1829,13 @@ content: `
           <p>          
           <b>Есть два варианта упаковки:</b>
           <ul>
-            <li>бело-голубые капсулы</li>
-            <li>полностью белые капсулы</li>
+            <li><b>2024-2029г</b> бело-голубые капсулы Premium</li>
+            <li><b>2025-2030г</b> полностью белые капсулы Plus</li>
           </ul>
           Обе версии оригинальные и не отличаются составом
           </p>
 
-          <img src="./images/жб фото серое.jpg"
+          <img src="./images/mlkzhb.jpg"
           alt="mlkzhb" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1842,11 +1859,6 @@ content: `
           </p>
           </div>
 
-          <img src="./images/жб синяя 2.jpg"
-          alt="pack" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-          
 <h2>Перерывы послее курса Molecule ЖБ</h2>
           <ul>
             <li>жб → жб — <b>30 дней</b></li>
@@ -1857,14 +1869,7 @@ content: `
             <li>жб → ozempic — <b>14 дней</b></li>
             <li>жб → neo — <b>30 дней</b></li>             
             <li>жб → pro — <b>30 дней</b></li> 
-            <li>жб → А1 — <b>14 дней</b></li>
-            <li>жб → Берберин — <b>10 дней</b></li>
           </ul>     
-
-          <img src="./images/жб синяя 3.jpg"
-          alt="pack" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
         `
         }
         ]
@@ -1884,14 +1889,14 @@ pages:  [
 heading: "Supressa",
 content:`
 
-          <img src="./images/супресса описание.jpg"
+          <img src="./images/supressabanka.jpg"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Что из себя представляет</h2>
           <p>
-          Считается по градации сильнее,
+          Ныне запрещенный БАД, который считается по градации сильнее,
           чем Плюс и Прем, но слабее, чем ЖБ и Ультра, 36 капсул
           </p>
           
@@ -1903,6 +1908,11 @@ content:`
 <h2>Количество упаковок на 30дневный курс<h2>
           <p> 
           1 упаковка
+          </p>
+          
+<h2>Стоимость</h2>
+          <p> 
+          ± 900₽
           </p>
 
 <h2>Подходит если</h2>
@@ -1927,7 +1937,7 @@ content:`
           </ul> 
 
 <h2>Что внутри:</h2>
-          <img src="./images/супресса капсула.jpg"
+          <img src="./images/supressasostav.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -1945,11 +1955,6 @@ content:`
             <li><b>Продолжение курса</b>: по 1 капсуле каждый день сразу после первого плотного приема пищи</li> 
           </ul>    
 
-          <img src="./images/супресса коробка.jpg"
-          alt="pack" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));">
-          
 <h2>Перерывы после курса Supressa</h2>
           <ul>
             <li>supressa → supressa — <b>21 день</b></li>
@@ -1962,8 +1967,6 @@ content:`
             <li>supressa → ozempic — <b>7 дней</b></li>
             <li>supressa → neo — <b>14 дней</b></li> 
             <li>supressa → pro — <b>14 дней</b></li>   
-            <li>supressa → А1 — <b>14 дней</b></li>
-            <li>supressa → Берберин — <b>10 дней</b></li>
           </ul>    
         `
         }
@@ -1984,7 +1987,7 @@ pages:  [
 heading: "Mineral Balance",
 content: `
 
-          <img src="./images/минерал описание.jpg"
+          <img src="./images/mineralupack.JPG"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2003,6 +2006,11 @@ content: `
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
           1 упаковка
+          </p>
+          
+<h2>Стоимость</h2>
+          <p> 
+          ± 500₽ в нашем тгк
           </p>
 
 <h2>Подходит если</h2>
@@ -2024,7 +2032,7 @@ content: `
             <li>Экстракт померанца</li>
           </ul> 
 
-          <img src="./images/минерал коробка.JPG"
+          <img src="./images/mineralbears.jpg"
           alt="минерал" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2060,20 +2068,23 @@ content: `
             <li>mineral → heedly slimcomplex — <b>7 дней</b></li> 
             <li>mineral → neo — <b>14 дней</b></li> 
             <li>mineral → pro — <b>14 дней</b></li> 
-            <li>mineral → А1 — <b>14 дней</b></li>
-            <li>mineral → Берберин — <b>10 дней</b></li>
           </ul>  
 
-<h2>Пакетик:</h2>
+<h2>Пакетик и капсулы:</h2>
 
-          <img src="./images/минерал упаковка.jpg"
+          <img src="./images/mineralupack2.jpg"
           alt="pack" 
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
+                    
+          <img src="./images/mineraltabletki.jpg"
+          alt="kapsulki" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
 <h2>Что внутри:</h2>
 
-          <img src="./images/минерал капсула.jpg"
+          <img src="./images/mineralsostav.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2095,7 +2106,7 @@ pages:  [
         {
 heading: "Heedly Slim-Complex",
 content:`
-          <img src="./images/heedly коробка.JPG"
+          <img src="./images/heedlyupack.JPG"
           alt="pack" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2162,8 +2173,6 @@ content:`
             <li>heedly → ozempic — <b>7 дней</b></li> 
             <li>heedly → neo — <b>14 дней</b></li>
             <li>heedly → pro — <b>14 дней</b></li> 
-            <li>heedly → А1 — <b>14 дней</b></li>
-            <li>heedly → Берберин — <b>10 дней</b></li>
           </ul>     
         `
         }
@@ -2184,7 +2193,7 @@ pages:  [
 heading: "Редуксин",
 content: `
 
-          <img src="./images/редуксин описание.jpg"
+          <img src="./images/reduksin.jpg"
           alt="reduksin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2239,14 +2248,12 @@ content: `
 
 <h2>Правила приема</h2>
           <ul>
-            <li>На протяжении всего курса</b>: по 1 капсуле до или во время первого приема пищи</li>
-            <br>
-            курс Редуксина может длиться до 4х месяцев, то есть, <b>до 4х курсов подряд</b>
+            <li><b>На протяжении всего курса</b>: по 1 капсуле до или во время первого приема пищи</li>         
           </ul>   
 
 <h2>Что внутри:</h2>
 
-          <img src="./images/редуксин капсула.jpg"
+          <img src="./images/reducsostav.jpg"
           alt="sostav" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2269,7 +2276,7 @@ pages:  [
 heading: "Swapx Neo/Pro",
 content: `
 
-          <img src="./images/свапиксы 3.JPG"
+          <img src="./images/IMG_6219.JPG"
           alt="packsneopro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2280,7 +2287,7 @@ content: `
           
 <h2>Swapx Neo</h2>
 
-          <img src="./images/свапикс нео описание.jpg"
+          <img src="./images/IMG_6220.JPG"
           alt="packsneopro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2323,7 +2330,7 @@ content: `
             <li>Гуарана</li>
           </ul> 
 
-          <img src="./images/свапиксы 2.JPG"
+          <img src="./images/swapxneo.jpg"
           alt="swapxneo" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2353,20 +2360,18 @@ content: `
             <li>neo → mineral — <b>7-10 дней</b></li>
             <li>neo → heedly slimcomplex — <b>10 дней</b></li>
             <li>neo → ozempic — <b>10 дней</b></li>
-            <li>neo → А1 — <b>14 дней</b></li>
-            <li>neo → Берберин — <b>10 дней</b></li>
           </ul>
 
 <h2>Как выглядят капсулы:</h2>
 
-          <img src="./images/нео упаковка.jpg"
+          <img src="./images/IMG_6223.jpg"
           alt="swapxprokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что внутри:</h2>
 
-          <img src="./images/нео капсула.jpg"
+          <img src="./images/IMG_6225.jpg"
           alt="swapxneokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2377,7 +2382,7 @@ content: `
 heading: "Swapx Pro",
 content:`       
 
-          <img src="./images/свапикс про описание.jpg"
+          <img src="./images/IMG_6221.JPG"
           alt="packpro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2395,6 +2400,11 @@ content:`
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
           1 упаковка
+          </p>
+          
+<h2>Стоимость</h2>
+          <p> 
+          ± 1600₽
           </p>
         
 <h2>Подходит если</h2>
@@ -2414,8 +2424,8 @@ content:`
             <li>Гуарана</li>
           </ul>
 
-          <img src="./images/свапиксы.JPG"
-          alt="swapx" 
+          <img src="./images/swapxpro.jpg"
+          alt="swapxpro" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -2444,20 +2454,18 @@ content:`
             <li>pro → mineral — <b>7-10 дней</b></li>
             <li>pro → heedly slimcomplex — <b>10 дней</b></li>
             <li>pro → ozempic — <b>10 дней</b></li>
-            <li>pro → А1 — <b>14 дней</b></li>
-            <li>pro → Берберин — <b>10 дней</b></li>
           </ul>  
           
 <h2>Как выглядят капсулы:</h2>
 
-          <img src="./images/про упаковка.jpg"
+          <img src="./images/IMG_6222.jpg"
           alt="swapxprokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что внутри:</h2>
 
-          <img src="./images/про капсула.jpg"
+          <img src="./images/IMG_6226.jpg"
           alt="swapxprokaps" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
@@ -2485,27 +2493,30 @@ content:`
           похудения среди взрослой аудитории наших покупателей, но о нем мало говорят
           </div>  
           
-          <img src="./images/оземпик описание.jpg"
-          alt="описание" 
+          <img src="./images/ozempic.jpg"
+          alt="ozepmic" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
 <h2>Что из себя представляет</h2>
           <p> 
-          Идентичен по действию Минералу, 30 или 60 капсул
+          Идентичен по действию Минералу, 60 капсул
           </p>
           
 <h2>Курс на одну упаковку</h2>
           <p> 
-          60 капсул - 30 дней
-          30 капсул - 15 дней
+          30 дней
            </p>
          
 <h2>Количество упаковок на 30дневный курс</h2>
           <p> 
-          1 упаковка - 60 капсул
-          2 упаковки - 30 капсул
+          1 упаковка
            </p>
+         
+<h2>Стоимость</h2>
+          <p> 
+          ± 650₽
+          </p>
 
 <h2>Подходит если</h2>
           <p> 
@@ -2533,11 +2544,6 @@ content:`
             <li><b>На протяжении всего курса</b>: по 1 капсуле 2 раза в день во время или после приема пищи</li>         
           </ul>  
 
-          <img src="./images/оземпик коробка.jpg"
-          alt="ozepmic" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-          
 <h2>Перерывы после курса Ozempic Pro/Turbo</h2>
           <ul>
             <li>ozempic → ozempic — <b>14 дней</b></li>
@@ -2549,9 +2555,7 @@ content:`
             <li>ozempic → mineral — <b>7-10 дней</b></li>
             <li>ozempic → heedly slimcomplex — <b>14 дней</b></li> 
             <li>ozempic → neo — <b>14 дней</b></li> 
-            <li>ozempic → pro — <b>14 дней</b></li>
-            <li>ozempic → А1 — <b>14 дней</b></li>
-            <li>ozempic → Берберин — <b>10 дней</b></li>
+            <li>ozempic → pro — <b>14 дней</b></li> 
           </ul>     
         `
         }      
@@ -2599,8 +2603,8 @@ content:`
           </p>
           </div>
 
-          <img src="./images/анализы пробирки.JPG"
-          alt="пробирки"
+          <img src="./images/himiya.jpg"
+          alt="chemistry"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -2646,8 +2650,8 @@ content:`
           не дай бог, в тесте на наркотики, не более, чем просто <b>МИФ</b>
           </p>
 
-          <img src="./images/тест нарк.jpg"
-          alt="тест на нарк"
+          <img src="./images/testnarkotiki.jpg"
+          alt="test"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -2677,8 +2681,8 @@ content:`
             <li>Понижение лимфоцитов (стресс организма от быстрой потери веса)</li>
           </ul>
           
-          <img src="./images/мои анализы.jpg"
-          alt="мои анализы"
+          <img src="./images/analizy.jpg"
+          alt="analizy"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -2914,8 +2918,8 @@ content:`
             <li>Фексофенадин (Аллегра)</li>
           </ul> 
 
-          <img src="./images/таблетки розовые.jpg"
-          alt="розовые таблетки"
+          <img src="./images/pills2.JPG"
+          alt="pills"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -2983,8 +2987,8 @@ content:`
             <li>Изотретиноин (Акнекутан, Роаккутан, Сотрет)</li>
           </ul> 
 
-          <img src="./images/таблетки упаковки.jpg"
-          alt="упаковки таблеток"
+          <img src="./images/tabletki4.jpg"
+          alt="tabletki"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3076,8 +3080,8 @@ content:`
           от времени суток и приема еды
           </p>
 
-          <img src="./images/таблетки в тарелке.JPG"
-          alt="таблетки в сердечке"
+          <img src="./images/tabletki3.jpg"
+          alt="tabletki"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3102,8 +3106,8 @@ content:`
             усугубиться проблемы с ЖКТ</li>
           </ul>    
      
-          <img src="./images/таблетки в тарелке 2.jpg"
-          alt="таблетки в тарелке на столе" 
+          <img src="./images/pinkpills.jpg"
+          alt="pills" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3133,8 +3137,8 @@ content:`
           время кровотечения и, соответственно, ухудшает свертываемость крови
           </div>
           
-          <img src="./images/свеча в ванне.JPG"
-          alt="свечка" 
+          <img src="./images/period.JPG"
+          alt="period" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -3206,8 +3210,8 @@ content:`
           </p>
           </div>   
           
-          <img src="./images/месячные.JPG"
-          alt="мем кд" 
+          <img src="./images/periodcare.JPG"
+          alt="period" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -3257,8 +3261,8 @@ content:`
           </p>
           </div>
           
-          <img src="./images/месячные2.jpg"
-          alt="девочка нарисованная" 
+          <img src="./images/delicate.jpg"
+          alt="delicate" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -3311,8 +3315,8 @@ content:`
           кто пьет БАДы для похудения
           </div>
           
-          <img src="./images/запор 2.jpg"
-          alt="запор" 
+          <img src="./images/poop.jpg"
+          alt="poop" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -3582,11 +3586,6 @@ content:`
           низкую цену в аптеке, но очень высокую цену в виде последствий
           </p>
 
-          <img src="./images/бисак.jpg"
-          alt="бисак" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-          
 <h3>Действие:</h3>
           <p>
           Раздражает слизистую толстого кишечника и вызывает сильное сокращение его мышц
@@ -3728,8 +3727,8 @@ content:`
           </p>
           </div>
 
-          <img src="./images/бессонница.jpg"
-          alt="ано"
+          <img src="./images/kosti.jpg"
+          alt="Фото2"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                       
@@ -3790,8 +3789,8 @@ content:`
           Он живет в зале и одержим ростом мышц
           </p>
           
-          <img src="./images/разбитые весы.JPG"
-          alt="весы" 
+          <img src="./images/holodilnik.JPG"
+          alt="holodilnik" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3824,19 +3823,14 @@ content:`
           из-за разрушающихся зубов и частого вызова рвоты с желудочным соком
           </p>
 
-          <img src="./images/ано2.jpg"
-          alt="ано2" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-          
           <p>
           <b>Люди с анорексией</b> – не исчезающие романтизированные девушки из фильмов,
           а измученные своей болезнью люди с очаговыми залысинами на голове из-за недостатка витаминов,
           с вечно болезненными пролежнями на копчике из-за недостатка жировой массы и отсутствия сил двигаться
           </p>
           
-          <img src="./images/ано5.JPG"
-          alt="ано5" 
+          <img src="./images/cleanfood2.jpg"
+          alt="cleanfood" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -3938,8 +3932,8 @@ content:`
             <li>Мысленно рассчитывать, сколько придется пройти шагов после определенного блюда</li>
           </ul>
           
-          <img src="./images/булка.jpg"
-          alt="булка"
+          <img src="./images/bulochka.jpg"
+          alt="fearfood"
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -3956,17 +3950,17 @@ content:`
             <li>Есть ли ощущение, что некоторые продукты мне нужно «заслужить» тренировкой или ограничениями?</li>
           </ul>
 
-          <img src="./images/еда 1.jpg"
-          alt="hkfood"
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-
           <div class="info-box">
           <p>
           <b>Фанфакт</b>: Со временем у тревожных и контролирующих людей список «чистых»
           продуктов становится все меньше и скуднее
           </p>
           </div>
+
+          <img src="./images/hellokittyfood.jpg"
+          alt="hkfood"
+          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
+          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
         },
 
@@ -3983,8 +3977,8 @@ content:`
             <li>Продукты с маркировкой «фитнес», «лайт», «0%»</li>
           </ul>
 
-          <img src="./images/еда 3.jpg"
-          alt="еда3" 
+          <img src="./images/food.jpg"
+          alt="Фото16" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -3992,12 +3986,13 @@ content:`
           <ul>
             <li>Хлеб</li>
             <li>Масло, сыр, орехи</li>
+            <li>Кабачки, брокколи, яблоки</li>
             <li>Выпечка, арахисовая паста, пицца, мороженое</li>
             <li>Шоколад, фастфуд, макароны</li>
           </ul>
           
-          <img src="./images/торт.jpg"
-          alt="торт" 
+          <img src="./images/tortik.jpg"
+          alt="tortik" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -4034,8 +4029,8 @@ content:`
           отвечающие за рпп-привычки, могут активироваться снова, <b>что приведет к рецидиву</b>
           </p>
 
-          <img src="./images/еда 2.jpg"
-          alt="еда2" 
+          <img src="./images/zavtrak.jpg"
+          alt="zavtrak" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                   
@@ -4072,8 +4067,8 @@ content:`
           </p>
           </div>        
 
-          <img src="./images/ано1.JPG"
-          alt="ано1" 
+          <img src="./images/screenarttmlk.jpg"
+          alt="donteat" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -4098,8 +4093,8 @@ pages:  [
 heading: "Реально ли сохранить зубы на курсе и обязательно ли нужен кальций",
 content:`
 
-          <img src="./images/установка стом.jpg"
-          alt="установка" 
+          <img src="./images/dentist.jpg"
+          alt="teeth" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4151,8 +4146,8 @@ content:`
           ✓ Обратиться к стоматологу для осмотра и составления анамнеза
           </p>
 
-          <img src="./images/зуб изнутри.jpg"
-          alt="зуб изнутри" 
+          <img src="./images/teethinside.JPG"
+          alt="teeth" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4211,11 +4206,6 @@ content:`
           но и на качество рациона
           </p>
 
-          <img src="./images/клиника стом.JPG"
-          alt="клиника" 
-          style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
-          box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
-          
           <p>
           ↪︎ Кальций важен, но принимать его автоматически всем подряд не нужно
           <br>
@@ -4251,7 +4241,7 @@ heading: "Как сохранить качество кожи и почему н
 content:`
 
           <img src="./images/skincare1.JPG"
-          alt="баночки" 
+          alt="skin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
           
@@ -4299,7 +4289,7 @@ content:`
           </div>
 
           <img src="./images/skincare2.JPG"
-          alt="баночки" 
+          alt="skin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4544,8 +4534,8 @@ content:`
           </p>
           </div>
           
-          <img src="./images/расческа.jpg"
-          alt="расческа" 
+          <img src="./images/hairbrush.jpg"
+          alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4644,8 +4634,8 @@ content:`
           
 <h2>１Никотиновая кислота</h2>
 
-          <img src="./images/никотинка.jpg"
-          alt="никотинка" 
+          <img src="./images/IMG_6227.jpg"
+          alt="nikotinka" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4675,8 +4665,8 @@ content:`
 
 <h2>𝟚 Кислотный пилинг для кожи головы</h2>
 
-          <img src="./images/пилинг.jpg"
-          alt="пилинг" 
+          <img src="./images/IMG_6228.jpg"
+          alt="piling" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4705,8 +4695,8 @@ content:`
 
 <h2>𝟛 Масло розмарина</h2>
 
-          <img src="./images/масло розмарина.jpg"
-          alt="розмарин" 
+          <img src="./images/IMG_6229.jpg"
+          alt="maslo" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4745,8 +4735,8 @@ content:`
 
 <h2>𝟜 Эсвицин</h2>
 
-          <img src="./images/эсвицин.jpg"
-          alt="эсвицин" 
+          <img src="./images/IMG_6230.jpg"
+          alt="esvicin" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4773,8 +4763,8 @@ content:`
 
 <h2>𝟝 Маска для корней волос</h2>
 
-          <img src="./images/маска айс.JPG"
-          alt="маска" 
+          <img src="./images/IMG_6231.JPG"
+          alt="maska" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4801,8 +4791,8 @@ content:`
 
 <h2>𝟞 Аппликатор для нанесения средств на кожу головы</h2>
 
-          <img src="./images/аппликатор.jpg"
-          alt="аппликатор" 
+          <img src="./images/IMG_6232.jpg"
+          alt="applikator" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4877,8 +4867,8 @@ content:`
           потому что волосы у разных людей растут в исключительно разной скорости
           </p>
 
-          <img src="./images/стрижка.JPG"
-          alt="стрижка" 
+          <img src="./images/haircut.JPG"
+          alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
                     
@@ -4901,8 +4891,8 @@ content:`
           </p>
           </div>
           
-          <img src="./images/волосы.JPG"
-          alt="волосы" 
+          <img src="./images/longhair.JPG"
+          alt="hair" 
           style="width: 100%; height: auto; border-radius: 40px; margin: 15px 0; display: block;
           box-shadow: 0 0px 24px var(--purple, rgba(0, 0, 0, 0.08));"> 
         `
@@ -6470,6 +6460,7 @@ function renderArticle() {
      а прямо в body */
 
   document.body.appendChild(overlay);
+  overlay.classList.add("article-page-enter");
 overlay.style.position = "fixed";
 overlay.style.top = "0";
 overlay.style.left = "0";
@@ -6780,6 +6771,33 @@ function getWaterGlassesCount() {
 }
 
 // 2. Модифицированная функция обновления всех UI элементов воды (на главной и в модальных окнах)
+function updateDailyHeartProgress() {
+  const fill = document.getElementById("dailyHeartFill");
+  if (!fill) return;
+
+  const goal = getWaterGoal();
+  const water = goal > 0 ? Math.max(0, getTodayWater()) : 0;
+  const waterProgress = goal > 0 ? Math.min(1, water / goal) : 0;
+  const supplements = getSupplements();
+  const today = trackerDate();
+  const completedSupplements = supplements.filter(item => getSupplementTaken(item, today)).length;
+
+  // Вода считается пропорционально прогрессу цели, каждый препарат — отдельной отметкой.
+  const taskUnits = (goal > 0 ? 1 : 0) + supplements.length;
+  const completedUnits = (goal > 0 ? waterProgress : 0) + completedSupplements;
+  const percent = taskUnits > 0 ? Math.round((completedUnits / taskUnits) * 100) : 0;
+  const clampedPercent = Math.max(0, Math.min(100, percent));
+
+  fill.setAttribute("y", String(246 - 246 * clampedPercent / 100));
+  document.getElementById("dailyHeartPercent").textContent = `${clampedPercent}%`;
+  document.getElementById("dailyHeartCaption").textContent = clampedPercent === 100 ? "все выполнено ♡" : "выполнено";
+  document.getElementById("dailyHeartWater").textContent = goal > 0 ? `${Math.round(waterProgress * 100)}%` : "—";
+  document.getElementById("dailyHeartSupplements").textContent = `${completedSupplements} / ${supplements.length}`;
+  document.getElementById("dailyHeartTasks").textContent = `${completedUnits % 1 === 0 ? completedUnits : completedUnits.toFixed(1)} / ${taskUnits}`;
+  const desc = document.getElementById("dailyHeartDesc");
+  if (desc) desc.textContent = `Выполнено ${clampedPercent} процентов запланированных отметок за день`;
+}
+
 function refreshHomeTrackers() {
   const supplements = getSupplements();
   const streak = calculateSupplementStreak();
@@ -6889,6 +6907,8 @@ function refreshHomeTrackers() {
   } else if (mainGlassRow && goal === 0) {
     mainGlassRow.innerHTML = `<div class="diary-empty" style="padding:10px 0;">Отслеживание воды выключено в настройках</div>`;
   }
+
+  updateDailyHeartProgress();
 }
 
 // 3. Интеграция автоматического обновления при изменении настроек цели воды
@@ -6985,7 +7005,9 @@ function openTrackerOverlay(id, title, content) {
 }
 
 function renderSupplementTracker() {
-   
+
+const previousOverlay = document.getElementById("supplementTrackerOverlay");
+const previousScrollTop = previousOverlay?.querySelector(".tracker-modal-content")?.scrollTop ?? 0;
 const supplements = getSupplements();
 const today = new Date();
 const todayKey = trackerDate(today);
@@ -7297,6 +7319,14 @@ const overlay = openTrackerOverlay(
           `
 );
 
+// сохраняем положение прокрутки при обновлении календаря/списка
+if (overlay) {
+  const trackerContent = overlay.querySelector(".tracker-modal-content");
+  if (trackerContent) {
+    requestAnimationFrame(() => { trackerContent.scrollTop = previousScrollTop; });
+  }
+}
+
 // 1. Сразу при вызове функции вешаем класс плавной анимации на внутреннее содержимое оверлея
 if (overlay) {
   // Находим контейнер внутри оверлея и даем ему класс проявления
@@ -7351,29 +7381,31 @@ overlay
     setTimeout(renderSupplementTracker, 70);
   });
 
-// Отметка даты (самое важное место!)
+// Отметка даты: обновляем только нажатую ячейку, не пересоздавая календарь.
 overlay
   .querySelectorAll("[data-calendar-date]")
   .forEach(button => {
     button.addEventListener("click", () => {
       const date = button.dataset.calendarDate;
       const item = getSupplements().find(supplement => supplement.id === selectedSupplementId);
-
       if (!item) return;
 
-      // Визуально переключаем состояние кнопки прямо в момент клика
       const isTaken = getSupplementTaken(item, date);
-      button.classList.toggle('is-taken', !isTaken); 
+      const nextTaken = !isTaken;
+      setSupplementTaken(item.id, date, nextTaken);
+      button.classList.toggle("is-done", nextTaken);
+      button.classList.toggle("is-taken", nextTaken);
+      const marker = button.querySelector("i");
+      if (nextTaken && !marker) button.insertAdjacentHTML("beforeend", "<i>☆</i>");
+      if (!nextTaken && marker) marker.remove();
 
-      // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Ощутимый нативный клик при установке галочки/даты
+      const streakValue = overlay.querySelector(".streak-banner strong");
+      if (streakValue) streakValue.textContent = `${calculateSupplementStreak()} дней 🔥`;
+
       if (window.Telegram?.WebApp?.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+        window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
       }
-
-      setSupplementTaken(item.id, date, !isTaken);
       saveCalendarState();
-      
-      setTimeout(renderSupplementTracker, 80);
     });
   });
 
