@@ -3097,11 +3097,11 @@ color: var(--button-text);
 .section-icon {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-around;
   flex: 0 0 38px;
   height: 38px;
   color: var(--card-light);
-  /* font-size: 12px; */
+  font-size: 14px;
   font-weight: 700;
   margin-right: 0px !important;
   border-radius: 40px;
@@ -3110,12 +3110,11 @@ color: var(--button-text);
 }
 .section-card {
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: space-between;
   width: 100%;
   background: var(--line-light);
-  /* color: var(--text); */
-  /* text-align: left; */
+  color: var(--text);
   cursor: pointer;
   border: 1px var(--line);
   border-radius: 29px;
@@ -3594,3 +3593,119 @@ input[type="radio"] {
   padding: 7px 10px !important;
 
 }
+
+
+/* ===== плавные микропереходы и защита верстки статей ===== */
+.tracker-overlay {
+  animation: moleculeOverlayIn .22s ease-out both;
+}
+.tracker-modal {
+  animation: moleculeModalIn .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.tracker-modal-content {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+.supplement-calendar-day,
+.supplement-selector,
+[data-water-add],
+.calendar-nav-button,
+.article-nav-button {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, background-color .22s ease,
+              color .22s ease, opacity .22s ease, box-shadow .22s ease;
+}
+.supplement-calendar-day:active,
+.supplement-selector:active,
+[data-water-add]:active,
+.calendar-nav-button:active,
+.article-nav-button:active {
+  transform: scale(.96);
+}
+.supplement-calendar-day i {
+  animation: moleculeMarkIn .2s ease-out both;
+}
+.article-page-enter {
+  animation: moleculeArticleIn .24s ease-out both;
+}
+.article-overlay,
+.article-overlay-inner {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.article-overlay-inner {
+  max-width: 680px;
+}
+.article-content,
+.article-content * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.article-content img,
+.article-content video,
+.article-content iframe {
+  display: block;
+  max-width: 100% !important;
+  height: auto;
+}
+.article-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+.article-content pre,
+.article-content code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.article-content ul,
+.article-content ol {
+  padding-inline-start: 22px;
+}
+@keyframes moleculeOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes moleculeModalIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes moleculeArticleIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes moleculeMarkIn {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracker-overlay, .tracker-modal, .article-page-enter,
+  .supplement-calendar-day, .supplement-selector,
+  [data-water-add], .calendar-nav-button, .article-nav-button {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.article-overlay { overflow-x: clip; }
+.article-overlay-inner { padding-left: 0; padding-right: 0; }
+
+
+/* hospital nurse/113: animated theme-aware wordmark */
+.home-topbar{display:flex!important;justify-content:center!important;align-items:center!important;width:100%;min-height:92px;margin:0 auto 8px;padding:8px 0 2px}
+.hospital-wordmark{--wordmark-color:var(--accent-strong);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:5px 28px 8px;color:var(--wordmark-color);text-align:center;isolation:isolate;animation:hospital-wordmark-in .75s cubic-bezier(.2,.8,.2,1) both}
+.hospital-wordmark-title{display:block;font-family:"Dancing Script",cursive;font-size:clamp(31px,8.5vw,43px);font-weight:700;line-height:1.08;letter-spacing:-.035em;white-space:nowrap;color:var(--wordmark-color);-webkit-text-stroke:.45px color-mix(in srgb,var(--wordmark-color) 45%,white);text-shadow:0 2px 0 color-mix(in srgb,var(--wordmark-color) 20%,white),0 4px 12px color-mix(in srgb,var(--wordmark-color) 22%,transparent);transition:color .45s ease,text-shadow .45s ease}
+.hospital-wordmark-slash{padding:0 2px 0 4px;opacity:.8}.hospital-wordmark-number{font-size:.73em;letter-spacing:.015em}
+.hospital-wordmark-caption{margin-top:3px;font-family:"Manrope",sans-serif;font-size:8px;font-weight:700;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;color:var(--muted);opacity:.88}
+.hospital-wordmark-sparkle{position:absolute;top:5px;left:7px;color:var(--wordmark-color);font-size:15px;opacity:.8;animation:hospital-sparkle 3.2s ease-in-out infinite}
+.hospital-wordmark-sparkle-right{top:auto;left:auto;right:7px;bottom:12px;font-size:18px;animation-delay:-1.6s}
+body.theme-dark .hospital-wordmark{--wordmark-color:#83aeea}body.theme-pink .hospital-wordmark{--wordmark-color:#d65b99}body.theme-angel .hospital-wordmark{--wordmark-color:#729bd4}body.theme-minimalism .hospital-wordmark{--wordmark-color:#666d78}
+@keyframes hospital-wordmark-in{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hospital-sparkle{0%,100%{transform:scale(.85) rotate(-8deg);opacity:.55}50%{transform:scale(1.16) rotate(10deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hospital-wordmark,.hospital-wordmark-sparkle{animation:none!important}}
