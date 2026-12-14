@@ -698,7 +698,7 @@ pages:  [
         {
 heading: "",
 content:`
-<h2>Правила офрмления заказа</h2>
+<h2>Правила оформления заказа</h2>
 <h3>Самостоятельно изучи продукт</h3>
           <p>
           Наши менеджеры <b>не консультируют</b>
@@ -743,15 +743,14 @@ content:`
           <li> Сообщения без контекста "Привет дай", "Артикул", "Можно арт"</li>
           </ul>
 
-          <div class="info-box">
-          <b>Менеджеры отвечают в порядке очереди сообщений и если ответа нет, то не стоит:</b>
-          <br>
+<h4>Менеджеры отвечают в порядке очереди сообщений и если ответа нет, то не стоит:</h4>
+          <ul>
           ✘ спамить и привлекать к себе внимание множеством сообщений
           <br>
           ✘ писать другим менеджерам,  отвечающим за выдачу
           <br>
           ✘ спамить в общий чат о долгом ответе
-          </div>
+          </ul>
 
           <i>Просто дождись ответа или продублируй свое сообщение чуть позже</i>
 
@@ -6726,10 +6725,9 @@ content:`
 ===============================================================================================
 ===============================================================================================
 ==============================================================================================*/
-
-/* ==================================================
-              СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-================================================== */
+/* =======================================================================================================================================================
+НАСТРОЙКИ
+======================================================================================================================================================= */
 
 let currentSectionId = null;
 
@@ -6866,6 +6864,7 @@ localStorage.getItem(
 applyTheme(saved);
                      }
 
+
 /* ==================================================
                       ДНЕВНИК
 ================================================== */
@@ -6901,11 +6900,10 @@ function renderMoodJournal() {
 
   // Добавляем класс 'diary-fade-in' прямо в главный контейнер для плавного появления всей страницы
   contentContainer.innerHTML = `
-    <div class="screen-inner diary-page diary-fade-in">
-
-      <button class="back-button" id="diaryBackButton">
+        <button class="back-button" id="diaryBackButton">
         ← вернуться в меню
       </button>
+    <div class="screen-inner diary-page diary-fade-in">
 
       <header class="section-header">
         <p class="section-kicker">mood journal</p>
@@ -7029,8 +7027,8 @@ return String(value)
 
 function renderTools() {
 contentContainer.innerHTML = `
-          <div class="screen-inner fade-in">
           <button class="back-button" id="toolsBackButton">← назад</button>
+          <div class="screen-inner fade-in">
           <header class="section-header">
           <p class="section-kicker">dietary calculations</p>
 <h1>твой виртуальный счетовод</h1>
@@ -7232,15 +7230,17 @@ document.body.appendChild(overlay);
 const entries = getMoodEntries();
 
             overlay.innerHTML = `
-          <div class="section-overlay-inner">
-          <div class="screen-inner diary-page fade-in">
-
-          <button
+                      <button
           class="back-button"
           id="diaryBackButton"
           >
           ← вернуться в меню
           </button>
+          <div class="section-overlay-inner">
+          
+          <div class="screen-inner diary-page fade-in">
+
+
 
           <header class="section-header">
 
@@ -7441,7 +7441,6 @@ document.body.style.overflow = "hidden";
 return;
 }
 
-
 /* ================================================
                ОФИЦИАЛЬНЫЕ ССЫЛКИ
 ================================================ */
@@ -7461,16 +7460,15 @@ overlay.className = "section-overlay";
       document.body.appendChild(overlay);
 
 overlay.innerHTML = `
-          <div class="section-overlay-inner">
-
-          <div class="screen-inner fade-in">
-
           <button
           class="back-button"
           id="linksBackButton"
           >
           ← вернуться в меню
           </button>
+          <div class="section-overlay-inner">
+
+          <div class="screen-inner fade-in">
 
           <header class="section-header">
 
@@ -7644,12 +7642,12 @@ const sectionContent =
 overlay.querySelector("#sectionContent");
 
 sectionContent.innerHTML = `
-        <div class="screen-inner fade-in">
-
     <button
     class="back-button" id="sectionBackButton">
                 ← вернуться в меню
               </button>
+              
+        <div class="screen-inner fade-in">
 
     <header class="section-header">
       <p class="section-kicker">settings</p>
@@ -7777,6 +7775,8 @@ overlay.querySelectorAll('input[name="theme-preference"]').forEach(radio => {
 });   
 return;
 }
+   
+
 /*================================================
                   калькуляторы
 ================================================*/
@@ -7805,14 +7805,15 @@ const sectionContent =
 overlay.querySelector("#sectionContent");
 
 sectionContent.innerHTML = `
-          <div class="screen-inner fade-in">
-
           <button
           class="back-button"
           id="toolsBackButton"
           >
           ← вернуться в меню
           </button>
+          <div class="screen-inner fade-in">
+
+
 
           <header class="section-header">
 
@@ -8083,10 +8084,11 @@ sectionContent.innerHTML = `
       >
         ← вернуться в меню
       </button>
-
-
+      
       <header class="section-header">
 
+
+    
         <p class="section-kicker">
           ${section.kicker}
         </p>
@@ -8106,10 +8108,15 @@ sectionContent.innerHTML = `
 
         ${section.topics.map(topic => `
 
-          <button
-            class="topic-card"
-            data-article="${topic.id}"
-          >
+          
+      <button class="topic-card"
+  ${
+    topic.sectionId
+      ? `data-section="${topic.sectionId}"`
+      : `data-article="${topic.id}"`
+  }
+>
+
 
             <div class="topic-card-content">
 
@@ -8145,12 +8152,19 @@ sectionContent.innerHTML = `
     "hidden";
 
 
-  document
-    .getElementById("sectionBackButton")
-    .addEventListener(
-      "click",
-      showHome
-    );
+
+document
+  .getElementById("sectionBackButton")
+  .addEventListener("click", () => {
+
+    if (section.parentSectionId) {
+      openSection(section.parentSectionId);
+    } else {
+      showHome();
+    }
+
+  });
+
 }
 
 /* ==================================================
@@ -8169,6 +8183,7 @@ function openArticle(articleId) {
   renderArticle();
 
 }
+
 
 /* ==================================================
    РЕНДЕР СТРАНИЦЫ СТАТЬИ
@@ -8221,6 +8236,7 @@ function renderArticle() {
 
     <div class="article-overlay-inner">
 
+
       <button
         class="back-button"
         id="articleBackButton"
@@ -8228,9 +8244,10 @@ function renderArticle() {
         ← вернуться к разделам
       </button>
 
-
       <header class="article-header">
+      
 
+      
         <p class="article-category">
           ${article.category}
         </p>
@@ -8238,9 +8255,12 @@ function renderArticle() {
         <h1 class="article-title">
           ${article.title}
         </h1>
+        
+       <p class="article-subtitle">
+       ${article.subtitle}
+       </p>
 
       </header>
-
 
       <article class="article-content">
 
@@ -8801,9 +8821,8 @@ function openTrackerOverlay(id, title, content) {
   overlay.className = "tracker-overlay";
 
   overlay.innerHTML = `
-  
+        <button class="tracker-close" type="button" aria-label="вернуться в меню">← вернуться в меню</button>
     <div class="tracker-modal fade-in">
-      <button class="tracker-close" type="button" aria-label="вернуться в меню">← вернуться в меню</button>
       <div class="tracker-modal-kicker">molecule tracker</div>
       <h2>${title}</h2>
       <div class="tracker-modal-content">${content}</div>
@@ -8944,7 +8963,6 @@ cells.push(`
 
 return cells.join("");
   };
-
 
 const getSelectedSupplement = () =>
       supplements.find(
