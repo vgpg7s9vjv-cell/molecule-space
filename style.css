@@ -5081,7 +5081,7 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
   animation: card-shake 0.35s ease;
 }
   
-.section-card-inner {
+.section-card,is-gift {
   display: flex!important;
   align-items: center!important;
   gap: 12px!important;
@@ -5103,7 +5103,7 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
   50% { transform: translateX(4px)!important; }
   75% { transform: translateX(-2px)!important; }
 }
-.section-card-inner {
+.section-card.is-gift {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
