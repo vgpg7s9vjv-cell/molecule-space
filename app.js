@@ -7898,7 +7898,6 @@ function renderSupplementTracker() {
     : `<div class="empty-tracker-state"><span>💊</span><strong>пока здесь пусто</strong><p>добавь БАД или препарат, который хочешь отслеживать ♡</p></div>`;
 
   const calendarSectionHtml = supplements.length
-  const calendarSectionHtml = supplements.length
     ? [
         `<div class="tracker-section-heading"><span>что отслеживается</span><small>${supplements.length} поз.</small></div>`,
         `<div class="supplement-selector-list">${supplementOptions}</div>`,
