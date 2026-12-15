@@ -8086,14 +8086,19 @@ function initAppTrackers() {
   const historyListContainer = document.getElementById("weight-history-list");
 
   if (wrapper && addForm && inputWeight && saveBtn && cancelBtn && historyListContainer) {
-    function renderModule() {
-      if (weightHistory.length === 0) {
+        function renderModule() {
+      if (!Array.isArray(weightHistory) || weightHistory.length === 0) {
         historyListContainer.classList.remove("show");
-        wrapper.innerHTML = `<button class="wv2-start-btn" id="wv2-initial-add-btn"><svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свой вес</button>`;
+        wrapper.innerHTML = `
+          <button class="wv2-start-btn" id="wv2-initial-add-btn">
+            <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            Добавить свой вес
+          </button>
+        `;
         document.getElementById("wv2-initial-add-btn").addEventListener("click", toggleForm);
       } else {
-        const initialWeight = weightHistory[0];
-        const currentWeight = weightHistory[weightHistory.length - 1];
+        const initialWeight = Number(weightHistory[0]);
+        const currentWeight = Number(weightHistory[weightHistory.length - 1]);
         const diff = currentWeight - initialWeight;
 
         let deltaHTML = "";
@@ -8105,20 +8110,22 @@ function initAppTrackers() {
           deltaHTML = `<span class="wv2-current-delta" style="color: #6b7280;">0.0 кг за всё время</span>`;
         }
 
-        wrapper.innerHTML = [
-          `<div class="wv2-current-card">`,
-          `  <div class="wv2-current-left">`,
-        wrapper.innerHTML = [
-          `<div class="wv2-current-card">`,
-          `  <div class="wv2-current-left">`,
-          `    <span class="wv2-current-label">Текущий вес</span>`,
-          `    <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span>`,
-          `    ${deltaHTML}`,
-          `    <button type="button" class="wv2-history-jump" id="history-toggle-btn">История веса (${weightHistory.length}) <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>`,
-          `  </div>`,
-          `  <button class="wv2-add-btn" id="wv2-regular-add-btn"><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>`,
-          `</div>`
-        ].join("");
+        wrapper.innerHTML = `
+          <div class="wv2-current-card">
+            <div class="wv2-current-left">
+              <span class="wv2-current-label">Текущий вес</span>
+              <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span>
+              ${deltaHTML}
+              <button type="button" class="wv2-history-jump" id="history-toggle-btn">
+                История веса (${weightHistory.length})
+                <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+            </div>
+            <button class="wv2-add-btn" id="wv2-regular-add-btn">
+              <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </button>
+          </div>
+        `;
 
         document.getElementById("wv2-regular-add-btn").addEventListener("click", toggleForm);
         document.getElementById("history-toggle-btn").addEventListener("click", toggleHistory);
@@ -8128,6 +8135,7 @@ function initAppTrackers() {
         }
       }
     }
+
 
     function buildHistoryList() {
       historyListContainer.innerHTML = "";
