@@ -5096,7 +5096,19 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
 .section-card.is-gift:active {
   animation: card-shake 0.35s ease;
 }
-
+  
+.section-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 70px;
+  box-sizing: border-box;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+  
 .section-card.is-gift:active .gift-bow {
   transform: translateY(-54%) scale(1.2) rotate(-8deg);
 }
