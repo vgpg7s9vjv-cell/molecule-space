@@ -5047,8 +5047,8 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
   background: color-mix(in srgb, currentColor 18%, rgba(255, 255, 255, 0.45));
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+background: var(--accent-soft);
+box-shadow: var(--tab-shadow);
   z-index: 2;
 }
 
