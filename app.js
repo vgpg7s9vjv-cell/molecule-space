@@ -7028,949 +7028,1258 @@ function openSection(sectionId) {
 
             <div class="mood-picker" aria-label="Выбрать настроение">
               ${["😊", "🥳", "🥰", "😕", "😣", "😭", "😡", "🫩", "🤒"].map(mood => `
-<button type="button" class="mood-choice ${selectedMood === mood ? "selected" : ""}" data-mood="${mood}">
-${mood}
+                <button
+                  type="button"
+                  class="mood-choice ${selectedMood === mood ? "selected" : ""}"
+                  data-mood="${mood}"
+                >
+                  ${mood}
+                </button>
+              `).join("")}
+            </div>
 
-`).join("")}
-записать
-${entries.length ? entries.map((entry, index) => `
+            <textarea
+              class="diary-textarea"
+              id="diaryText"
+              placeholder="какие есть мысли?"
+            ></textarea>
 
+            <button
+              type="button"
+              class="calculator-button diary-save"
+              id="saveDiaryButton"
+            >
+              записать
+            </button>
+          </section>
 
-${entry.mood}
-${entry.date}
-${escapeHtml(entry.text)}
-удалить
+          <div class="diary-list">
+            ${entries.length ? entries.map((entry, index) => `
+              <article class="mood-entry">
+                <div class="mood-entry-head">
+                  <span class="mood-entry-emoji">${entry.mood}</span>
+                  <span class="mood-entry-date">${entry.date}</span>
+                </div>
+                <p class="mood-entry-text">${escapeHtml(entry.text)}</p>
+                <button
+                  type="button"
+                  class="diary-delete-button"
+                  data-delete-entry="${index}"
+                >
+                  удалить
+                </button>
+              </article>
+            `).join("") : `
+              <div class="diary-empty">
+                здесь появятся твои записи<br>
+                они бережно хранятся только в этом приложении
+              </div>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
 
+    overlay.querySelector("#diaryBackButton").addEventListener("click", showHome);
 
-).join("") : 
+    overlay.querySelectorAll("[data-mood]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedMood = button.dataset.mood;
+        setTimeout(() => openSection("mood"), 60);
+      });
+    });
 
-здесь появятся твои записи
+    overlay.querySelector("#saveDiaryButton").addEventListener("click", () => {
+      const textarea = overlay.querySelector("#diaryText");
+      const text = textarea.value.trim();
+      if (!text) {
+        textarea.focus();
+        return;
+      }
+      saveMoodEntry(text, selectedMood);
+      selectedMood = "😊";
+      openSection("mood");
+    });
 
-они бережно хранятся только в этом приложении
+    overlay.querySelectorAll("[data-delete-entry]").forEach(button => {
+      button.addEventListener("click", event => {
+        const index = Number(button.dataset.deleteEntry);
+        const currentEntries = getMoodEntries();
+        const entryCard = event.target.closest("article") || button.parentElement;
 
-} </div> </div> </div> ;
-overlay.querySelector("#diaryBackButton").addEventListener("click", showHome);
-overlay.querySelectorAll("[data-mood]").forEach(button => {
-button.addEventListener("click", () => {
-selectedMood = button.dataset.mood;
-setTimeout(() => openSection("mood"), 60);
-});
-});
-overlay.querySelector("#saveDiaryButton").addEventListener("click", () => {
-const textarea = overlay.querySelector("#diaryText");
-const text = textarea.value.trim();
-if (!text) {
-textarea.focus();
-return;
+        if (entryCard) {
+          entryCard.style.opacity = "0";
+          entryCard.style.transform = "scale(0.9) translateY(-10px)";
+          entryCard.style.transition = "all 0.2s ease";
+        }
+
+        currentEntries.splice(index, 1);
+        try {
+          localStorage.setItem(moodStorageKey, JSON.stringify(currentEntries.slice(0, 100)));
+        } catch (error) {}
+
+        setTimeout(() => openSection("mood"), 200);
+      });
+    });
+
+    document.body.style.overflow = "hidden";
+    return;
+  }
+
+  /* --- 2. ОФИЦИАЛЬНЫЕ ССЫЛКИ --- */
+  if (sectionId === "links") {
+    currentSectionId = "links";
+    currentArticleId = null;
+    currentPage = 0;
+
+    const overlay = document.createElement("div");
+    overlay.id = "sectionOverlay";
+    overlay.className = "section-overlay";
+    document.body.appendChild(overlay);
+
+    overlay.innerHTML = `
+      <button class="back-button" id="linksBackButton">← вернуться в меню</button>
+      <div class="section-overlay-inner">
+        <div class="screen-inner fade-in">
+          <header class="section-header">
+            <p class="section-kicker">official resources</p>
+            <h1>все ссылки</h1>
+          </header>
+
+          <div class="official-links">
+            <a class="official-link-card" href="https://t.me" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-icon">✦</div>
+              <div class="official-link-info">
+                <strong>основной Telegram-канал</strong>
+                <span>публикуем новые артикулы ежедневно</span>
+              </div>
+              <span class="official-link-arrow">→</span>
+            </a>
+
+            <a class="official-link-card" href="https://t.me" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-icon">☁</div>
+              <div class="official-link-info">
+                <strong>общий чат</strong>
+                <span>самый лояльный чат, где тебя поддержат и помогут</span>
+              </div>
+              <span class="official-link-arrow">→</span>
+            </a>
+
+            <a class="official-link-card" href="https://t.me" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-icon">♡</div>
+              <div class="official-link-info">
+                <strong>канал с информацией</strong>
+                <span>не менее важный и информативный тгк</span>
+              </div>
+              <span class="official-link-arrow">→</span>
+            </a>
+
+            <a class="official-link-card" href="https://t.me" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-icon">?</div>
+              <div class="official-link-info">
+                <strong>анонимный бот</strong>
+                <span>задай вопрос или предложи тему для поста</span>
+              </div>
+              <span class="official-link-arrow">→</span>
+            </a>
+
+            <a class="official-link-card" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-icon">♪</div>
+              <div class="official-link-info">
+                <strong>TikTok</strong>
+                <span>тикитоки, шутки, сотрудничество</span>
+              </div>
+              <span class="official-link-arrow">→</span>
+            </a>
+
+            <div class="official-links-warning">
+              <div class="official-links-warning-title">⚠ только официальные ссылки</div>
+              <p>все ссылки в этом разделе — наши официальные соц.сети</p>
+              <p>ссылки, которые не были опубликованы здесь – <b>мошеннические!</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    overlay.querySelector("#linksBackButton").addEventListener("click", showHome);
+    document.body.style.overflow = "hidden";
+    return;
+  }
+
+   /* --- 3. НАСТРОЙКИ --- */
+  if (sectionId === "settings") {
+    currentSectionId = "settings";
+    currentArticleId = null;
+    currentPage = 0;
+
+    const overlay = document.createElement("div");
+    overlay.id = "sectionOverlay";
+    overlay.className = "section-overlay";
+    document.body.appendChild(overlay);
+
+    overlay.innerHTML = [
+      '<div class="section-overlay-inner">',
+      '  <div id="sectionContent">',
+      '    <button class="back-button" id="sectionBackButton">← вернуться в меню</button>',
+      '    <div class="screen-inner fade-in">',
+      '      <header class="section-header">',
+      '        <p class="section-kicker">settings</p>',
+      '        <h1>Настройки приложения</h1>',
+      '        <p>изменить целевое количество воды и тему приложения</p>',
+      '      </header>',
+      '      <div class="pv2-setting-item" id="waterSettingToggle" style="cursor: pointer;">',
+      '        <div class="pv2-setting-left"><span class="pv2-setting-label">Цель воды</span></div>',
+      '        <div class="pv2-setting-right">',
+      '          <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right pv2-setting-chevron" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>',
+      '        </div>',
+      '      </div>',
+      '      <div class="pv2-theme-expand" id="waterOptionsExpand" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">',
+      '        <div class="pv2-theme-options" style="padding-top: 12px;">',
+      '          <label class="pv2-theme-option"><input type="radio" name="water-goal" value="1000"><span>1000 мл (4 стакана)</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="water-goal" value="1500"><span>1500 мл (6 стаканов)</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="water-goal" value="2000"><span>2000 мл (8 стаканов)</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="water-goal" value="2500"><span>2500 мл (10 стаканов)</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="water-goal" value="3000"><span>3000 мл (12 стаканов)</span></label>',
+      '        </div>',
+      '      </div>',
+      '      <div class="pv2-setting-item" id="themeSettingToggle" style="cursor: pointer;">',
+      '        <div class="pv2-setting-left"><span class="pv2-setting-label">Тема оформления</span></div>',
+      '        <div class="pv2-setting-right">',
+      '          <span class="pv2-setting-value" id="currentThemeValue">Розовая</span>',
+      '          <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right pv2-setting-chevron" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>',
+      '        </div>',
+      '      </div>',
+      '      <div class="pv2-theme-expand" id="themeOptionsExpand" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">',
+      '        <div class="pv2-theme-options" style="padding-top: 12px;">',
+      '          <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="pink"><span>coquette pink (по умолчанию)</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="dark"><span>navy blue</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="angel"><span>light angel</span></label>',
+      '          <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="minimalism"><span>strong minimal</span></label>',
+      '        </div>',
+      '      </div>',
+      '    </div>',
+      '  </div>',
+      '</div>'
+    ].join("");
+
+    overlay.querySelector("#sectionBackButton").addEventListener("click", showHome);
+    bindSettingsWaterEvents(overlay);
+
+    const waterToggle = overlay.querySelector("#waterSettingToggle");
+    const waterExpand = overlay.querySelector("#waterOptionsExpand");
+
+    waterToggle.addEventListener("click", () => {
+      waterExpand.style.maxHeight = (waterExpand.style.maxHeight === "0px" || !waterExpand.style.maxHeight) ? "300px" : "0px";
+      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+    });
+
+    const themeToggleBtn = overlay.querySelector("#themeSettingToggle");
+    const themeExpand = overlay.querySelector("#themeOptionsExpand");
+    const currentThemeValue = overlay.querySelector("#currentThemeValue");
+
+    const themeNamesMap = {
+      pink: "coquette pink",
+      dark: "navy blue",
+      angel: "light angel",
+      minimalism: "strong minimal"
+    };
+
+    const savedTheme = localStorage.getItem(themeStorageKey) || "pink";
+    if (currentThemeValue) currentThemeValue.textContent = themeNamesMap[savedTheme] || "Розовая";
+    const activeThemeRadio = overlay.querySelector(`input[name="theme-preference"][value="${savedTheme}"]`);
+    if (activeThemeRadio) activeThemeRadio.checked = true;
+
+    themeToggleBtn.addEventListener("click", () => {
+      themeExpand.style.maxHeight = (themeExpand.style.maxHeight === "0px" || !themeExpand.style.maxHeight) ? "220px" : "0px";
+      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+    });
+
+    overlay.querySelectorAll('input[name="theme-preference"]').forEach(radio => {
+      radio.addEventListener("change", e => {
+        const selectedTheme = e.target.value;
+        currentThemeValue.textContent = themeNamesMap[selectedTheme];
+        applyTheme(selectedTheme);
+        window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+      });
+    });
+
+    document.body.style.overflow = "hidden";
+    return;
+  }
+
+  /* --- 4. КАЛЬКУЛЯТОРЫ --- */
+  if (sectionId === "tools") {
+    currentSectionId = "tools";
+    currentArticleId = null;
+    currentPage = 0;
+
+    const overlay = document.createElement("div");
+    overlay.id = "sectionOverlay";
+    overlay.className = "section-overlay";
+    document.body.appendChild(overlay);
+
+    overlay.innerHTML = [
+      '<div class="section-overlay-inner">',
+      '  <div id="sectionContent">',
+      '    <button class="back-button" id="toolsBackButton">← вернуться в меню</button>',
+      '    <div class="screen-inner fade-in">',
+      '      <header class="section-header">',
+      '        <p class="section-kicker">dietary calculations</p>',
+      '        <h1>твой виртуальный счетовод</h1>',
+      '        <p>минималистичные калькуляторы с небольшим пояснением результата</p>',
+      '      </header>',
+      '      <div class="calculator-list">',
+      '        <section class="calculator-card">',
+      '          <h3>ИМТ</h3>',
+      '          <p>индекс массы тела по росту и массе</p>',
+      '          <div class="calculator-grid">',
+      '            <div class="calculator-field"><label for="bmiWeight">масса, кг</label><input class="calculator-input" id="bmiWeight" type="number" min="1" step="0.1" inputmode="decimal"></div>',
+      '            <div class="calculator-field"><label for="bmiHeight">рост, см</label><input class="calculator-input" id="bmiHeight" type="number" min="1" step="1" inputmode="numeric"></div>',
+      '          </div>',
+      '          <button class="calculator-button" id="calculateBmi">рассчитать ИМТ</button>',
+      '          <div class="calculator-result" id="bmiResult">введи данные выше</div>',
+      '        </section>',
+      '        <section class="calculator-card">',
+      '          <h3>норма и дефицит калорий</h3>',
+      '          <p>оценка суточной нормы сжигаемых тобой калорий и дефицит калорий по формуле Миффлина — Сан Жеора</p>',
+      '          <div class="calculator-grid">',
+      '            <div class="calculator-field"><label for="calAge">возраст, лет</label><input class="calculator-input" id="calAge" type="number" min="13" step="1" inputmode="numeric"></div>',
+      '            <div class="calculator-field"><label for="calWeight">масса, кг</label><input class="calculator-input" id="calWeight" type="number" min="1" step="0.1" inputmode="decimal"></div>',
+      '            <div class="calculator-field"><label for="calHeight">рост, см</label><input class="calculator-input" id="calHeight" type="number" min="1" step="1" inputmode="numeric"></div>',
+      '            <div class="calculator-field"><label for="calSex">пол для формулы</label><select class="calculator-input" id="calSex"><option value="female">женский</option><option value="male">мужской</option></select></div>',
+      '            <div class="calculator-field full"><label for="calActivity">уровень активности</label><select class="calculator-input" id="calActivity"><option value="1.2">минимальная активность(сидячий образ жизни)</option><option value="1.375">легкая активность(физнагрузка 1-3 раз в неделю)</option><option value="1.55">умеренная активность(физнагрузка 3-5 раз в неделю)</option><option value="1.725">высокая активность(физнагрузка 6-7 раз в неделю)</option><option value="1.9">очень высокая активность(ежедневная физнагрузка)</option></select></div>',
+      '          </div>',
+      '          <button class="calculator-button" id="calculateEnergy">рассчитать</button>',
+      '          <div class="calculator-result" id="energyResult">введи данные выше</div>',
+      '        </section>',
+      '      </div>',
+      '    </div>',
+      '  </div>',
+      '</div>'
+    ].join("");
+
+    document.getElementById("toolsBackButton").addEventListener("click", showHome);
+    document.getElementById("calculateBmi").addEventListener("click", calculateBmi);
+    document.getElementById("calculateEnergy").addEventListener("click", calculateEnergy);
+    document.body.style.overflow = "hidden";
+    return;
+  }
+
+  /* --- 5. ОБЫЧНЫЕ РАЗДЕЛЫ --- */
+  currentSectionId = sectionId;
+  currentArticleId = null;
+  currentPage = 0;
+
+  const overlay = document.createElement("div");
+  overlay.id = "sectionOverlay";
+  overlay.className = "section-overlay";
+
+  const inner = document.createElement("div");
+  inner.className = "section-overlay-inner";
+
+  const backBtn = document.createElement("button");
+  backBtn.className = "back-button";
+  backBtn.id = "sectionBackButton";
+  backBtn.textContent = "← вернуться в меню";
+  inner.appendChild(backBtn);
+
+  const header = document.createElement("header");
+  header.className = "section-header";
+  header.innerHTML = `<p class="section-kicker">${section.kicker || ""}</p><h1>${section.title}</h1><p>${section.description || ""}</p>`;
+  inner.appendChild(header);
+
+  const topicList = document.createElement("div");
+  topicList.className = "topic-list";
+
+  section.topics.forEach(topic => {
+    const btn = document.createElement("button");
+    btn.className = "topic-card";
+    if (topic.sectionId) {
+      btn.setAttribute("data-section", topic.sectionId);
+    } else {
+      btn.setAttribute("data-article", topic.id);
+    }
+    btn.innerHTML = `<div class="topic-card-content"><p class="topic-card-title">${topic.title}</p><p class="topic-card-description">${topic.description}</p></div><span class="topic-arrow">›</span>`;
+    topicList.appendChild(btn);
+  });
+
+  inner.appendChild(topicList);
+  overlay.appendChild(inner);
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+
+  backBtn.addEventListener("click", () => {
+    if (section.parentSectionId) {
+      openSection(section.parentSectionId);
+    } else {
+      showHome();
+    }
+  });
 }
-saveMoodEntry(text, selectedMood);
-selectedMood = "😊";
-openSection("mood");
-});
-overlay.querySelectorAll("[data-delete-entry]").forEach(button => {
-button.addEventListener("click", event => {
-const index = Number(button.dataset.deleteEntry);
-const currentEntries = getMoodEntries();
-const entryCard = event.target.closest("article") || button.parentElement;
-if (entryCard) {
-entryCard.style.opacity = "0";
-entryCard.style.transform = "scale(0.9) translateY(-10px)";
-entryCard.style.transition = "all 0.2s ease";
-}
-currentEntries.splice(index, 1);
-try {
-localStorage.setItem(moodStorageKey, JSON.stringify(currentEntries.slice(0, 100)));
-} catch (error) {}
-setTimeout(() => openSection("mood"), 200);
-});
-});
-document.body.style.overflow = "hidden";
-return;
-}
-/* --- 2. ОФИЦИАЛЬНЫЕ ССЫЛКИ --- */
-if (sectionId === "links") {
-currentSectionId = "links";
-currentArticleId = null;
-currentPage = 0;
-const overlay = document.createElement("div");
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-document.body.appendChild(overlay);
-overlay.innerHTML = `
-← вернуться в меню
 
-official resources
-все ссылки
-✦
-
-основной Telegram-канал
-публикуем новые артикулы ежедневно
-
-→
-☁
-
-общий чат
-самый лояльный чат, где тебя поддержат и помогут
-
-→
-♡
-
-канал с информацией
-не менее важный и информативный тгк
-
-→
-?
-
-анонимный бот
-задай вопрос или предложи тему для поста
-
-→
-♪
-
-TikTok
-тикитоки, шутки, сотрудничество
-
-→
-⚠ только официальные ссылки
-все ссылки в этом разделе — наши официальные соц.сети
-ссылки, которые не были опубликованы здесь – мошеннические!
-`;
-overlay.querySelector("#linksBackButton").addEventListener("click", showHome);
-document.body.style.overflow = "hidden";
-return;
-}
-/* --- 3. НАСТРОЙКИ --- */
-if (sectionId === "settings") {
-currentSectionId = "settings";
-currentArticleId = null;
-currentPage = 0;
-const overlay = document.createElement("div");
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-document.body.appendChild(overlay);
-overlay.innerHTML = `
-
-
-← вернуться в меню
-settings
-Настройки приложения
-изменить целевое количество воды и тему приложения
-Цель воды
-
-
-
-
-
-
-
-
-1000 мл (4 стакана)
-1500 мл (6 стаканов)
-2000 мл (8 стаканов)
-2500 мл (10 стаканов)
-3000 мл (12 стаканов)
-Тема оформления
-
-
-Розовая
-
-
-
-
-
-
-coquette pink (по умолчанию)
-navy blue
-light angel
-strong minimal
-`;
-overlay.querySelector("#sectionBackButton").addEventListener("click", showHome);
-bindSettingsWaterEvents(overlay);
-const waterToggle = overlay.querySelector("#waterSettingToggle");
-const waterExpand = overlay.querySelector("#waterOptionsExpand");
-waterToggle.addEventListener("click", () => {
-waterExpand.style.maxHeight = (waterExpand.style.maxHeight === "0px" || !waterExpand.style.maxHeight) ? "300px" : "0px";
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-});
-const themeToggleBtn = overlay.querySelector("#themeSettingToggle");
-const themeExpand = overlay.querySelector("#themeOptionsExpand");
-const currentThemeValue = overlay.querySelector("#currentThemeValue");
-const themeNamesMap = {
-pink: "coquette pink",
-dark: "navy blue",
-angel: "light angel",
-minimalism: "strong minimal"
-};
-const savedTheme = localStorage.getItem(themeStorageKey) || "pink";
-if (currentThemeValue) currentThemeValue.textContent = themeNamesMap[savedTheme] || "Розовая";
-const activeThemeRadio = overlay.querySelector(input[name="theme-preference"][value="${savedTheme}"]);
-if (activeThemeRadio) activeThemeRadio.checked = true;
-themeToggleBtn.addEventListener("click", () => {
-themeExpand.style.maxHeight = (themeExpand.style.maxHeight === "0px" || !themeExpand.style.maxHeight) ? "220px" : "0px";
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-});
-overlay.querySelectorAll('input[name="theme-preference"]').forEach(radio => {
-radio.addEventListener("change", e => {
-const selectedTheme = e.target.value;
-currentThemeValue.textContent = themeNamesMap[selectedTheme];
-applyTheme(selectedTheme);
-window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
-});
-});
-document.body.style.overflow = "hidden";
-return;
-}
-/* --- 4. КАЛЬКУЛЯТОРЫ --- */
-if (sectionId === "tools") {
-currentSectionId = "tools";
-currentArticleId = null;
-currentPage = 0;
-const overlay = document.createElement("div");
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-document.body.appendChild(overlay);
-overlay.innerHTML = `
-
-
-← вернуться в меню
-dietary calculations
-твой виртуальный счетовод
-минималистичные калькуляторы с небольшим пояснением результата
-ИМТ
-индекс массы тела по росту и массе
-масса, кг
-рост, см
-рассчитать ИМТ
-введи данные выше
-норма и дефицит калорий
-оценка суточной нормы сжигаемых тобой калорий и дефицит калорий по формуле Миффлина — Сан Жеора
-возраст, лет
-масса, кг
-рост, см
-пол для формулы
-женский
-мужской
-
-
-уровень активности
-минимальная активность(сидячий образ жизни)
-легкая активность(физнагрузка 1-3 раз в неделю)
-умеренная активность(физнагрузка 3-5 раз в неделю)
-высокая активность(физнагрузка 6-7 раз в неделю)
-очень высокая активность(ежедневная физнагрузка)
-
-
-
-рассчитать
-введи данные выше
-
-
-
-
-`;
-document.getElementById("toolsBackButton").addEventListener("click", showHome);
-document.getElementById("calculateBmi").addEventListener("click", calculateBmi);
-document.getElementById("calculateEnergy").addEventListener("click", calculateEnergy);
-document.body.style.overflow = "hidden";
-return;
-}
-/* --- 5. ОБЫЧНЫЕ РАЗДЕЛЫ --- */
-currentSectionId = sectionId;
-currentArticleId = null;
-currentPage = 0;
-const overlay = document.createElement("div");
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-overlay.innerHTML = `
-
-← вернуться в меню
-${section.kicker}
-${section.title}
-${section.description}
-${section.topics.map(topic => <button class="topic-card" ${topic.sectionId ?data-section="${topic.sectionId}":data-article="${topic.id}"`}>
-${topic.title}
-${topic.description}
-›
-
-).join("")} </div> </div> ;
-document.body.appendChild(overlay);
-document.body.style.overflow = "hidden";
-document.getElementById("sectionBackButton").addEventListener("click", () => {
-if (section.parentSectionId) {
-openSection(section.parentSectionId);
-} else {
-showHome();
-}
-});
-}
 /* ==================================================
-ОТКРЫТИЕ И РЕНДЕР СТАТЬИ
+   ОТКРЫТИЕ И РЕНДЕР СТАТЬИ
 ================================================== */
+
 function openArticle(articleId) {
-if (!articles[articleId]) return;
-currentArticleId = articleId;
-currentPage = 0;
-renderArticle();
+  if (!articles[articleId]) return;
+  currentArticleId = articleId;
+  currentPage = 0;
+  renderArticle();
 }
+
 function renderArticle() {
-const article = articles[currentArticleId];
-if (!article) return;
-const page = article.pages[currentPage];
-const totalPages = article.pages.length;
-const isFirstPage = currentPage === 0;
-const isLastPage = currentPage === totalPages - 1;
-document.getElementById("articleOverlay")?.remove();
-const overlay = document.createElement("div");
-overlay.id = "articleOverlay";
-overlay.className = "article-overlay article-page-enter";
-overlay.style.position = "fixed";
-overlay.style.top = "0";
-overlay.style.left = "0";
-overlay.style.right = "0";
-overlay.style.bottom = "0";
-overlay.style.width = "100vw";
-overlay.innerHTML = `
+  const article = articles[currentArticleId];
+  if (!article) return;
 
-← вернуться к разделам
-${article.category || ""}
-${article.title}
-${article.subtitle || ""}
-${page.heading}
-${page.content}
-<button class="article-nav-button ${isFirstPage ? "disabled" : ""}" id="previousButton">← назад
-<button class="article-nav-button next ${isLastPage ? "disabled" : ""}" id="nextButton">дальше →
-\({currentPage + 1} / \){totalPages}
-`;
-document.body.appendChild(overlay);
-document.body.style.overflow = "hidden";
-document.getElementById("articleBackButton").addEventListener("click", goBackFromArticle);
-document.getElementById("previousButton").addEventListener("click", previousPage);
-document.getElementById("nextButton").addEventListener("click", nextPage);
-overlay.scrollTop = 0;
+  const page = article.pages[currentPage];
+  const totalPages = article.pages.length;
+  const isFirstPage = currentPage === 0;
+  const isLastPage = currentPage === totalPages - 1;
+
+  document.getElementById("articleOverlay")?.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "articleOverlay";
+  overlay.className = "article-overlay article-page-enter";
+  overlay.style.position = "fixed";
+  overlay.style.top = "0";
+  overlay.style.left = "0";
+  overlay.style.right = "0";
+  overlay.style.bottom = "0";
+  overlay.style.width = "100vw";
+
+  const inner = document.createElement("div");
+  inner.className = "article-overlay-inner";
+
+  const backBtn = document.createElement("button");
+  backBtn.className = "back-button";
+  backBtn.id = "articleBackButton";
+  backBtn.textContent = "← вернуться к разделам";
+  inner.appendChild(backBtn);
+
+  const header = document.createElement("header");
+  header.className = "article-header";
+  header.innerHTML = `<p class="article-category">${article.category || ""}</p><h1 class="article-title">${article.title}</h1><p class="article-subtitle">${article.subtitle || ""}</p>`;
+  inner.appendChild(header);
+
+  const contentEl = document.createElement("article");
+  contentEl.className = "article-content";
+  contentEl.innerHTML = `<h2>${page.heading}</h2>${page.content}`;
+  inner.appendChild(contentEl);
+
+  const nav = document.createElement("div");
+  nav.className = "article-navigation";
+
+  const prevBtn = document.createElement("button");
+  prevBtn.className = `article-nav-button ${isFirstPage ? "disabled" : ""}`;
+  prevBtn.id = "previousButton";
+  prevBtn.textContent = "← назад";
+
+  const nextBtn = document.createElement("button");
+  nextBtn.className = `article-nav-button next ${isLastPage ? "disabled" : ""}`;
+  nextBtn.id = "nextButton";
+  nextBtn.textContent = "дальше →";
+
+  nav.appendChild(prevBtn);
+  nav.appendChild(nextBtn);
+  inner.appendChild(nav);
+
+  const counter = document.createElement("p");
+  counter.className = "page-counter";
+  counter.textContent = `${currentPage + 1} / ${totalPages}`;
+  inner.appendChild(counter);
+
+  overlay.appendChild(inner);
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+
+  backBtn.addEventListener("click", goBackFromArticle);
+  prevBtn.addEventListener("click", previousPage);
+  nextBtn.addEventListener("click", nextPage);
+
+  overlay.scrollTop = 0;
 }
+
 function goBackFromArticle() {
-document.getElementById("articleOverlay")?.remove();
-document.body.style.overflow = "hidden";
-currentArticleId = null;
-currentPage = 0;
+  document.getElementById("articleOverlay")?.remove();
+  document.body.style.overflow = "hidden";
+  currentArticleId = null;
+  currentPage = 0;
 }
+
 function nextPage() {
-const article = articles[currentArticleId];
-if (!article) return;
-if (currentPage < article.pages.length - 1) {
-currentPage++;
-renderArticle();
+  const article = articles[currentArticleId];
+  if (!article) return;
+  if (currentPage < article.pages.length - 1) {
+    currentPage++;
+    renderArticle();
+  }
 }
-}
+
 function previousPage() {
-if (currentPage > 0) {
-currentPage--;
-renderArticle();
+  if (currentPage > 0) {
+    currentPage--;
+    renderArticle();
+  }
 }
-}
+
 /* ==================================================
-СОБЫТИЯ ГЛАВНОЙ
+                   СОБЫТИЯ ГЛАВНОЙ
 ================================================== */
+
 document.addEventListener("click", event => {
-const sectionButton = event.target.closest("[data-section]");
-if (sectionButton) {
-// Блокируем открытие разделов с бантиком или строительной лентой
-if (sectionButton.classList.contains("is-gift") || sectionButton.classList.contains("is-wip")) {
-window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
-return;
-}
-openSection(sectionButton.dataset.section);
-return;
-}
-const articleButton = event.target.closest("[data-article]");
-if (articleButton) {
-openArticle(articleButton.dataset.article);
-return;
-}
+  const sectionButton = event.target.closest("[data-section]");
+  if (sectionButton) {
+    if (sectionButton.classList.contains("is-gift") || sectionButton.classList.contains("is-wip")) {
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
+      return;
+    }
+    openSection(sectionButton.dataset.section);
+    return;
+  }
+
+  const articleButton = event.target.closest("[data-article]");
+  if (articleButton) {
+    openArticle(articleButton.dataset.article);
+    return;
+  }
 });
+
 newQuoteButton?.addEventListener("click", showNextQuote);
+
 themeToggle?.addEventListener("click", () => {
-const themes = ["dark", "pink", "angel", "minimalism"];
-const currentTheme = localStorage.getItem(themeStorageKey) || "pink";
-let currentIndex = themes.indexOf(currentTheme);
-if (currentIndex === -1) currentIndex = 0;
-const nextIndex = (currentIndex + 1) % themes.length;
-applyTheme(themes[nextIndex]);
+  const themes = ["dark", "pink", "angel", "minimalism"];
+  const currentTheme = localStorage.getItem(themeStorageKey) || "pink";
+  let currentIndex = themes.indexOf(currentTheme);
+  if (currentIndex === -1) currentIndex = 0;
+  const nextIndex = (currentIndex + 1) % themes.length;
+  applyTheme(themes[nextIndex]);
 });
+
 quickDiaryButton?.addEventListener("click", () => openSection("mood"));
+
 if (quoteElement) {
-quoteElement.style.transition = "opacity 0.12s ease";
+  quoteElement.style.transition = "opacity 0.12s ease";
 }
+
 initTheme();
+
 /* ==================================================================
-ТРЕКЕРЫ БАДОВ, ВОДЫ И ПРОГРЕССА
+                ТРЕКЕРЫ БАДОВ, ВОДЫ И ПРОГРЕССА
 ================================================================== */
+
 function getSupplements() {
-return readLocal(supplementStorageKey, []);
+  return readLocal(supplementStorageKey, []);
 }
+
 function saveSupplements(items) {
-writeLocal(supplementStorageKey, items);
+  writeLocal(supplementStorageKey, items);
 }
+
 function getWaterGoal() {
-const value = Number(readLocal(waterGoalStorageKey, 2000));
-return Number.isFinite(value) && value >= 150 ? value : 2000;
+  const value = Number(readLocal(waterGoalStorageKey, 2000));
+  return Number.isFinite(value) && value >= 150 ? value : 2000;
 }
+
 function getWaterData() {
-return readLocal(waterStorageKey, {});
+  return readLocal(waterStorageKey, {});
 }
+
 function getTodayWater() {
-return Number(getWaterData()[trackerDate()] || 0);
+  return Number(getWaterData()[trackerDate()] || 0);
 }
+
 function setTodayWater(amount) {
-const data = getWaterData();
-data[trackerDate()] = Math.max(0, Math.round(amount));
-writeLocal(waterStorageKey, data);
+  const data = getWaterData();
+  data[trackerDate()] = Math.max(0, Math.round(amount));
+  writeLocal(waterStorageKey, data);
 }
+
 function getWaterGlassesCount() {
-const goal = getWaterGoal();
-if (goal <= 0) return 0;
-return Math.round(goal / 250);
+  const goal = getWaterGoal();
+  if (goal <= 0) return 0;
+  return Math.round(goal / 250);
 }
+
 function getSupplementTaken(supplement, date = trackerDate()) {
-return Array.isArray(supplement.taken) && supplement.taken.includes(date);
+  return Array.isArray(supplement.taken) && supplement.taken.includes(date);
 }
+
 function setSupplementTaken(id, date, value) {
-const items = getSupplements();
-const item = items.find(s => s.id === id);
-if (!item) return;
-item.taken = Array.isArray(item.taken) ? item.taken : [];
-item.taken = value
-? [...new Set([...item.taken, date])]
-: item.taken.filter(d => d !== date);
-saveSupplements(items);
+  const items = getSupplements();
+  const item = items.find(s => s.id === id);
+  if (!item) return;
+
+  item.taken = Array.isArray(item.taken) ? item.taken : [];
+  item.taken = value
+    ? [...new Set([...item.taken, date])]
+    : item.taken.filter(d => d !== date);
+
+  saveSupplements(items);
 }
+
 function calculateSupplementStreak() {
-const items = getSupplements();
-if (!items.length) return 0;
-let streak = 0;
-const date = new Date();
-while (true) {
-const key = trackerDate(date);
-const complete = items.every(item => getSupplementTaken(item, key));
-if (!complete) break;
-streak++;
-date.setDate(date.getDate() - 1);
+  const items = getSupplements();
+  if (!items.length) return 0;
+
+  let streak = 0;
+  const date = new Date();
+  while (true) {
+    const key = trackerDate(date);
+    const complete = items.every(item => getSupplementTaken(item, key));
+    if (!complete) break;
+    streak++;
+    date.setDate(date.getDate() - 1);
+  }
+  return streak;
 }
-return streak;
-}
+
 function updateDailyHeartProgress() {
-const fill = document.getElementById("dailyHeartFill");
-if (!fill) return;
-const goal = getWaterGoal();
-const water = goal > 0 ? Math.max(0, getTodayWater()) : 0;
-const waterProgress = goal > 0 ? Math.min(1, water / goal) : 0;
-const supplements = getSupplements();
-const today = trackerDate();
-const completedSupplements = supplements.filter(item => getSupplementTaken(item, today)).length;
-const taskUnits = (goal > 0 ? 1 : 0) + supplements.length;
-const completedUnits = (goal > 0 ? waterProgress : 0) + completedSupplements;
-const percent = taskUnits > 0 ? Math.round((completedUnits / taskUnits) * 100) : 0;
-const clampedPercent = Math.max(0, Math.min(100, percent));
-fill.setAttribute("y", String(246 - 246 * clampedPercent / 100));
-const percentEl = document.getElementById("dailyHeartPercent");
-const captionEl = document.getElementById("dailyHeartCaption");
-const waterEl = document.getElementById("dailyHeartWater");
-const suppEl = document.getElementById("dailyHeartSupplements");
-const tasksEl = document.getElementById("dailyHeartTasks");
-const descEl = document.getElementById("dailyHeartDesc");
-if (percentEl) percentEl.textContent = ${clampedPercent}%;
-if (captionEl) captionEl.textContent = clampedPercent === 100 ? "все выполнено ♡" : "выполнено";
-if (waterEl) waterEl.textContent = goal > 0 ? ${Math.round(waterProgress * 100)}% : "—";
-if (suppEl) suppEl.textContent = ${completedSupplements} / ${supplements.length};
-if (tasksEl) tasksEl.textContent = ${completedUnits % 1 === 0 ? completedUnits : completedUnits.toFixed(1)} / ${taskUnits};
-if (descEl) descEl.textContent = Выполнено ${clampedPercent} процентов запланированных отметок за день;
+  const fill = document.getElementById("dailyHeartFill");
+  if (!fill) return;
+
+  const goal = getWaterGoal();
+  const water = goal > 0 ? Math.max(0, getTodayWater()) : 0;
+  const waterProgress = goal > 0 ? Math.min(1, water / goal) : 0;
+  const supplements = getSupplements();
+  const today = trackerDate();
+  const completedSupplements = supplements.filter(item => getSupplementTaken(item, today)).length;
+
+  const taskUnits = (goal > 0 ? 1 : 0) + supplements.length;
+  const completedUnits = (goal > 0 ? waterProgress : 0) + completedSupplements;
+  const percent = taskUnits > 0 ? Math.round((completedUnits / taskUnits) * 100) : 0;
+  const clampedPercent = Math.max(0, Math.min(100, percent));
+
+  fill.setAttribute("y", String(246 - 246 * clampedPercent / 100));
+  const percentEl = document.getElementById("dailyHeartPercent");
+  const captionEl = document.getElementById("dailyHeartCaption");
+  const waterEl = document.getElementById("dailyHeartWater");
+  const suppEl = document.getElementById("dailyHeartSupplements");
+  const tasksEl = document.getElementById("dailyHeartTasks");
+  const descEl = document.getElementById("dailyHeartDesc");
+
+  if (percentEl) percentEl.textContent = `${clampedPercent}%`;
+  if (captionEl) captionEl.textContent = clampedPercent === 100 ? "все выполнено ♡" : "выполнено";
+  if (waterEl) waterEl.textContent = goal > 0 ? `${Math.round(waterProgress * 100)}%` : "—";
+  if (suppEl) suppEl.textContent = `${completedSupplements} / ${supplements.length}`;
+  if (tasksEl) tasksEl.textContent = `${completedUnits % 1 === 0 ? completedUnits : completedUnits.toFixed(1)} / ${taskUnits}`;
+  if (descEl) descEl.textContent = `Выполнено ${clampedPercent} процентов запланированных отметок за день`;
 }
+
 function refreshHomeTrackers() {
-const supplements = getSupplements();
-const streak = calculateSupplementStreak();
-// 1. БАДы
-const supplementSummary = document.getElementById("supplementsTrackerSummary");
-const streakElement = document.getElementById("supplementsStreak");
-if (supplementSummary) {
-supplementSummary.textContent = supplements.length
-? ${supplements.length} ${pluralize(supplements.length, "таблетка", "таблетки", "таблеток")} отметь сегодняшний прием
-: "добавь свои таблетки и отмечай прием";
+  const supplements = getSupplements();
+  const streak = calculateSupplementStreak();
+
+  // 1. БАДы
+  const supplementSummary = document.getElementById("supplementsTrackerSummary");
+  const streakElement = document.getElementById("supplementsStreak");
+
+  if (supplementSummary) {
+    supplementSummary.textContent = supplements.length
+      ? `${supplements.length} ${pluralize(supplements.length, "таблетка", "таблетки", "таблеток")} отметь сегодняшний прием`
+      : "добавь свои таблетки и отмечай прием";
+  }
+
+  if (streakElement) {
+    const todayKey = trackerDate();
+    const isTodayComplete = supplements.length > 0 && supplements.every(item => getSupplementTaken(item, todayKey));
+    streakElement.innerHTML = `<span class="streak-num">${streak}</span><span class="streak-fire-emoji">🔥</span>`;
+    const trackerCard = document.getElementById("supplementsTrackerButton");
+    if (trackerCard) {
+      trackerCard.classList.toggle("active", isTodayComplete);
+    }
+  }
+
+  // 2. Вода
+  const water = getTodayWater();
+  const goal = getWaterGoal();
+  const totalGlasses = getWaterGlassesCount();
+  const filledGlasses = Math.min(totalGlasses, Math.floor(water / 250));
+  const percent = goal > 0 ? Math.min(150, Math.round((water / goal) * 100)) : 0;
+
+  const waterSummary = document.getElementById("waterTrackerSummary");
+  const waterMiniProgress = document.getElementById("waterMiniProgress");
+
+  if (waterSummary) {
+    if (goal === 0) {
+      waterSummary.textContent = "Отслеживание воды отключено";
+    } else {
+      const glassSize = 250;
+      const currentGlasses = Math.floor(water / glassSize);
+      const goalGlasses = Math.floor(goal / glassSize);
+      const currentLiters = (water / 1000).toFixed(2);
+      const goalLiters = (goal / 1000).toFixed(1);
+
+      waterSummary.innerHTML = `<div>${currentGlasses} / ${goalGlasses} стаканов</div><div style="font-size: 11px; opacity: 0.8;">${water} мл из ${goal} мл (${currentLiters}л / ${goalLiters}л)</div>`;
+    }
+  }
+
+  if (waterMiniProgress) {
+    waterMiniProgress.style.width = `${percent}%`;
+  }
+
+  const mainWaterCount = document.querySelector(".water-card-count");
+  const mainWaterTotal = document.querySelector(".water-card-count-total");
+  const mainGlassRow = document.querySelector(".water-glass-row");
+  const mainProgressFill = document.querySelector(".water-progress-fill");
+  const mainProgressRight = document.querySelector(".water-progress-right");
+
+  if (mainWaterCount) mainWaterCount.textContent = filledGlasses;
+  if (mainWaterTotal) mainWaterTotal.textContent = `/${totalGlasses} шт`;
+  if (mainProgressFill) mainProgressFill.style.width = `${Math.min(100, percent)}%`;
+  if (mainProgressRight) mainProgressRight.textContent = `${water} / ${goal} мл`;
+
+  if (mainGlassRow && goal > 0) {
+    mainGlassRow.innerHTML = "";
+    for (let i = 1; i <= totalGlasses; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `water-glass-btn ${i <= filledGlasses ? "filled" : ""}`;
+      btn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water"><path d="M15.2 22H8.8a2 2 0 0 1-2-1.79L5 3h14l-1.81 17.21A2 2 0 0 1 15.2 22Z"/><path d="M6 12h12"/></svg>`;
+
+      btn.addEventListener("click", () => {
+        if (i <= filledGlasses) {
+          setTodayWater((i - 1) * 250);
+        } else {
+          setTodayWater(i * 250);
+        }
+
+        window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("medium");
+        refreshHomeTrackers();
+      });
+
+      mainGlassRow.appendChild(btn);
+    }
+  } else if (mainGlassRow && goal === 0) {
+    mainGlassRow.innerHTML = `<div class="diary-empty" style="padding:10px 0;">Отслеживание воды выключено в настройках</div>`;
+  }
+
+  updateDailyHeartProgress();
 }
-if (streakElement) {
-const todayKey = trackerDate();
-const isTodayComplete = supplements.length > 0 && supplements.every(item => getSupplementTaken(item, todayKey));
-streakElement.innerHTML = <span class="streak-num">${streak}</span><span class="streak-fire-emoji">🔥</span>;
-const trackerCard = document.getElementById("supplementsTrackerButton");
-if (trackerCard) {
-trackerCard.classList.toggle("active", isTodayComplete);
-}
-}
-// 2. Вода (переменные объявлены ОДИН раз)
-const water = getTodayWater();
-const goal = getWaterGoal();
-const totalGlasses = getWaterGlassesCount();
-const filledGlasses = Math.min(totalGlasses, Math.floor(water / 250));
-const percent = goal > 0 ? Math.min(150, Math.round((water / goal) * 100)) : 0;
-const waterSummary = document.getElementById("waterTrackerSummary");
-const waterMiniProgress = document.getElementById("waterMiniProgress");
-if (waterSummary) {
-if (goal === 0) {
-waterSummary.innerHTML = Отслеживание воды отключено;
-} else {
-const glassSize = 250;
-const currentGlasses = Math.floor(water / glassSize);
-const goalGlasses = Math.floor(goal / glassSize);
-const currentLiters = (water / 1000).toFixed(2);
-const goalLiters = (goal / 1000).toFixed(1);
-waterSummary.innerHTML = <div>${currentGlasses} / ${goalGlasses} стаканов</div> <div style="font-size: 11px; opacity: 0.8;">${water} мл из ${goal} мл (${currentLiters}л / ${goalLiters}л)</div>;
-}
-}
-if (waterMiniProgress) {
-waterMiniProgress.style.width = ${percent}%;
-}
-const mainWaterCount = document.querySelector(".water-card-count");
-const mainWaterTotal = document.querySelector(".water-card-count-total");
-const mainGlassRow = document.querySelector(".water-glass-row");
-const mainProgressFill = document.querySelector(".water-progress-fill");
-const mainProgressRight = document.querySelector(".water-progress-right");
-if (mainWaterCount) mainWaterCount.textContent = filledGlasses;
-if (mainWaterTotal) mainWaterTotal.textContent = /${totalGlasses} шт;
-if (mainProgressFill) mainProgressFill.style.width = ${Math.min(100, percent)}%;
-if (mainProgressRight) mainProgressRight.textContent = ${water} / ${goal} мл;
-if (mainGlassRow && goal > 0) {
-mainGlassRow.innerHTML = "";
-for (let i = 1; i <= totalGlasses; i++) {
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = water-glass-btn ${i <= filledGlasses ? "filled" : ""};
-btn.innerHTML = <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water"> <path d="M15.2 22H8.8a2 2 0 0 1-2-1.79L5 3h14l-1.81 17.21A2 2 0 0 1 15.2 22Z"/> <path d="M6 12h12"/> </svg>;
-btn.addEventListener("click", () => {
-if (i <= filledGlasses) {
-setTodayWater((i - 1) * 250);
-} else {
-setTodayWater(i * 250);
-}
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("medium");
-refreshHomeTrackers();
-});
-mainGlassRow.appendChild(btn);
-}
-} else if (mainGlassRow && goal === 0) {
-mainGlassRow.innerHTML = <div class="diary-empty" style="padding:10px 0;">Отслеживание воды выключено в настройках</div>;
-}
-updateDailyHeartProgress();
-}
+
 function bindSettingsWaterEvents(settingsOverlay) {
-const waterRadioButtons = settingsOverlay.querySelectorAll("input[name='water-goal']");
-const currentGoal = getWaterGoal();
-waterRadioButtons.forEach(radio => {
-if (Number(radio.value) === currentGoal) {
-radio.checked = true;
+  const waterRadioButtons = settingsOverlay.querySelectorAll("input[name='water-goal']");
+  const currentGoal = getWaterGoal();
+
+  waterRadioButtons.forEach(radio => {
+    if (Number(radio.value) === currentGoal) {
+      radio.checked = true;
+    }
+
+    radio.addEventListener("change", event => {
+      const newGoal = Number(event.target.value);
+      writeLocal(waterGoalStorageKey, newGoal);
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+      refreshHomeTrackers();
+    });
+  });
 }
-radio.addEventListener("change", event => {
-const newGoal = Number(event.target.value);
-writeLocal(waterGoalStorageKey, newGoal);
-window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
-refreshHomeTrackers();
-});
-});
-}
+
 function openTrackerOverlay(id, title, content) {
-document.getElementById(id)?.remove();
-const overlay = document.createElement("div");
-overlay.id = id;
-overlay.className = "tracker-overlay";
-overlay.innerHTML = <button class="tracker-close" type="button" aria-label="вернуться в меню">← вернуться в меню</button> <div class="tracker-modal fade-in"> <div class="tracker-modal-kicker">molecule tracker</div> <h2>${title}</h2> <div class="tracker-modal-content">${content}</div> </div>;
-document.body.appendChild(overlay);
-document.body.style.overflow = "hidden";
-const close = () => {
-overlay.remove();
-document.body.style.overflow = "";
-refreshHomeTrackers();
-};
-overlay.querySelector(".tracker-close").addEventListener("click", close);
-overlay.addEventListener("click", event => {
-if (event.target === overlay) close();
-});
-return overlay;
+  document.getElementById(id)?.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = id;
+  overlay.className = "tracker-overlay";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "tracker-close";
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "вернуться в меню");
+  closeBtn.textContent = "← вернуться в меню";
+
+  const modal = document.createElement("div");
+  modal.className = "tracker-modal fade-in";
+
+  const kicker = document.createElement("div");
+  kicker.className = "tracker-modal-kicker";
+  kicker.textContent = "molecule tracker";
+
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+
+  const contentDiv = document.createElement("div");
+  contentDiv.className = "tracker-modal-content";
+  contentDiv.innerHTML = content;
+
+  modal.appendChild(kicker);
+  modal.appendChild(heading);
+  modal.appendChild(contentDiv);
+
+  overlay.appendChild(closeBtn);
+  overlay.appendChild(modal);
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+
+  const close = () => {
+    overlay.remove();
+    document.body.style.overflow = "";
+    refreshHomeTrackers();
+  };
+
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) close();
+  });
+
+  return overlay;
 }
+
 function renderSupplementTracker() {
-const previousOverlay = document.getElementById("supplementTrackerOverlay");
-const previousScrollTop = previousOverlay?.querySelector(".tracker-modal-content")?.scrollTop ?? 0;
-const supplements = getSupplements();
-const today = new Date();
-const todayKey = trackerDate(today);
-const stateKey = "molecule-space-supplement-calendar";
-const savedState = readLocal(stateKey, {});
-let selectedSupplementId = savedState.selectedSupplementId || (supplements[0]?.id || "");
-let calendarDate = new Date();
-if (savedState.month) {
-const savedDate = new Date(savedState.month);
-if (!Number.isNaN(savedDate.getTime())) {
-calendarDate = savedDate;
+  const previousOverlay = document.getElementById("supplementTrackerOverlay");
+  const previousScrollTop = previousOverlay?.querySelector(".tracker-modal-content")?.scrollTop ?? 0;
+  const supplements = getSupplements();
+  const today = new Date();
+  const todayKey = trackerDate(today);
+  const stateKey = "molecule-space-supplement-calendar";
+  const savedState = readLocal(stateKey, {});
+
+  let selectedSupplementId = savedState.selectedSupplementId || (supplements[0]?.id || "");
+  let calendarDate = new Date();
+
+  if (savedState.month) {
+    const savedDate = new Date(savedState.month);
+    if (!Number.isNaN(savedDate.getTime())) {
+      calendarDate = savedDate;
+    }
+  }
+
+  calendarDate.setDate(1);
+
+  const monthNames = [
+    "январь", "февраль", "март", "апрель", "май", "июнь",
+    "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
+  ];
+  const weekDays = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
+
+  const saveCalendarState = () => {
+    writeLocal(stateKey, {
+      selectedSupplementId,
+      month: calendarDate.toISOString()
+    });
+  };
+
+  const getMonthCalendar = () => {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1);
+
+    let startDay = firstDay.getDay();
+    startDay = startDay === 0 ? 6 : startDay - 1;
+
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells = new Array();
+
+    for (let i = 0; i < startDay; i++) {
+      cells.push(`<div class="supplement-calendar-day is-empty"></div>`);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const key = trackerDate(date);
+      const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
+      const checked = selectedSupplement && getSupplementTaken(selectedSupplement, key);
+      const isToday = key === todayKey;
+
+      cells.push(`<button class="supplement-calendar-day ${checked ? "is-done" : ""} ${isToday ? "is-today" : ""}" type="button" data-calendar-date="${key}" aria-label="${day} ${monthNames[month]}"><span>${day}</span>${checked ? "<i>☆</i>" : ""}</button>`);
+    }
+
+    return cells.join("");
+  };
+
+  const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
+  const calendar = getMonthCalendar();
+
+  const supplementOptions = supplements.length
+    ? supplements.map(item => `<button type="button" class="supplement-selector ${item.id === selectedSupplementId ? "is-active" : ""}" data-select-supplement="${item.id}"><span class="supplement-selector-icon">💊</span><span class="supplement-selector-name">${escapeHtml(item.name)}</span>${item.id === selectedSupplementId ? '<span class="supplement-selector-check">☆</span>' : ""}</button>`).join("")
+    : `<div class="empty-tracker-state"><span>💊</span><strong>пока здесь пусто</strong><p>добавь БАД или препарат, который хочешь отслеживать ♡</p></div>`;
+
+  const calendarSectionHtml = supplements.length
+  const calendarSectionHtml = supplements.length
+    ? [
+        `<div class="tracker-section-heading"><span>что отслеживается</span><small>${supplements.length} поз.</small></div>`,
+        `<div class="supplement-selector-list">${supplementOptions}</div>`,
+        `<div class="supplement-calendar-header">`,
+        `  <button type="button" class="calendar-nav-button" id="supplementCalendarPrev" aria-label="предыдущий месяц">‹</button>`,
+        `  <div class="supplement-calendar-month"><strong>${monthNames[calendarDate.getMonth()]}</strong><span>${calendarDate.getFullYear()}</span></div>`,
+        `  <button type="button" class="calendar-nav-button" id="supplementCalendarNext" aria-label="следующий месяц">›</button>`,
+        `</div>`,
+        `<div class="supplement-calendar">`,
+        `  <div class="supplement-calendar-weekdays">${weekDays.map(day => `<span>${day}</span>`).join("")}</div>`,
+        `  <div class="supplement-calendar-grid">${calendar}</div>`,
+        `</div>`,
+        `<div class="calendar-selected-info">${selectedSupplement ? `<span>сейчас отмечаешь</span> <strong>${escapeHtml(selectedSupplement.name)}</strong>` : ""}</div>`
+      ].join("")
+    : "";
+
+  const manageListHtml = supplements.length
+    ? `<div class="tracker-manage-list">${supplements.map(item => `<div class="tracker-manage-row"><span>${escapeHtml(item.name)}</span><button class="mini-delete" type="button" data-delete-supplement="${item.id}">удалить</button></div>`).join("")}</div>`
+    : "";
+
+  const modalContent = [
+    `<div class="streak-banner"><div><span>текущая серия</span><strong>${calculateSupplementStreak()} дней 🔥</strong></div><small>серия считается, когда все добавленные позиции отмечены за день</small></div>`,
+    calendarSectionHtml,
+    `<div class="tracker-add-row"><input id="newSupplementName" type="text" maxlength="40" placeholder="введи название" autocomplete="off"><button id="addSupplementButton" type="button">+ добавить</button></div>`,
+    manageListHtml,
+    `<div class="tracker-hint">выбери БАД сверху и нажимай на даты в календаре, чтобы отметить или снять прием<br>Отметки сохраняются только на этом устройстве!!</div>`
+  ].join("");
+
+  const overlay = openTrackerOverlay("supplementTrackerOverlay", "календарь приема", modalContent);
+
+  if (overlay) {
+    const trackerContent = overlay.querySelector(".tracker-modal-content");
+    if (trackerContent) {
+      requestAnimationFrame(() => {
+        trackerContent.scrollTop = previousScrollTop;
+      });
+    }
+    const innerContainer = overlay.querySelector(".streak-banner")?.parentElement || overlay;
+    innerContainer.classList.add("calendar-fade-in");
+  }
+
+  overlay.querySelectorAll("[data-select-supplement]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedSupplementId = button.dataset.selectSupplement;
+      saveCalendarState();
+      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+      setTimeout(renderSupplementTracker, 70);
+    });
+  });
+
+  overlay.querySelector("#supplementCalendarPrev")?.addEventListener("click", () => {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    saveCalendarState();
+    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+    setTimeout(renderSupplementTracker, 70);
+  });
+
+  overlay.querySelector("#supplementCalendarNext")?.addEventListener("click", () => {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    saveCalendarState();
+    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+    setTimeout(renderSupplementTracker, 70);
+  });
+
+  overlay.querySelectorAll("[data-calendar-date]").forEach(button => {
+    button.addEventListener("click", () => {
+      const date = button.dataset.calendarDate;
+      const item = getSupplements().find(supplement => supplement.id === selectedSupplementId);
+      if (!item) return;
+
+      const isTaken = getSupplementTaken(item, date);
+      const nextTaken = !isTaken;
+      setSupplementTaken(item.id, date, nextTaken);
+      button.classList.toggle("is-done", nextTaken);
+      button.classList.toggle("is-taken", nextTaken);
+      const marker = button.querySelector("i");
+      if (nextTaken && !marker) button.insertAdjacentHTML("beforeend", "<i>☆</i>");
+      if (!nextTaken && marker) marker.remove();
+
+      const streakValue = overlay.querySelector(".streak-banner strong");
+      if (streakValue) streakValue.textContent = `${calculateSupplementStreak()} дней 🔥`;
+
+      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+      saveCalendarState();
+    });
+  });
+
+  overlay.querySelectorAll("[data-delete-supplement]").forEach(button => {
+    button.addEventListener("click", event => {
+      const id = button.dataset.deleteSupplement;
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
+
+      const row = event.target.closest(".tracker-manage-row");
+      if (row) {
+        row.style.opacity = "0";
+        row.style.transform = "translateX(-15px)";
+        row.style.transition = "all 0.2s ease-out";
+      }
+
+      saveSupplements(getSupplements().filter(item => item.id !== id));
+      const remaining = getSupplements();
+
+      if (selectedSupplementId === id) {
+        selectedSupplementId = remaining[0]?.id || "";
+      }
+
+      saveCalendarState();
+      setTimeout(renderSupplementTracker, 200);
+    });
+  });
+
+  const add = () => {
+    const input = overlay.querySelector("#newSupplementName");
+    const name = input?.value.trim();
+    if (!name) return;
+
+    const items = getSupplements();
+    const newItem = {
+      id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      name,
+      taken: new Array()
+    };
+
+    items.push(newItem);
+    saveSupplements(items);
+    selectedSupplementId = newItem.id;
+    saveCalendarState();
+
+    window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+    renderSupplementTracker();
+  };
+
+  overlay.querySelector("#addSupplementButton")?.addEventListener("click", () => {
+    setTimeout(add, 60);
+  });
+
+  overlay.querySelector("#newSupplementName")?.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      add();
+    }
+  });
 }
-}
-calendarDate.setDate(1);
-const monthNames = [
-"январь", "февраль", "март", "апрель", "май", "июнь",
-"июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
-];
-const weekDays = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
-const saveCalendarState = () => {
-writeLocal(stateKey, {
-selectedSupplementId,
-month: calendarDate.toISOString()
-});
-};
-const getMonthCalendar = () => {
-const year = calendarDate.getFullYear();
-const month = calendarDate.getMonth();
-const firstDay = new Date(year, month, 1);
-let startDay = firstDay.getDay();
-startDay = startDay === 0 ? 6 : startDay - 1;
-const daysInMonth = new Date(year, month + 1, 0).getDate();
-const cells = [];
-for (let i = 0; i < startDay; i++) {
-cells.push(<div class="supplement-calendar-day is-empty"></div>);
-}
-for (let day = 1; day <= daysInMonth; day++) {
-const date = new Date(year, month, day);
-const key = trackerDate(date);
-const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
-const checked = selectedSupplement && getSupplementTaken(selectedSupplement, key);
-const isToday = key === todayKey;
-cells.push(<button class="supplement-calendar-day ${checked ? "is-done" : ""} ${isToday ? "is-today" : ""}" type="button" data-calendar-date="${key}" aria-label="${day} ${monthNames[month]}" > <span>${day}</span> ${checked ? "<i>☆</i>" : ""} </button>);
-}
-return cells.join("");
-};
-const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
-const calendar = getMonthCalendar();
-const supplementOptions = supplements.length
-? supplements.map(item => <button type="button" class="supplement-selector ${item.id === selectedSupplementId ? "is-active" : ""}" data-select-supplement="${item.id}" > <span class="supplement-selector-icon">💊</span> <span class="supplement-selector-name">${escapeHtml(item.name)}</span> ${item.id === selectedSupplementId ? '<span class="supplement-selector-check">☆</span>' : ""} </button>).join("")
-: `
 
-💊
-пока здесь пусто
-добавь БАД или препарат, который хочешь отслеживать ♡
-`;
-const overlay = openTrackerOverlay(
-"supplementTrackerOverlay",
-"календарь приема",
-`
-
-
-текущая серия
-${calculateSupplementStreak()} дней 🔥
-
-серия считается, когда все добавленные позиции отмечены за день
-${supplements.length ? `
-
-что отслеживается
-${supplements.length} поз.
-${supplementOptions}
-‹
-
-${monthNames[calendarDate.getMonth()]}
-${calendarDate.getFullYear()}
-
-›
-${weekDays.map(day => <span>${day}</span>).join("")}
-
-${calendar}
-${selectedSupplement ? <span>сейчас отмечаешь</span> <strong>${escapeHtml(selectedSupplement.name)}</strong> : ""}
-
-` : ""}
-+ добавить
-${supplements.length ? <div class="tracker-manage-list"> ${supplements.map(item =>
-
-${escapeHtml(item.name)}
-удалить
-
-).join("")} </div>  : ""}
-выбери БАД сверху и нажимай на даты в календаре, чтобы отметить или снять прием
-
-Отметки сохраняются только на этом устройстве!!
-
-`
-);
-if (overlay) {
-const trackerContent = overlay.querySelector(".tracker-modal-content");
-if (trackerContent) {
-requestAnimationFrame(() => {
-trackerContent.scrollTop = previousScrollTop;
-});
-}
-const innerContainer = overlay.querySelector(".streak-banner")?.parentElement || overlay;
-innerContainer.classList.add("calendar-fade-in");
-}
-overlay.querySelectorAll("[data-select-supplement]").forEach(button => {
-button.addEventListener("click", () => {
-selectedSupplementId = button.dataset.selectSupplement;
-saveCalendarState();
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-setTimeout(renderSupplementTracker, 70);
-});
-});
-overlay.querySelector("#supplementCalendarPrev")?.addEventListener("click", () => {
-calendarDate.setMonth(calendarDate.getMonth() - 1);
-saveCalendarState();
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-setTimeout(renderSupplementTracker, 70);
-});
-overlay.querySelector("#supplementCalendarNext")?.addEventListener("click", () => {
-calendarDate.setMonth(calendarDate.getMonth() + 1);
-saveCalendarState();
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-setTimeout(renderSupplementTracker, 70);
-});
-overlay.querySelectorAll("[data-calendar-date]").forEach(button => {
-button.addEventListener("click", () => {
-const date = button.dataset.calendarDate;
-const item = getSupplements().find(supplement => supplement.id === selectedSupplementId);
-if (!item) return;
-const isTaken = getSupplementTaken(item, date);
-const nextTaken = !isTaken;
-setSupplementTaken(item.id, date, nextTaken);
-button.classList.toggle("is-done", nextTaken);
-button.classList.toggle("is-taken", nextTaken);
-const marker = button.querySelector("i");
-if (nextTaken && !marker) button.insertAdjacentHTML("beforeend", "☆");
-if (!nextTaken && marker) marker.remove();
-const streakValue = overlay.querySelector(".streak-banner strong");
-if (streakValue) streakValue.textContent = ${calculateSupplementStreak()} дней 🔥;
-window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
-saveCalendarState();
-});
-});
-overlay.querySelectorAll("[data-delete-supplement]").forEach(button => {
-button.addEventListener("click", event => {
-const id = button.dataset.deleteSupplement;
-window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
-const row = event.target.closest(".tracker-manage-row");
-if (row) {
-row.style.opacity = "0";
-row.style.transform = "translateX(-15px)";
-row.style.transition = "all 0.2s ease-out";
-}
-saveSupplements(getSupplements().filter(item => item.id !== id));
-const remaining = getSupplements();
-if (selectedSupplementId === id) {
-selectedSupplementId = remaining[0]?.id || "";
-}
-saveCalendarState();
-setTimeout(renderSupplementTracker, 200);
-});
-});
-const add = () => {
-const input = overlay.querySelector("#newSupplementName");
-const name = input?.value.trim();
-if (!name) return;
-const items = getSupplements();
-const newItem = {
-id: ${Date.now()}-${Math.random().toString(16).slice(2)},
-name,
-taken: []
-};
-items.push(newItem);
-saveSupplements(items);
-selectedSupplementId = newItem.id;
-saveCalendarState();
-window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
-renderSupplementTracker();
-};
-overlay.querySelector("#addSupplementButton")?.addEventListener("click", () => {
-setTimeout(add, 60);
-});
-overlay.querySelector("#newSupplementName")?.addEventListener("keydown", event => {
-if (event.key === "Enter") {
-add();
-}
-});
-}
 function ensureTrackerCards() {
-const diary = document.getElementById("quickDiaryButton");
-if (!diary || document.getElementById("supplementsTrackerButton")) {
-return;
+  const diary = document.getElementById("quickDiaryButton");
+  if (!diary || document.getElementById("supplementsTrackerButton")) {
+    return;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "home-trackers";
+  wrap.innerHTML = [
+    `<button class="tracker-card supplements-tracker-card" id="supplementsTrackerButton" type="button">`,
+    `  <span class="tracker-icon">💊</span>`,
+    `  <span class="tracker-card-content"><strong>календарь приема</strong><small id="supplementsTrackerSummary">отмечай прием и не потеряй огонек</small></span>`,
+    `  <span class="tracker-card-value" id="supplementsStreak">0 🔥</span>`,
+    `</button>`,
+    `<button class="tracker-card water-tracker-card" id="waterTrackerButton" type="button">`,
+    `  <span class="tracker-icon">💧</span>`,
+    `  <span class="tracker-card-content"><strong>вода</strong><small id="waterTrackerSummary">0 мл из 2000 мл</small></span>`,
+    `  <span class="water-mini-bar"><span id="waterMiniProgress"></span></span>`,
+    `</button>`
+  ].join("");
+
+  diary.insertAdjacentElement("afterend", wrap);
 }
-const wrap = document.createElement("div");
-wrap.className = "home-trackers";
-wrap.innerHTML = `
 
-💊
-
-календарь приема
-отмечай прием и не потеряй огонек
-
-0 🔥
-💧
-
-вода
-0 мл из 2000 мл
-
-
-
-
-
-`;
-diary.insertAdjacentElement("afterend", wrap);
-}
 /* ==================================================================
-ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+                ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
 ================================================================== */
+
 function initAppTrackers() {
-ensureTrackerCards();
-document.getElementById("supplementsTrackerButton")?.addEventListener("click", renderSupplementTracker);
-refreshHomeTrackers();
-/* --- МОДУЛЬ ВЕСА --- */
-let weightHistory = JSON.parse(localStorage.getItem("user_weight_history")) || [];
-const wrapper = document.getElementById("wv2-weight-module-wrapper");
-const addForm = document.getElementById("wv2-weight-form");
-const inputWeight = document.getElementById("wv2-weight-input");
-const saveBtn = document.getElementById("wv2-weight-save");
-const cancelBtn = document.getElementById("wv2-weight-cancel");
-const historyListContainer = document.getElementById("weight-history-list");
-if (wrapper && addForm && inputWeight && saveBtn && cancelBtn && historyListContainer) {
-function renderModule() {
-if (weightHistory.length === 0) {
-historyListContainer.classList.remove("show");
-wrapper.innerHTML = <button class="wv2-start-btn" id="wv2-initial-add-btn"> <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свой вес </button>;
-document.getElementById("wv2-initial-add-btn").addEventListener("click", toggleForm);
-} else {
-const initialWeight = weightHistory[0];
-const currentWeight = weightHistory[weightHistory.length - 1];
-const diff = currentWeight - initialWeight;
-let deltaHTML = "";
-if (diff > 0) {
-deltaHTML = <span class="wv2-current-delta" style="color: #ef4444; display: flex; align-items: center; gap: 4px;"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +${diff.toFixed(1)} кг за всё время</span>;
-} else if (diff < 0) {
-deltaHTML = <span class="wv2-current-delta" style="color: #22c55e;">${diff.toFixed(1)} кг за всё время</span>;
-} else {
-deltaHTML = <span class="wv2-current-delta" style="color: #6b7280;">0.0 кг за всё время</span>;
-}
-wrapper.innerHTML = <div class="wv2-current-card"> <div class="wv2-current-left"> <span class="wv2-current-label">Текущий вес</span> <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span> ${deltaHTML} <button type="button" class="wv2-history-jump" id="history-toggle-btn"> История веса (${weightHistory.length})  <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg> </button> </div> <button class="wv2-add-btn" id="wv2-regular-add-btn"> <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> </button> </div>;
-document.getElementById("wv2-regular-add-btn").addEventListener("click", toggleForm);
-document.getElementById("history-toggle-btn").addEventListener("click", toggleHistory);
-if (historyListContainer.classList.contains("show")) {
-buildHistoryList();
-}
-}
-}
-function buildHistoryList() {
-historyListContainer.innerHTML = "";
-for (let i = weightHistory.length - 1; i >= 0; i--) {
-const item = document.createElement("div");
-item.className = "wv2-history-item";
-item.innerHTML = <div class="wv2-history-info"> <span style="color: #6b7280;">Запись #${i + 1}</span> <strong>${weightHistory[i].toFixed(1)} кг</strong> </div> <button class="wv2-delete-weight-btn" data-index="${i}" title="Удалить запись">&times;</button>;
-historyListContainer.appendChild(item);
-}
-historyListContainer.querySelectorAll(".wv2-delete-weight-btn").forEach(btn => {
-btn.addEventListener("click", e => {
-const indexToRemove = parseInt(e.target.getAttribute("data-index"));
-weightHistory.splice(indexToRemove, 1);
-localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
-renderModule();
-});
-});
-}
-function toggleForm() {
-addForm.classList.toggle("show");
-const regularBtn = document.getElementById("wv2-regular-add-btn");
-if (regularBtn) {
-const svg = regularBtn.querySelector("svg");
-if (svg) {
-svg.style.transition = "transform 0.3s ease";
-svg.style.transform = addForm.classList.contains("show") ? "rotate(45deg)" : "none";
-}
-}
-if (addForm.classList.contains("show")) inputWeight.focus();
-}
-function closeForm() {
-inputWeight.value = "";
-saveBtn.setAttribute("disabled", "true");
-addForm.classList.remove("show");
-const regularBtn = document.getElementById("wv2-regular-add-btn");
-if (regularBtn?.querySelector("svg")) {
-regularBtn.querySelector("svg").style.transform = "none";
-}
-}
-function toggleHistory() {
-if (!historyListContainer.classList.contains("show")) {
-buildHistoryList();
-historyListContainer.classList.add("show");
-} else {
-historyListContainer.classList.remove("show");
-}
-const toggleBtn = document.getElementById("history-toggle-btn");
-const arrow = toggleBtn?.querySelector(".lucide-chevron-down");
-if (arrow) {
-arrow.style.transition = "transform 0.3s ease";
-arrow.style.transform = historyListContainer.classList.contains("show") ? "rotate(180deg)" : "none";
-}
-}
-inputWeight.addEventListener("input", e => {
-const value = e.target.value.trim().replace(",", ".");
-if (value !== "" && !isNaN(value) && parseFloat(value) > 0) {
-saveBtn.removeAttribute("disabled");
-} else {
-saveBtn.setAttribute("disabled", "true");
-}
-});
-saveBtn.addEventListener("click", () => {
-const newWeight = parseFloat(inputWeight.value.trim().replace(",", "."));
-if (newWeight) {
-weightHistory.push(newWeight);
-localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
-closeForm();
-renderModule();
-}
-});
-cancelBtn.addEventListener("click", closeForm);
-renderModule();
-}
-/* --- МОДУЛЬ ЗАМЕРОВ --- */
-let measurementsHistory = JSON.parse(localStorage.getItem("user_measurements_history")) || [];
-const mWrapper = document.getElementById("wv2-measurements-module-wrapper");
-const mForm = document.getElementById("wv2-measurements-form");
-const mSaveBtn = document.getElementById("wv2-measurements-save");
-const mCancelBtn = document.getElementById("wv2-measurements-cancel");
-if (mWrapper && mForm && mSaveBtn && mCancelBtn) {
-const mInputs = mForm.querySelectorAll("input[data-prop]");
-function getFormattedDate() {
-const months = ["янв.", "февр.", "мар.", "апр.", "май", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."];
-const d = new Date();
-return ${d.getDate()} ${months[d.getMonth()]};
-}
-function renderMeasurementsModule() {
-if (measurementsHistory.length === 0) {
-mWrapper.innerHTML = <button class="measurements-start-btn" id="wv2-measurements-start-btn"> <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свои замеры </button>;
-document.getElementById("wv2-measurements-start-btn").addEventListener("click", toggleMeasurementsForm);
-} else {
-const latest = measurementsHistory[measurementsHistory.length - 1];
-let historyRowsHTML = "";
-for (let i = measurementsHistory.length - 1; i >= 0; i--) {
-const entry = measurementsHistory[i];
-historyRowsHTML += <div class="measurements-history-row"> <span class="measurements-history-date">${entry.date}</span> <span class="measurements-history-vals">шея ${entry.neck || "-"} · грудь ${entry.chest || "-"} · талия ${entry.waist || "-"} · бёдра ${entry.hips || "-"} · бедро ${entry.thigh || "-"} · рука ${entry.bicep || "-"}</span> <button class="wv2-delete-btn" data-index="${i}" aria-label="Удалить замер"> <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> </button> </div>;
-}
-mWrapper.innerHTML = <div class="stat-card-v2 measurements-card"> <div class="measurements-head"> <div class="measurements-title"> <span>Замеры</span> </div> <button class="measurements-add" id="wv2-measurements-reg-btn"> <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> <span>Добавить</span> </button> </div> <div class="measurements-grid"> <div class="measurements-cell"><span class="measurements-cell-label">Шея</span><span class="measurements-cell-value">${latest.neck ? latest.neck + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Грудь</span><span class="measurements-cell-value">${latest.chest ? latest.chest + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Талия</span><span class="measurements-cell-value">${latest.waist ? latest.waist + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Бёдра</span><span class="measurements-cell-value">${latest.hips ? latest.hips + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Бедро</span><span class="measurements-cell-value">${latest.thigh ? latest.thigh + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Рука</span><span class="measurements-cell-value">${latest.bicep ? latest.bicep + " см" : "-"}</span></div> </div> <div class="measurements-date">Последний замер: ${latest.date}</div> <div class="measurements-history"> <div class="measurements-history-title">История замеров</div> ${historyRowsHTML} </div> </div>;
-document.getElementById("wv2-measurements-reg-btn").addEventListener("click", toggleMeasurementsForm);
-mWrapper.querySelectorAll(".wv2-delete-btn").forEach(btn => {
-btn.addEventListener("click", e => {
-const btnTarget = e.target.closest(".wv2-delete-btn");
-const indexToRemove = parseInt(btnTarget.getAttribute("data-index"));
-measurementsHistory.splice(indexToRemove, 1);
-localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
-renderMeasurementsModule();
-});
-});
-}
-}
-function toggleMeasurementsForm() {
-mForm.classList.toggle("show");
-const regBtn = document.getElementById("wv2-measurements-reg-btn");
-if (regBtn) {
-const svg = regBtn.querySelector("svg");
-if (svg) {
-svg.style.transition = "transform 0.3s ease";
+  ensureTrackerCards();
+
+  document.getElementById("supplementsTrackerButton")?.addEventListener("click", renderSupplementTracker);
+
+  refreshHomeTrackers();
+
+  /* --- МОДУЛЬ ВЕСА --- */
+  let weightHistory = JSON.parse(localStorage.getItem("user_weight_history")) || new Array();
+  const wrapper = document.getElementById("wv2-weight-module-wrapper");
+  const addForm = document.getElementById("wv2-weight-form");
+  const inputWeight = document.getElementById("wv2-weight-input");
+  const saveBtn = document.getElementById("wv2-weight-save");
+  const cancelBtn = document.getElementById("wv2-weight-cancel");
+  const historyListContainer = document.getElementById("weight-history-list");
+
+  if (wrapper && addForm && inputWeight && saveBtn && cancelBtn && historyListContainer) {
+    function renderModule() {
+      if (weightHistory.length === 0) {
+        historyListContainer.classList.remove("show");
+        wrapper.innerHTML = `<button class="wv2-start-btn" id="wv2-initial-add-btn"><svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свой вес</button>`;
+        document.getElementById("wv2-initial-add-btn").addEventListener("click", toggleForm);
+      } else {
+        const initialWeight = weightHistory[0];
+        const currentWeight = weightHistory[weightHistory.length - 1];
+        const diff = currentWeight - initialWeight;
+
+        let deltaHTML = "";
+        if (diff > 0) {
+          deltaHTML = `<span class="wv2-current-delta" style="color: #ef4444; display: flex; align-items: center; gap: 4px;"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +${diff.toFixed(1)} кг за всё время</span>`;
+        } else if (diff < 0) {
+          deltaHTML = `<span class="wv2-current-delta" style="color: #22c55e;">${diff.toFixed(1)} кг за всё время</span>`;
+        } else {
+          deltaHTML = `<span class="wv2-current-delta" style="color: #6b7280;">0.0 кг за всё время</span>`;
+        }
+
+        wrapper.innerHTML = [
+          `<div class="wv2-current-card">`,
+          `  <div class="wv2-current-left">`,
+        wrapper.innerHTML = [
+          `<div class="wv2-current-card">`,
+          `  <div class="wv2-current-left">`,
+          `    <span class="wv2-current-label">Текущий вес</span>`,
+          `    <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span>`,
+          `    ${deltaHTML}`,
+          `    <button type="button" class="wv2-history-jump" id="history-toggle-btn">История веса (${weightHistory.length}) <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>`,
+          `  </div>`,
+          `  <button class="wv2-add-btn" id="wv2-regular-add-btn"><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>`,
+          `</div>`
+        ].join("");
+
+        document.getElementById("wv2-regular-add-btn").addEventListener("click", toggleForm);
+        document.getElementById("history-toggle-btn").addEventListener("click", toggleHistory);
+
+        if (historyListContainer.classList.contains("show")) {
+          buildHistoryList();
+        }
+      }
+    }
+
+    function buildHistoryList() {
+      historyListContainer.innerHTML = "";
+      for (let i = weightHistory.length - 1; i >= 0; i--) {
+        const item = document.createElement("div");
+        item.className = "wv2-history-item";
+        item.innerHTML = `<div class="wv2-history-info"><span style="color: #6b7280;">Запись #${i + 1}</span><strong>${weightHistory[i].toFixed(1)} кг</strong></div><button class="wv2-delete-weight-btn" data-index="${i}" title="Удалить запись">&times;</button>`;
+        historyListContainer.appendChild(item);
+      }
+
+      historyListContainer.querySelectorAll(".wv2-delete-weight-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const indexToRemove = parseInt(e.target.getAttribute("data-index"));
+          weightHistory.splice(indexToRemove, 1);
+          localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
+          renderModule();
+        });
+      });
+    }
+
+    function toggleForm() {
+      addForm.classList.toggle("show");
+      const regularBtn = document.getElementById("wv2-regular-add-btn");
+      if (regularBtn) {
+        const svg = regularBtn.querySelector("svg");
+        if (svg) {
+          svg.style.transition = "transform 0.3s ease";
+          svg.style.transform = addForm.classList.contains("show") ? "rotate(45deg)" : "none";
+        }
+      }
+      if (addForm.classList.contains("show")) inputWeight.focus();
+    }
+
+    function closeForm() {
+      inputWeight.value = "";
+      saveBtn.setAttribute("disabled", "true");
+      addForm.classList.remove("show");
+      const regularBtn = document.getElementById("wv2-regular-add-btn");
+      if (regularBtn?.querySelector("svg")) {
+        regularBtn.querySelector("svg").style.transform = "none";
+      }
+    }
+
+    function toggleHistory() {
+      if (!historyListContainer.classList.contains("show")) {
+        buildHistoryList();
+        historyListContainer.classList.add("show");
+      } else {
+        historyListContainer.classList.remove("show");
+      }
+
+      const toggleBtn = document.getElementById("history-toggle-btn");
+      const arrow = toggleBtn?.querySelector(".lucide-chevron-down");
+      if (arrow) {
+        arrow.style.transition = "transform 0.3s ease";
+        arrow.style.transform = historyListContainer.classList.contains("show") ? "rotate(180deg)" : "none";
+      }
+    }
+
+    inputWeight.addEventListener("input", e => {
+      const value = e.target.value.trim().replace(",", ".");
+      if (value !== "" && !isNaN(value) && parseFloat(value) > 0) {
+        saveBtn.removeAttribute("disabled");
+      } else {
+        saveBtn.setAttribute("disabled", "true");
+      }
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const newWeight = parseFloat(inputWeight.value.trim().replace(",", "."));
+      if (newWeight) {
+        weightHistory.push(newWeight);
+        localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
+        closeForm();
+        renderModule();
+      }
+    });
+
+    cancelBtn.addEventListener("click", closeForm);
+    renderModule();
+  }
+
+  /* --- МОДУЛЬ ЗАМЕРОВ --- */
+  let measurementsHistory = JSON.parse(localStorage.getItem("user_measurements_history")) || new Array();
+  const mWrapper = document.getElementById("wv2-measurements-module-wrapper");
+  const mForm = document.getElementById("wv2-measurements-form");
+  const mSaveBtn = document.getElementById("wv2-measurements-save");
+  const mCancelBtn = document.getElementById("wv2-measurements-cancel");
+
+  if (mWrapper && mForm && mSaveBtn && mCancelBtn) {
+    const mInputs = mForm.querySelectorAll("input[data-prop]");
+
+    function getFormattedDate() {
+      const months = ["янв.", "февр.", "мар.", "апр.", "май", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."];
+      const d = new Date();
+      return `${d.getDate()} ${months[d.getMonth()]}`;
+    }
+
+    function renderMeasurementsModule() {
+      if (measurementsHistory.length === 0) {
+        mWrapper.innerHTML = `<button class="measurements-start-btn" id="wv2-measurements-start-btn"><svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свои замеры</button>`;
+        document.getElementById("wv2-measurements-start-btn").addEventListener("click", toggleMeasurementsForm);
+      } else {
+        const latest = measurementsHistory[measurementsHistory.length - 1];
+        let historyRowsHTML = "";
+
+        for (let i = measurementsHistory.length - 1; i >= 0; i--) {
+          const entry = measurementsHistory[i];
+          historyRowsHTML += `<div class="measurements-history-row"><span class="measurements-history-date">${entry.date}</span><span class="measurements-history-vals">шея ${entry.neck || "-"} · грудь ${entry.chest || "-"} · талия ${entry.waist || "-"} · бёдра ${entry.hips || "-"} · бедро ${entry.thigh || "-"} · рука ${entry.bicep || "-"}</span><button class="wv2-delete-btn" data-index="${i}" aria-label="Удалить замер"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></div>`;
+        }
+
+        mWrapper.innerHTML = [
+          `<div class="stat-card-v2 measurements-card">`,
+          `  <div class="measurements-head">`,
+          `    <div class="measurements-title"><span>Замеры</span></div>`,
+          `    <button class="measurements-add" id="wv2-measurements-reg-btn"><svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span>Добавить</span></button>`,
+          `  </div>`,
+          `  <div class="measurements-grid">`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Шея</span><span class="measurements-cell-value">${latest.neck ? latest.neck + " см" : "-"}</span></div>`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Грудь</span><span class="measurements-cell-value">${latest.chest ? latest.chest + " см" : "-"}</span></div>`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Талия</span><span class="measurements-cell-value">${latest.waist ? latest.waist + " см" : "-"}</span></div>`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Бёдра</span><span class="measurements-cell-value">${latest.hips ? latest.hips + " см" : "-"}</span></div>`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Бедро</span><span class="measurements-cell-value">${latest.thigh ? latest.thigh + " см" : "-"}</span></div>`,
+          `    <div class="measurements-cell"><span class="measurements-cell-label">Рука</span><span class="measurements-cell-value">${latest.bicep ? latest.bicep + " см" : "-"}</span></div>`,
+          `  </div>`,
+          `  <div class="measurements-date">Последний замер: ${latest.date}</div>`,
+          `  <div class="measurements-history"><div class="measurements-history-title">История замеров</div>${historyRowsHTML}</div>`,
+          `</div>`
+        ].join("");
+
+        document.getElementById("wv2-measurements-reg-btn").addEventListener("click", toggleMeasurementsForm);
+
+        mWrapper.querySelectorAll(".wv2-delete-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            const btnTarget = e.target.closest(".wv2-delete-btn");
+            const indexToRemove = parseInt(btnTarget.getAttribute("data-index"));
+            measurementsHistory.splice(indexToRemove, 1);
+            localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
+            renderMeasurementsModule();
+          });
+        });
+      }
+    }
+
+    function toggleMeasurementsForm() {
+      mForm.classList.toggle("show");
+      const regBtn = document.getElementById("wv2-measurements-reg-btn");
+      if (regBtn) {
+        const svg = regBtn.querySelector("svg");
+        if (svg) {
+          svg.style.transition = "transform 0.3s ease";
 svg.style.transform = mForm.classList.contains("show") ? "rotate(45deg)" : "none";
 }
 }
