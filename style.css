@@ -5048,7 +5048,6 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 background: var(--accent-soft);
-box-shadow: var(--tab-shadow);
   z-index: 2;
 }
 
