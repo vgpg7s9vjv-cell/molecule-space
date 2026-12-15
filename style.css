@@ -5119,3 +5119,47 @@ body.theme-pink .diary-compose, body.theme-pink .mood-entry, body.theme-pink .se
   50% { transform: translateX(4px); }
   75% { transform: translateX(-2px); }
 }
+.section-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 70px;
+  box-sizing: border-box;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.gift-bow {
+  position: absolute;
+  top: 50%;
+  right: 41px;
+  transform: translateY(-54%);
+  font-size: 32px;
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(104, 119, 160, 0.25));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gift-ribbon-v {
+  position: absolute;
+  background: linear-gradient(to bottom right, rgba(164, 178, 211, 0.45), rgba(130, 148, 195, 0.65));
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(104, 119, 160, 0.15);
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  right: 52px;
+  width: 14px;
+}
+.gift-ribbon-h {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(164, 178, 211, 0.45), rgba(130, 148, 195, 0.65));
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(104, 119, 160, 0.15);
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+}
