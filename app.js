@@ -6713,2761 +6713,42 @@ content:`
 ===============================================================================================
 ===============================================================================================
 ==============================================================================================*/
+
 /* =======================================================================================================================================================
 НАСТРОЙКИ
 ======================================================================================================================================================= */
 
 let currentSectionId = null;
-
-let currentPage = 0; 
-
+let currentArticleId = null;
+let currentPage = 0;
 let selectedMood = "😊";
 
 const moodStorageKey = "molecule-space-mood-diary";
-
 const themeStorageKey = "molecule-space-theme";
+const supplementStorageKey = "molecule-space-supplements";
+const waterStorageKey = "molecule-space-water";
+const waterGoalStorageKey = "molecule-space-water-goal";
+const reminderStorageKey = "molecule-space-reminders";
 
 /* ==================================================
                       DOM
 ================================================== */
 
 const homeScreen = document.getElementById("homeScreen");
-
 const contentScreen = document.getElementById("contentScreen");
-
 const contentContainer = document.getElementById("contentContainer");
-
 const quoteElement = document.getElementById("quote");
-
 const newQuoteButton = document.getElementById("newQuote");
-
 const themeToggle = document.getElementById("themeToggle");
-
 const themeToggleIcon = document.getElementById("themeToggleIcon");
-
 const quickDiaryButton = document.getElementById("quickDiaryButton");
 
 /* ==================================================
-               МОТИВАЦИОННЫЕ ЦИТАТЫ
+                 УТИЛИТЫ И ХРАНИЛИЩЕ
 ================================================== */
-
-function showNextQuote() {
-
-currentQuote++;
-
-if (currentQuote >= quotes.length) {
-                 currentQuote = 0; }
-quoteElement.style.opacity = "0";
-
-setTimeout(() => {
-quoteElement.textContent = quotes[currentQuote];
-quoteElement.style.opacity = "1";
-                 }, 120);
-                          }
-
-/* ==================================================
-                        ТЕМА
-================================================== */
-
-function applyTheme(theme) {
-
-const validThemes = [
-"pink",
-"angel",
-"dark",
-"minimalism"
-                    ];
-
-if (!validThemes.includes(theme)) {
-                  theme = "pink"; }
-
-  /* убираем старые классы тем */
-
-validThemes.forEach(themeName => {
-
-document.body.classList.remove(
-         `theme-${themeName}` );
-                                 });
-
-  /* добавляем выбранную тему */
-
-document.body.classList.add(
-          `theme-${theme}` );
-
-  /* иконка оставляет смысл кнопки:
-     сама кнопка теперь открывает выбор темы */
-
-if (themeToggleIcon) {
-themeToggleIcon.textContent =
-theme === "dark"
-    ? "☾" 
-    : "♡", "✦", "?"; }
-
-   
-
-if (themeToggle) {
-themeToggle.setAttribute(
-   "aria-label",
-   "выбрать оформление" );
-                 }
-
-try {
-localStorage.setItem(
-themeStorageKey,
-theme );
-    } catch (error) {}
-
-/* цвет интерфейса Telegram */
-
-if (tg) {
-
-const colors = {
-dark: "#071426",
-pink: "#c297b9",
-angel: "#97acc2",
-minimalism: "#c6cacf"
-               };
-
-if (tg.setHeaderColor) {
-tg.setHeaderColor(
-   colors[theme] );
-                       }
-
-if (tg.setBackgroundColor) {
-tg.setBackgroundColor(
-       colors[theme] );
-                           }
-                           }
-                           }
-
-function initTheme() {
-
-let saved = "pink";
-try {
-saved =
-localStorage.getItem(
-    themeStorageKey ) || "pink";
-    } catch (error) {}
-
-applyTheme(saved);
-                     }
-
-
-/* ==================================================
-                      ДНЕВНИК
-================================================== */
-
-function getMoodEntries() {
-try {
-return JSON.parse(localStorage.getItem(moodStorageKey) || "[]");
-    } catch (error) {
-return [];
-                    }
-                    }
-
-function saveMoodEntry(text, mood) {
-const entries = getMoodEntries();
-entries.unshift({
-    id: Date.now(),
-      mood,
-      text,
-      date: new Date().toLocaleString("ru-RU", {
-      day: "2-digit", month: "long", year: "numeric",
-      hour: "2-digit", minute: "2-digit"
-                                        })
-               });
-
-try {
-localStorage.setItem(moodStorageKey, JSON.stringify(entries.slice(0, 100)));
-    } catch (error) {}
-                                   }
-
-function renderMoodJournal() {
-  const entries = getMoodEntries();
-  const moods = ["😊", "🥳", "🥰", "😕", "😣", "😭", "😡", "🫩", "🤒"];
-
-  // Добавляем класс 'diary-fade-in' прямо в главный контейнер для плавного появления всей страницы
-  contentContainer.innerHTML = `
-        <button class="back-button" id="diaryBackButton">
-        ← вернуться в меню
-      </button>
-    <div class="screen-inner diary-page diary-fade-in">
-
-      <header class="section-header">
-        <p class="section-kicker">mood journal</p>
-        <h1>дневник настроения</h1>
-        <p>место для коротких заметок о своем состоянии и событиях дня ♡</p>
-      </header>
-
-      <section class="diary-compose">
-        <p class="diary-date">
-          сегодня · ${new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}
-        </p>
-
-        <div class="mood-picker" aria-label="какое у тебя настроение?">
-          ${moods.map(mood => `
-            <button type="button" class="mood-choice selectedMood === mood ? "selected" : """ data-mood="{mood}">
-              \${mood}
-            </button>
-          `).join("")}
-        </div>
-
-        <textarea class="diary-textarea" id="diaryText" placeholder="что хочется записать?"></textarea>
-
-        <button type="button" class="calculator-button diary-save" id="saveDiaryButton">
-          записать
-        </button>
-      </section>
-
-      <div class="diary-list">
-        ${entries.length ? entries.map((entry, index) => `
-          <article class="mood-entry">
-            <div class="mood-entry-head">
-              <span class="mood-entry-emoji">\${entry.mood}</span>
-              <span class="mood-entry-date">\${entry.date}</span>
-            </div>
-            <p class="mood-entry-text">\${escapeHtml(entry.text)}</p>
-            <button type="button" class="diary-delete-button" data-delete-entry="\${index}">
-              удалить
-            </button>
-          </article>
-        `).join("") : `
-          <div class="diary-empty">
-            здесь появятся твои записи<br>
-            они бережно хранятся только в этом приложении
-          </div>
-        `}
-      </div>
-    </div>
-  `;
-
-  // --- ОБРАБОТЧИКИ КЛИКОВ С ПЛАВНОЙ ЛОГИКОЙ ---
-
-  document.getElementById("diaryBackButton").addEventListener("click", showHome);
-
-  // Выбор смайлика
-  document.querySelectorAll("[data-mood]").forEach(button => {
-    button.addEventListener("click", () => {
-      selectedMood = button.dataset.mood;
-      // Даем 80мс на то, чтобы пользователь увидел CSS-анимацию нажатия на смайлик
-      setTimeout(() => {
-        renderMoodJournal();
-      }, 80);
-    });
-  });
-
-  // Сохранить запись
-  document.getElementById("saveDiaryButton").addEventListener("click", () => {
-    const textarea = document.getElementById("diaryText");
-    const text = textarea.value.trim();
-
-    if (!text) {
-      textarea.focus();
-      return;
-    }
-
-    saveMoodEntry(text, selectedMood);
-    selectedMood = "😊";
-    renderMoodJournal();
-  });
-
-  // Удалить запись (самое лагающее место в старой версии)
-  document.querySelectorAll("[data-delete-entry]").forEach(button => {
-    button.addEventListener("click", (event) => {
-      const index = Number(button.dataset.deleteEntry);
-      const entries = getMoodEntries();
-
-      // Находим карточку article, которую удаляем
-      const entryCard = event.target.closest('.mood-entry');
-      
-      if (entryCard) {
-        // Запускаем CSS-эффект растворения и уменьшения карточки
-        entryCard.style.opacity = '0';
-        entryCard.style.transform = 'scale(0.9) translateY(-10px)';
-        entryCard.style.transition = 'all 0.22s cubic-bezier(0.4, 0, 0.2, 1)';
-      }
-
-      entries.splice(index, 1);
-
-      try {
-        localStorage.setItem(moodStorageKey, JSON.stringify(entries.slice(0, 100)));
-      } catch (error) {}
-
-      // Ждем ровно 220мс, пока карточка красиво растворится, и только потом перерисовываем список
-      setTimeout(() => {
-        renderMoodJournal();
-      }, 220);
-    });
-  });
-
-  window.scrollTo(0, 0);
-}
-
 
 function escapeHtml(value) {
-return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-                           }
-
-function renderTools() {
-contentContainer.innerHTML = `
-          <button class="back-button" id="toolsBackButton">← назад</button>
-          <div class="screen-inner fade-in">
-          <header class="section-header">
-          <p class="section-kicker">dietary calculations</p>
-<h1>твой виртуальный счетовод</h1>
-          <p>минималистичные калькуляторы с небольшим пояснением результата</p>
-          </header>
-
-          <div class="calculator-list">
-          <section class="calculator-card">
-<h3>ИМТ</h3>
-          <p>индекс массы тела по росту и массе</p>
-          <div class="calculator-grid">
-          <div class="calculator-field"><label for="bmiWeight">масса, кг</label><input class="calculator-input" id="bmiWeight" type="number" min="1" step="0.1" inputmode="decimal"></div>
-          <div class="calculator-field"><label for="bmiHeight">рост, см</label><input class="calculator-input" id="bmiHeight" type="number" min="1" step="1" inputmode="numeric"></div>
-          </div>
-          <button class="calculator-button" id="calculateBmi">рассчитать ИМТ</button>
-          <div class="calculator-result" id="bmiResult">введи данные выше</div>
-          </section>
-
-          <section class="calculator-card">
-<h3>норма и дефицит калорий</h3>
-          <p>оценка суточной нормы сжигаемых тобой калорий и дефицит калорий по формуле Миффлина — Сан Жеора</p>
-          <div class="calculator-grid">
-          <div class="calculator-field"><label for="calAge">возраст, лет</label><input class="calculator-input" id="calAge" type="number" min="12" step="1" inputmode="numeric"></div>
-          <div class="calculator-field"><label for="calWeight">масса, кг</label><input class="calculator-input" id="calWeight" type="number" min="1" step="0.1" inputmode="decimal"></div>
-          <div class="calculator-field"><label for="calHeight">рост, см</label><input class="calculator-input" id="calHeight" type="number" min="1" step="1" inputmode="numeric"></div>
-          <div class="calculator-field"><label for="calSex">пол для формулы</label><select class="calculator-input" id="calSex"><option value="female">женский</option><option value="male">мужской</option></select></div>
-          <div class="calculator-field full"><label for="calActivity">уровень активности</label><select class="calculator-input" id="calActivity"><option value="1.2">минимальная активность(сидячий образ жизни)</option><option value="1.375">легкая активность(физнагрузка 1-3 раз в неделю)</option><option value="1.55">умеренная активность(физнагрузка 3-5 раз в неделю)</option><option value="1.725">высокая активность(физнагрузка 6-7 раз в неделю)</option><option value="1.9">очень высокая активность(ежедневная физнагрузка)</option></select></div>
-          </div>
-          <button class="calculator-button" id="calculateEnergy">рассчитать ИМТ</button>
-          <div class="calculator-result" id="energyResult">введи данные выше</div>
-          </section>
-          </div>
-          </div>
-         `;
-
-  document.getElementById("toolsBackButton").addEventListener("click", showHome);
-  document.getElementById("calculateBmi").addEventListener("click", calculateBmi);
-  document.getElementById("calculateEnergy").addEventListener("click", calculateEnergy);
-  window.scrollTo(0, 0);
-         }
-
-function calculateBmi() {
-const weight = Number(document.getElementById("bmiWeight").value);
-const heightCm = Number(document.getElementById("bmiHeight").value);
-const result = document.getElementById("bmiResult");
-   
-if (!weight || !heightCm || weight <= 0 || heightCm <= 0) { result.textContent = "пожалуйста, введи массу и рост"; return; }
-const bmi = weight / Math.pow(heightCm / 100, 2);
-result.innerHTML = `твой ИМТ: <strong>${bmi.toFixed(1)}</strong>`; }
-
-function calculateEnergy() {
-const age = Number(document.getElementById("calAge").value);
-const weight = Number(document.getElementById("calWeight").value);
-const height = Number(document.getElementById("calHeight").value);
-const sex = document.getElementById("calSex").value;
-const activity = Number(document.getElementById("calActivity").value);
-const result = document.getElementById("energyResult");
-   
-if (!age || age < 13 || !weight || !height) { result.textContent = "УПС! твой возраст ниже 13, твой организм еще растет и тебе не нужен дефицит"; return; }
-const bmr = (10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : - 161)) * activity;
-const tdeeMin = bmr - 400;
-const tdeeSup = bmr + 10;
-const tdeeMax = bmr + 210;
-result.innerHTML = `ты тратишь примерно <strong>${Math.round(bmr)}</strong> ккал/сутки с учетом активности
-<br>
-твой идеальный рассчет калорий:
-<br>
-• для снижения веса: <strong>${Math.round(tdeeMin)}</strong> ккал/сутки
-<br>
-• для поддержания веса: <strong>${Math.round(tdeeSup)}</strong> ккал/сутки
-<br>
-• для набора веса: <strong>${Math.round(tdeeMax)}</strong> ккал/сутки`;
-}
-
-
-/* ==================================================
-                 ПОКАЗАТЬ ГЛАВНУЮ
-================================================== */
-
-function showHome() {
-
-  currentSectionId = null;
-  currentId = null;
-  currentPage = 0;
-
-
-  const Overlay =
-    document.getElementById("Overlay");
-
-  if (Overlay) {
-    Overlay.remove();
-  }
-
-
-  const sectionOverlay =
-    document.getElementById("sectionOverlay");
-
-  if (sectionOverlay) {
-    sectionOverlay.remove();
-  }
-
-
-  document.body.style.overflow = "";
-
-
-  contentScreen.classList.add("hidden");
-
-  homeScreen.classList.remove("hidden");
-
-
-  window.scrollTo(0, 0);
-
-}
-
-const container = document.getElementById('screensContainer');
-const tabs = document.querySelectorAll('.section-tab');
-const indicator = document.getElementById('indicator');
-
-// 1. Клик по табу плавно скроллит к нужному экрану
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const screenIndex = tab.getAttribute('data-screen');
-    const targetScrollLeft = container.clientWidth * screenIndex;
-    
-    container.scrollTo({
-      left: targetScrollLeft,
-      behavior: 'smooth'
-    });
-  });
-});
-
-// 2. Отслеживаем скролл, чтобы двигать подложку и переключать активный класс
-container.addEventListener('scroll', () => {
-  const scrollLeft = container.scrollLeft;
-  const clientWidth = container.clientWidth;
-  
-  // Вычисляем текущий индекс экрана (округляем до ближайшего целого)
-  const activeIndex = Math.round(scrollLeft / clientWidth);
-  
-  // Плавно перемещаем индикатор-подложку в процентах
-  // Каждая вкладка занимает 100% ширины, деленной на их количество
-  const translationPercent = (scrollLeft / clientWidth) * 100;
-  indicator.style.transform = `translateX(${translationPercent}%)`;
-  
-  // Обновляем активные классы на кнопках
-  tabs.forEach((tab, index) => {
-    if (index === activeIndex) {
-      tab.classList.add('section-tab-active');
-      tab.setAttribute('aria-selected', 'true');
-    } else {
-      tab.classList.remove('section-tab-active');
-      tab.setAttribute('aria-selected', 'false');
-    }
-  });
-});
-
-/* ==================================================
-   ОТКРЫТЬ РАЗДЕЛ
-================================================== */
-
-function openSection(sectionId) {
-
-  const section = sections[sectionId];
-
-  if (!section) {
-    return;
-  }
-
-
-  /* удаляем старый экран раздела */
-
-  const oldOverlay =
-    document.getElementById("sectionOverlay");
-
-  if (oldOverlay) {
-    oldOverlay.remove();
-  } 
-
-/*--------------- особые разделы -----------------*/   
-
-/* ==================================================
-                дневник настроения
-================================================== */
-   
-if (sectionId === "mood") {
-
-currentSectionId = "mood";
-currentId = null;
-currentPage = 0;
-
-const overlay =
-document.createElement("div");
-
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-
-document.body.appendChild(overlay);
-
-const entries = getMoodEntries();
-
-            overlay.innerHTML = `
-                      <button
-          class="back-button"
-          id="diaryBackButton"
-          >
-          ← вернуться в меню
-          </button>
-          <div class="section-overlay-inner">
-          
-          <div class="screen-inner diary-page fade-in">
-
-
-
-          <header class="section-header">
-
-          <p class="section-kicker">
-          mood journal
-          </p>
-
-<h1>
-дневник настроения
-</h1>
-
-          <p>
-          место для коротких заметок о своем состоянии и событиях дня ♡ 
-          </p>
-
-          </header>
-
-          <section class="diary-compose">
-
-          <p class="diary-date">
-          сегодня · ${new Date().toLocaleDateString(
-          "ru-RU",
-          {
-            day: "numeric",
-            month: "long"
-          }
-         )}
-          </p>
-
-          <div
-          class="mood-picker"
-          aria-label="Выбрать настроение"
-          >
-
-          ${[
-              "😊",
-              "🥳",
-              "🥰",
-              "😕",
-              "😣",
-              "😭",
-              "😡",
-              "🫩",
-              "🤒"
-          ].map(mood => `
-          <button
-          type="button"
-          class="mood-choice ${
-          selectedMood === mood
-                    ? "selected"
-                    : ""
-                              }"
-          data-mood="${mood}"
-          >
-          ${mood}
-          </button>
-          `).join("")       
-          }
-
-          </div>
-
-          <textarea
-          class="diary-textarea"
-          id="diaryText"
-          placeholder="какие есть мысли?"
-          ></textarea>
-
-          <button
-          type="button"
-          class="calculator-button diary-save"
-          id="saveDiaryButton"
-          >
-          записать
-          </button>
-
-          </section>
-
-          <div class="diary-list">
-
-          ${
-          entries.length
-          ? entries.map((entry, index) => `
-          <article class="mood-entry">
-
-          <div class="mood-entry-head">
-
-          <span class="mood-entry-emoji">
-          ${entry.mood}
-          </span>
-
-          <span class="mood-entry-date">
-          ${entry.date}
-          </span>
-
-          </div>
-
-          <p class="mood-entry-text">
-          ${escapeHtml(entry.text)}
-          </p>
-
-          <button
-          type="button"
-          class="diary-delete-button"
-          data-delete-entry="${index}"
-          >
-          удалить
-          </button>
-
-           </article>
-          `).join("")
-          : `
-          <div class="diary-empty">
-          здесь появятся твои записи<br>
-          они бережно хранятся только в этом приложении
-          </div>
-          `
-          }
-
-          </div>
-
-          </div>
-
-          </div>
-          `;
-
-// Находим самый главный внутренний блок дневника и вешаем на него класс плавной анимации
-const diaryWrapper = overlay.querySelector('.diary-animate-wrapper') || overlay.firstElementChild;
-if (diaryWrapper) {
-  diaryWrapper.classList.add('diary-fade-in');
-}
-
-
-/* назад */
-overlay
-    .querySelector("#diaryBackButton")
-    .addEventListener("click", showHome);
-
-/* выбор настроения */
-overlay
-    .querySelectorAll("[data-mood]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        selectedMood = button.dataset.mood;
-        
-        // Добавляем микро-задержку в 60мс, чтобы пользователь успел увидеть анимацию клика по смайлику
-        setTimeout(() => openSection("mood"), 60);
-      });
-    });
-
-/* сохранить запись */
-overlay
-    .querySelector("#saveDiaryButton")
-    .addEventListener("click", () => {
-      const textarea = overlay.querySelector("#diaryText");
-      const text = textarea.value.trim();
-
-      if (!text) {
-        textarea.focus();
-        return;
-      }
-
-      saveMoodEntry(text, selectedMood);
-      selectedMood = "😊";
-      
-      openSection("mood");
-    });
-
-/* удалить запись */
-overlay
-    .querySelectorAll("[data-delete-entry]")
-    .forEach(button => {
-      button.addEventListener("click", (event) => {
-        const index = Number(button.dataset.deleteEntry);
-        const entries = getMoodEntries();
-        
-        // Красивое визуальное скрытие карточки перед полным удалением из базы
-        const entryCard = event.target.closest('article') || button.parentElement;
-        if (entryCard) {
-          entryCard.style.opacity = '0';
-          entryCard.style.transform = 'scale(0.9) translateY(-10px)';
-          entryCard.style.transition = 'all 0.2s ease';
-        }
-
-        entries.splice(index, 1);
-
-        try {
-          localStorage.setItem(moodStorageKey, JSON.stringify(entries.slice(0, 100)));
-        } catch (error) {}
-
-        // Ждем завершения анимации исчезновения карточки (200мс) и обновляем экран
-        setTimeout(() => {
-          openSection("mood");
-        }, 200);
-      });
-    });
-
-document.body.style.overflow = "hidden";
-return;
-}
-
-/* ================================================
-               ОФИЦИАЛЬНЫЕ ССЫЛКИ
-================================================ */
-
-if (sectionId === "links") {
-
-currentSectionId = "links";
-currentArticleId = null;
-currentPage = 0;
-
-const overlay =
-      document.createElement("div");
-
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-
-      document.body.appendChild(overlay);
-
-overlay.innerHTML = `
-          <button
-          class="back-button"
-          id="linksBackButton"
-          >
-          ← вернуться в меню
-          </button>
-          <div class="section-overlay-inner">
-
-          <div class="screen-inner fade-in">
-
-          <header class="section-header">
-
-          <p class="section-kicker">
-          official resources
-          </p>
-
-<h1>
-все ссылки
-</h1>
-
-          </header>
-
-          <div class="official-links">
-
-          <a
-          class="official-link-card"
-          href="https://t.me/+8m49Mte-Um5lMGUy"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <div class="official-link-icon">✦</div>
-
-          <div class="official-link-info">
-          <strong>основной Telegram-канал</strong>
-          <span>
-          публикуем новые артикулы ежедневно
-          </span>
-          </div>
-
-          <span class="official-link-arrow">→</span>
-          </a>
-
-
-          <a
-          class="official-link-card"
-          href="https://t.me/+77xMDKXa0Zk3MTIy"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <div class="official-link-icon">☁</div>
-
-          <div class="official-link-info">
-          <strong>общий чат</strong>
-          <span>
-          самый лояльный чат, где тебя поддержат и помогут
-          </span>
-          </div>
-
-          <span class="official-link-arrow">→</span>
-          </a>
-
-
-          <a
-          class="official-link-card"
-          href="https://t.me/+v9wqv4HaBlIxNjBi"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <div class="official-link-icon">♡</div>
-
-          <div class="official-link-info">
-          <strong>канал с информацией</strong>
-          <span>
-          не менее важный и информативный тгк
-          </span>
-          </div>
-
-          <span class="official-link-arrow">→</span>
-          </a>
-
-
-          <a
-          class="official-link-card"
-          href="https://t.me/anonaskbot?start=molecule"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <div class="official-link-icon">?</div>
-
-          <div class="official-link-info">
-          <strong>анонимный бот</strong>
-          <span>
-          задай вопрос или предложи тему для поста
-          </span>
-          </div>
-
-          <span class="official-link-arrow">→</span>
-          </a>
-
-
-          <a
-          class="official-link-card"
-          href="https://www.tiktok.com/@arttmolecule1?_r=1"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <div class="official-link-icon">♪</div>
-
-          <div class="official-link-info">
-          <strong>TikTok</strong>
-          <span>
-          тикитоки, шутки, сотрудничество
-          </span>
-          </div>
-
-          <span class="official-link-arrow">→</span>
-          </a>
-
-
-          <div class="official-links-warning">
-
-          <div class="official-links-warning-title">
-          ⚠ только официальные ссылки
-          </div>
-
-          <p>
-          все ссылки в этом разделе — наши официальные соц.сети
-          </p>
-
-          <p>
-          ссылки, которые не были опубликованы здесь – <b>мошеннические!</b>
-          </p>
-
-          </div>
-
-          </div>
-
-          </div>
-
-          </div>
-          `;
-
-overlay
-      .querySelector("#linksBackButton")
-      .addEventListener(
-        "click",
-        showHome
-                       );
-
-document.body.style.overflow = "hidden";
-return;
-          }
-
-
-/* ================================================
-                     НАСТРОЙКИ
-================================================ */
-
-if (sectionId === "settings") {
-
-currentSectionId = "settings";
-currentArticleId = null;
-currentPage = 0;
-   
-const overlay =
-      document.createElement("div");
-
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-
-    document.body.appendChild(overlay);
-
-overlay.innerHTML = `
-          <div class="section-overlay-inner">
-          <div id="sectionContent"></div>
-          </div>
-          `;
-
-const sectionContent =
-overlay.querySelector("#sectionContent");
-
-sectionContent.innerHTML = `
-    <button
-    class="back-button" id="sectionBackButton">
-                ← вернуться в меню
-              </button>
-              
-        <div class="screen-inner fade-in">
-
-    <header class="section-header">
-      <p class="section-kicker">settings</p>
-      <h1>Настройки приложения</h1>
-      <p>изменить целевое количество воды и тему приложения</p>
-    </header>
-
-    <div class="pv2-setting-item" id="waterSettingToggle" style="cursor: pointer;">
-      <div class="pv2-setting-left">
-        <span class="pv2-setting-label">Цель воды</span>
-      </div>
-      <div class="pv2-setting-right">
-        <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right pv2-setting-chevron" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </div>
-    </div>
-    <div class="pv2-theme-expand" id="waterOptionsExpand" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-      <div class="pv2-theme-options" style="padding-top: 12px;">
-        <label class="pv2-theme-option"><input type="radio" name="water-goal" value="1000"><span>1000 мл (4 стакана)</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="water-goal" value="1500"><span>1500 мл (6 стаканов)</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="water-goal" value="2000" checked=""><span>2000 мл (8 стаканов)</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="water-goal" value="2500"><span>2500 мл (10 стаканов)</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="water-goal" value="3000"><span>3000 мл (12 стаканов)</span></label>
-      </div>
-    </div>
-
-    <div class="pv2-setting-item" id="themeSettingToggle" style="cursor: pointer;">
-      <div class="pv2-setting-left">
-        <span class="pv2-setting-label">Тема оформления</span>
-      </div>
-      <div class="pv2-setting-right">
-        <span class="pv2-setting-value" id="currentThemeValue">Розовая</span>
-        <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right pv2-setting-chevron" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </div>
-    </div>
-    <div class="pv2-theme-expand" id="themeOptionsExpand" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-      <div class="pv2-theme-options" style="padding-top: 12px;">
-        <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="pink"><span>coquette pink (по умолчанию)</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="dark"><span>navy blue</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="angel"><span>light angel</span></label>
-        <label class="pv2-theme-option"><input type="radio" name="theme-preference" value="minimalism"><span>strong minimal</span></label>
-      </div>
-    </div>
-`;
-
-overlay.querySelector("#sectionBackButton").addEventListener("click", showHome);
-bindSettingsWaterEvents(overlay);
-
-const waterToggle = overlay.querySelector("#waterSettingToggle");
-const waterExpand = overlay.querySelector("#waterOptionsExpand");
-const currentWaterValue = overlay.querySelector("#currentWaterValue");
-
-if (typeof getWaterGoal === "function") {
-    const savedGoal = getWaterGoal();
-    const targetRadio = overlay.querySelector(`input[name="water-goal"][value="${savedGoal}"]`);
-    if (targetRadio) targetRadio.checked = true;
-}
-
-waterToggle.addEventListener("click", () => {
-    waterExpand.style.maxHeight = (waterExpand.style.maxHeight === "0px" || !waterExpand.style.maxHeight) ? "300px" : "0px";
-    if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-});
-
-overlay.querySelectorAll('input[name="water-goal"]').forEach(radio => {
-    radio.addEventListener("change", (e) => {
-        const val = Number(e.target.value);
-        
-        // Интеграция с вашим методом записи цели воды
-        if (typeof writeLocal === "function") {
-            writeLocal("molecule-space-water-goal", val);
-            if (typeof refreshHomeTrackers === "function") refreshHomeTrackers();
-        }
-        if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-    });   
-});
-     // Изменение цели воды
- overlay.querySelector("#waterGoalInput")?.addEventListener("change", event => {
-    const value = Math.min(10000, Math.max(100, Number(event.target.value) || 2000));
-    writeLocal(waterGoalStorageKey, value);
-    
-    // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Мягкий отклик при подтверждении новой цели
-    if (window.Telegram?.WebApp?.HapticFeedback) {
-      window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-    }
-
-    // После изменения цели тоже обновляем интерфейс точечно
-    updateWaterUI();
-  });
-
-const themeToggleBtn = overlay.querySelector("#themeSettingToggle");
-const themeExpand = overlay.querySelector("#themeOptionsExpand");
-const currentThemeValue = overlay.querySelector("#currentThemeValue");
-
-const themeNamesMap = {
-    pink: "coquette pink",
-    dark: "navy blue",
-    angel: "light angel",
-    minimalism: "strong minimal"
-};
-
-const savedTheme = localStorage.getItem("molecule-space-theme") || "pink";
-if (currentThemeValue) currentThemeValue.textContent = themeNamesMap[savedTheme] || "Розовая";
-const activeThemeRadio = overlay.querySelector(`input[name="theme-preference"][value="${savedTheme}"]`);
-if (activeThemeRadio) activeThemeRadio.checked = true;
-
-themeToggleBtn.addEventListener("click", () => {
-    themeExpand.style.maxHeight = (themeExpand.style.maxHeight === "0px" || !themeExpand.style.maxHeight) ? "220px" : "0px";
-    if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-});
-
-overlay.querySelectorAll('input[name="theme-preference"]').forEach(radio => {
-    radio.addEventListener("change", (e) => {
-        const selectedTheme = e.target.value;
-        currentThemeValue.textContent = themeNamesMap[selectedTheme];
-        
-        // Вызываем вашу встроенную функцию переключения тем и изменения хедера в ТГ
-        if (typeof applyTheme === "function") {
-            applyTheme(selectedTheme);
-        }
-        if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-    });
-});   
-return;
-}
-   
-
-/*================================================
-                  калькуляторы
-================================================*/
-
-if (sectionId === "tools") {
-
-currentSectionId = "tools";
-currentArticleId = null;
-currentPage = 0;
-
-const overlay =
-      document.createElement("div");
-
-overlay.id = "sectionOverlay";
-overlay.className = "section-overlay";
-
-    document.body.appendChild(overlay);
-
-overlay.innerHTML = `
-          <div class="section-overlay-inner">
-          <div id="sectionContent"></div>
-          </div>
-          `;
-
-const sectionContent =
-overlay.querySelector("#sectionContent");
-
-sectionContent.innerHTML = `
-          <button
-          class="back-button"
-          id="toolsBackButton"
-          >
-          ← вернуться в меню
-          </button>
-          <div class="screen-inner fade-in">
-
-
-
-          <header class="section-header">
-
-          <p class="section-kicker">
-          dietary calculations
-          </p>
-
-<h1>
-твой виртуальный счетовод
-</h1>
-
-          <p>
-          минималистичные калькуляторы с небольшим пояснением результата
-          </p>
-
-          </header>
-
-          <div class="calculator-list">
-
-          <section class="calculator-card">
-
-<h3>ИМТ</h3>
-
-          <p>
-          индекс массы тела по росту и массе
-          </p>
-
-          <div class="calculator-grid">
-
-          <div class="calculator-field">
-
-          <label for="bmiWeight">
-          масса, кг
-          </label>
-
-          <input
-          class="calculator-input"
-          id="bmiWeight"
-          type="number"
-          min="1"
-          step="0.1"
-          inputmode="decimal"
-          >
-
-          </div>
-
-          <div class="calculator-field">
-
-          <label for="bmiHeight">
-          рост, см
-          </label>
-
-          <input
-          class="calculator-input"
-          id="bmiHeight"
-          type="number"
-          min="1"
-          step="1"
-          inputmode="numeric"
-          >
-
-          </div>
-
-          </div>
-
-          <button
-          class="calculator-button"
-          id="calculateBmi"
-          >
-          рассчитать ИМТ
-          </button>
-
-          <div
-          class="calculator-result"
-          id="bmiResult"
-          >
-          введи данные выше
-          </div>
-
-          </section>
-
-
-          <section class="calculator-card">
-
-<h3>
-норма и дефицит калорий
-</h3>
-
-          <p>
-          оценка суточной нормы сжигаемых тобой калорий и дефицит калорий по формуле Миффлина — Сан Жеора
-          </p>
-
-          <div class="calculator-grid">
-
-          <div class="calculator-field">
-          
-          <label for="calAge">
-          возраст, лет
-          </label>
-
-          <input
-          class="calculator-input"
-          id="calAge"
-          type="number"
-          min="13"
-          step="1"
-          inputmode="numeric"
-          >
-
-          </div>
-          
-          <div class="calculator-field">
-
-          <label for="calWeight">
-          масса, кг
-          </label>
-
-          <input
-          class="calculator-input"
-          id="calWeight"
-          type="number"
-          min="1"
-          step="0.1"
-          inputmode="decimal"
-          >
-
-          </div>
-
-          <div class="calculator-field">
-
-          <label for="calHeight">
-          рост, см
-          </label>
-
-          <input
-          class="calculator-input"
-          id="calHeight"
-          type="number"
-          min="1"
-          step="1"
-          inputmode="numeric"
-          >
-
-          </div>
-
-          <div class="calculator-field">
-
-          <label for="calSex">
-          пол для формулы
-          </label>
-
-          <select
-          class="calculator-input"
-          id="calSex"
-          >
-          <option value="female">
-          женский
-          </option>
-          <option value="male">
-          мужской
-          </option>
-          </select>
-
-          </div>
-
-          <div class="calculator-field full">
-          
-          <label for="calActivity">
-          уровень активности
-          </label>
-
-          <select
-          class="calculator-input"
-          id="calActivity"
-          >
-          <option value="1.2">
-          минимальная активность(сидячий образ жизни)
-          </option>
-          <option value="1.375">
-          легкая активность(физнагрузка 1-3 раз в неделю)
-          </option>
-          <option value="1.55">
-          умеренная активность(физнагрузка 3-5 раз в неделю)
-          </option>
-          <option value="1.725">
-          высокая активность(физнагрузка 6-7 раз в неделю)
-          </option>
-          <option value="1.9">
-          очень высокая активность(ежедневная физнагрузка)
-          </option>
-          </select>
-
-          </div>
-
-          </div>
-
-          <button
-          class="calculator-button"
-          id="calculateEnergy"
-          >
-          рассчитать
-          </button>
-
-          <div
-          class="calculator-result"
-          id="energyResult"
-          >
-          введи данные выше
-          </div>
-
-          </section>
-
-          </div>
-
-          </div>
-          `;
-
-
-    document
-      .getElementById("toolsBackButton")
-      .addEventListener(
-        "click",
-        showHome
-      );
-
-    document
-      .getElementById("calculateBmi")
-      .addEventListener(
-        "click",
-        calculateBmi
-      );
-
-    document
-      .getElementById("calculateEnergy")
-      .addEventListener(
-        "click",
-        calculateEnergy
-      );
-    return;
-      }
-
-
-/* ================================================
-                 ОБЫЧНЫЕ РАЗДЕЛЫ
-  ================================================ */
-   
-  currentSectionId = sectionId;
-  currentArticleId = null;
-  currentPage = 0;
-
-
-  const overlay =
-    document.createElement("div");
-
-  overlay.id = "sectionOverlay";
-
-  overlay.className =
-    "section-overlay";
-
-
-  overlay.innerHTML = `
-
-    <div class="section-overlay-inner">
-
-      <button
-        class="back-button"
-        id="sectionBackButton"
-      >
-        ← вернуться в меню
-      </button>
-      
-      <header class="section-header">
-
-
-    
-        <p class="section-kicker">
-          ${section.kicker}
-        </p>
-
-        <h1>
-          ${section.title}
-        </h1>
-
-        <p>
-          ${section.description}
-        </p>
-
-      </header>
-
-
-      <div class="topic-list">
-
-        ${section.topics.map(topic => `
-
-          
-      <button class="topic-card"
-  ${
-    topic.sectionId
-      ? `data-section="${topic.sectionId}"`
-      : `data-article="${topic.id}"`
-  }
->
-
-
-            <div class="topic-card-content">
-
-              <p class="topic-card-title">
-                ${topic.title}
-              </p>
-
-              <p class="topic-card-description">
-                ${topic.description}
-              </p>
-
-            </div>
-
-            <span class="topic-arrow">
-              ›
-            </span>
-
-          </button>
-
-        `).join("")}
-
-      </div>
-
-    </div>
-
-  `;
-
-
-  document.body.appendChild(overlay);
-
-
-  document.body.style.overflow =
-    "hidden";
-
-
-
-document
-  .getElementById("sectionBackButton")
-  .addEventListener("click", () => {
-
-    if (section.parentSectionId) {
-      openSection(section.parentSectionId);
-    } else {
-      showHome();
-    }
-
-  });
-
-}
-
-/* ==================================================
-   ОТКРЫТИЕ СТАТЬИ
-================================================== */
-
-function openArticle(articleId) {
-
-  if (!articles[articleId]) {
-    return;
-  }
-
-  currentArticleId = articleId;
-  currentPage = 0;
-
-  renderArticle();
-
-}
-
-
-/* ==================================================
-   РЕНДЕР СТРАНИЦЫ СТАТЬИ
-================================================== */
-
-function renderArticle() {
-
-  const article =
-    articles[currentArticleId];
-
-  if (!article) {
-    return;
-  }
-
-  const page =
-    article.pages[currentPage];
-
-  const totalPages =
-    article.pages.length;
-
-  const isFirstPage =
-    currentPage === 0;
-
-  const isLastPage =
-    currentPage === totalPages - 1;
-
-
-  /* удаляем старое окно статьи */
-
-  const oldOverlay =
-    document.getElementById("articleOverlay");
-
-  if (oldOverlay) {
-    oldOverlay.remove();
-  }
-
-
-  /* создаем настоящее отдельное окно */
-
-  const overlay =
-    document.createElement("div");
-
-  overlay.id = "articleOverlay";
-
-  overlay.className =
-    "article-overlay";
-
-
-  overlay.innerHTML = `
-
-    <div class="article-overlay-inner">
-
-
-      <button
-        class="back-button"
-        id="articleBackButton"
-      >
-        ← вернуться к разделам
-      </button>
-
-      <header class="article-header">
-      
-
-      
-        <p class="article-category">
-          ${article.category}
-        </p>
-
-        <h1 class="article-title">
-          ${article.title}
-        </h1>
-        
-       <p class="article-subtitle">
-       ${article.subtitle}
-       </p>
-
-      </header>
-
-      <article class="article-content">
-
-        <h2>
-          ${page.heading}
-        </h2>
-
-        ${page.content}
-
-      </article>
-
-
-      <div class="article-navigation">
-
-        <button
-          class="article-nav-button ${isFirstPage ? "disabled" : ""}"
-          id="previousButton"
-        >
-          ← назад
-        </button>
-
-
-        <button
-          class="article-nav-button next ${isLastPage ? "disabled" : ""}"
-          id="nextButton"
-        >
-          дальше →
-        </button>
-
-      </div>
-
-
-      <p class="page-counter">
-        ${currentPage + 1} / ${totalPages}
-      </p>
-
-    </div>
-
-  `;
-
-
-  /* добавляем НЕ в contentContainer,
-     а прямо в body */
-
-  document.body.appendChild(overlay);
-  overlay.classList.add("article-page-enter");
-overlay.style.position = "fixed";
-overlay.style.top = "0";
-overlay.style.left = "0";
-overlay.style.right = "0";
-overlay.style.bottom = "0";
-overlay.style.width = "100vw";
-
-     /* блокируем прокрутку страницы под статьей */
-
-  document.body.style.overflow = "hidden";
-
-
-  /* кнопка назад */
-
-  document
-    .getElementById("articleBackButton")
-    .addEventListener(
-      "click",
-      goBackFromArticle
-    );
-
-
-  /* предыдущая страница */
-
-  document
-    .getElementById("previousButton")
-    .addEventListener(
-      "click",
-      previousPage
-    );
-
-
-  /* следующая страница */
-
-  document
-    .getElementById("nextButton")
-    .addEventListener(
-      "click",
-      nextPage
-    );
-
-
-  /* прокручиваем именно окно статьи */
-
-  overlay.scrollTop = 0;
-
-}
-
-
-/* ==================================================
-                  НАЗАД ИЗ СТАТЬИ
-================================================== */
-
-function goBackFromArticle() {
-
-  const overlay =
-    document.getElementById("articleOverlay");
-
-  if (overlay) {
-    overlay.remove();
-  }
-
-  document.body.style.overflow = "hidden";
-
-  currentArticleId = null;
-  currentPage = 0;
-
-}
-
-/* ==================================================
-                 СЛЕДУЮЩАЯ СТРАНИЦА
-================================================== */
-
-function nextPage() {
-
-  const article =
-    articles[currentArticleId];
-
-  if (!article) {
-    return;
-  }
-
-  if (
-    currentPage <
-    article.pages.length - 1
-  ) {
-
-    currentPage++;
-
-    renderArticle();
-
-  }
-}
-
-/* ==================================================
-                ПРЕДЫДУЩАЯ СТРАНИЦА
-================================================== */
-
-function previousPage() {
-
-  if (currentPage > 0) {
-
-    currentPage--;
-
-    renderArticle();
-
-  }
-}
-
-
-/* ==================================================
-                   СОБЫТИЯ ГЛАВНОЙ
-================================================== */
-
-document.addEventListener("click", (event) => {
-
-const sectionButton = event.target.closest("[data-section]");
-
-if (sectionButton) {
-const sectionId = sectionButton.dataset.section;
-
-openSection(sectionId);
-return;
-}
-
-const articleButton = event.target.closest("[data-article]");
-
-if (articleButton) {
-const articleId = articleButton.dataset.article;
-
-openArticle(articleId);
-return;
-}
-});
-
-
-if (newQuoteButton) {
-newQuoteButton.addEventListener(
-    "click",
-showNextQuote
-);
-}
-
-if (themeToggle) {
-themeToggle.addEventListener(
-    "click",
-() => {
-
-const themes = [
-"dark",
-"pink",
-"angel",
-"minimalism"
-               ];
-
-let currentTheme =
-localStorage.getItem(
-themeStorageKey
-) || "pink";
-
-let currentIndex =
-themes.indexOf(
-currentTheme
-);
-
-if (currentIndex === -1) {
-currentIndex = 0;
-}
-
-const nextIndex =
-(currentIndex + 1) %
-themes.length;
-
-applyTheme(
-themes[nextIndex]
-          );
-          }
-          );
-          }
-
-if (quickDiaryButton) {
-quickDiaryButton.addEventListener(
-    "click",
-() => openSection("mood")
-                                 );
-                                 }
-
-initTheme();
-
-document
-  .getElementById("supplementsTrackerButton")
-  ?.addEventListener("click", renderSupplementTracker);
-
-document
-  .getElementById("waterTrackerButton")
-  ?.addEventListener("click", renderWaterTracker);
-
-if (quoteElement) {
-quoteElement.style.transition =
-"opacity 0.12s ease";
-}
-
-const supplementStorageKey = "molecule-space-supplements";
-const waterStorageKey = "molecule-space-water";
-const waterGoalStorageKey = "molecule-space-water-goal";
-const reminderStorageKey = "molecule-space-reminders";
-
-function trackerDate(date = new Date()) {
-   
-const y = date.getFullYear();
-const m = String(date.getMonth() + 1).padStart(2, "0");
-const d = String(date.getDate()).padStart(2, "0");
-return `${y}-${m}-${d}`;
-}
-
-function readLocal(key, fallback) {
-try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-    } catch (error) {
-    return fallback;
-                    }
-                    }
-
-function writeLocal(key, value) {
-try {
-    localStorage.setItem(key, JSON.stringify(value));
-    } catch (error) {}
-                                }
-
-function getSupplements() {
-return readLocal(supplementStorageKey, []);
-}
-
-function saveSupplements(items) {
-writeLocal(supplementStorageKey, items);
-}
-
-function getWaterGoal() {
-  const value = Number(readLocal(waterGoalStorageKey, 2000));
-  return Number.isFinite(value) && value >= 150 ? value : 2000;
-}
-
-function getWaterData() {
-  return readLocal(waterStorageKey, {});
-}
-
-function getTodayWater() {
-  return Number(getWaterData()[trackerDate()] || 0);
-}
-
-function setTodayWater(amount) {
-  const data = getWaterData();
-  data[trackerDate()] = Math.max(0, Math.round(amount));
-  writeLocal(waterStorageKey, data);
-}
-
-
-
-function getSupplementTaken(supplement, date = trackerDate()) {
-return Array.isArray(supplement.taken) && supplement.taken.includes(date);
-}
-
-function setSupplementTaken(id, date, value) {
-   
-const items = getSupplements();
-const item = items.find(s => s.id === id);
-
-if (!item) return;
-item.taken = Array.isArray(item.taken) ? item.taken : [];
-item.taken = value
-    ? [...new Set([...item.taken, date])]
-    : item.taken.filter(d => d !== date);
-
-saveSupplements(items);
-}
-
-function calculateSupplementStreak() {
-   
-const items = getSupplements();
-
-if (!items.length) return 0;
-
-let streak = 0;
-
-const date = new Date();
-while (true) {
-   
-const key = trackerDate(date);
-const complete = items.every(item => getSupplementTaken(item, key));
-if (!complete) break;
-streak++;
-date.setDate(date.getDate() - 1);
-  }
-
-  return streak;
-}
-
-/* ==================================================================
-             ОБНОВЛЕННАЯ СИНХРОНИЗАЦИЯ ТРЕКЕРА ВОДЫ
-================================================================== */
-
-// 1. Быстрый вспомогательный метод для получения текущего количества стаканов
-function getWaterGlassesCount() {
-  const goal = getWaterGoal();
-  if (goal <= 0) return 0;
-  return Math.round(goal / 250); // 1 стакан = 250 мл
-}
-
-// 2. Модифицированная функция обновления всех UI элементов воды (на главной и в модальных окнах)
-function updateDailyHeartProgress() {
-  const fill = document.getElementById("dailyHeartFill");
-  if (!fill) return;
-
-  const goal = getWaterGoal();
-  const water = goal > 0 ? Math.max(0, getTodayWater()) : 0;
-  const waterProgress = goal > 0 ? Math.min(1, water / goal) : 0;
-  const supplements = getSupplements();
-  const today = trackerDate();
-  const completedSupplements = supplements.filter(item => getSupplementTaken(item, today)).length;
-
-  // Вода считается пропорционально прогрессу цели, каждый препарат — отдельной отметкой.
-  const taskUnits = (goal > 0 ? 1 : 0) + supplements.length;
-  const completedUnits = (goal > 0 ? waterProgress : 0) + completedSupplements;
-  const percent = taskUnits > 0 ? Math.round((completedUnits / taskUnits) * 100) : 0;
-  const clampedPercent = Math.max(0, Math.min(100, percent));
-
-  fill.setAttribute("y", String(246 - 246 * clampedPercent / 100));
-  document.getElementById("dailyHeartPercent").textContent = `${clampedPercent}%`;
-  document.getElementById("dailyHeartCaption").textContent = clampedPercent === 100 ? "все выполнено ♡" : "выполнено";
-  document.getElementById("dailyHeartWater").textContent = goal > 0 ? `${Math.round(waterProgress * 100)}%` : "—";
-  document.getElementById("dailyHeartSupplements").textContent = `${completedSupplements} / ${supplements.length}`;
-  document.getElementById("dailyHeartTasks").textContent = `${completedUnits % 1 === 0 ? completedUnits : completedUnits.toFixed(1)} / ${taskUnits}`;
-  const desc = document.getElementById("dailyHeartDesc");
-  if (desc) desc.textContent = `Выполнено ${clampedPercent} процентов запланированных отметок за день`;
-}
-
-function refreshHomeTrackers() {
-  const supplements = getSupplements();
-  const streak = calculateSupplementStreak();
-
-  // Элементы БАДов
-  const supplementSummary = document.getElementById("supplementsTrackerSummary");
-  const streakElement = document.getElementById("supplementsStreak");
-
-  if (supplementSummary) {
-    supplementSummary.textContent = supplements.length
-      ? `${supplements.length} ${pluralize(supplements.length, "таблетка", "таблетки", "таблеток")} отметь сегодняшний прием`
-      : "добавь свои таблетки и отмечай прием";
-  }
-
-  if (streakElement) {
-    const todayKey = trackerDate();
-    const isTodayComplete = supplements.length > 0 && supplements.every(item => getSupplementTaken(item, todayKey));
-    streakElement.innerHTML = `<span class="streak-num">${streak}</span><span class="streak-fire-emoji">🔥</span>`;
-    const trackerCard = document.getElementById("supplementsTrackerButton");
-    if (trackerCard) {
-      if (isTodayComplete) trackerCard.classList.add('active');
-      else trackerCard.classList.remove('active');
-    }
-  }
-
-  // --- СИНХРОНИЗАЦИЯ ВОДЫ ---
-  const water = getTodayWater();
-  const goal = getWaterGoal();
-  const totalGlasses = getWaterGlassesCount();
-  const filledGlasses = Math.min(totalGlasses, Math.floor(water / 250));
-  const percent = goal > 0 ? Math.min(150, Math.round((water / goal) * 100)) : 0;
-
-  // Обновление карточки-кнопки на главной
-  const waterSummary = document.getElementById("waterTrackerSummary");
-  const waterMiniProgress = document.getElementById("waterMiniProgress");
-  
-  if (waterSummary) {
-    waterSummary.textContent = goal > 0 ? `${water} мл из ${goal} мл` : "Отслеживание отключено";
-    const water = getTodayWater();
-    const goal = getWaterGoal();
-    
-    if (goal === 0) {
-      waterSummary.innerHTML = `Отслеживание воды отключено`;
-    } else {
-      // Пересчитываем в стаканы (1 стакан = 250 мл) и литры
-      const glassSize = 250;
-      const currentGlasses = Math.floor(water / glassSize);
-      const goalGlasses = Math.floor(goal / glassSize);
-      const currentLiters = (water / 1000).toFixed(2);
-      const goalLiters = (goal / 1000).toFixed(1);
-
-      // Генерируем красивый информативный вывод для главной
-      waterSummary.innerHTML = `
-        <div>${currentGlasses} / ${goalGlasses} стаканов</div>
-        <div style="font-size: 11px; opacity: 0.8;">${water} мл из ${goal} мл (${currentLiters}л / ${goalLiters}л)</div>
-      `;
-    }
-  }
-  if (waterMiniProgress) {
-    waterMiniProgress.style.width = `${percent}%`; 
-  }
-
-  // Обновление интерактивного блока со стаканами на главной (если он есть в HTML)
-  const mainWaterCount = document.querySelector(".water-card-count");
-  const mainWaterTotal = document.querySelector(".water-card-count-total");
-  const mainGlassRow = document.querySelector(".water-glass-row");
-  const mainProgressFill = document.querySelector(".water-progress-fill");
-  const mainProgressRight = document.querySelector(".water-progress-right");
-
-  if (mainWaterCount) mainWaterCount.textContent = filledGlasses;
-  if (mainWaterTotal) mainWaterTotal.textContent = `/${totalGlasses} шт`;
-  if (mainProgressFill) mainProgressFill.style.width = `${Math.min(100, percent)}%`;
-  if (mainProgressRight) mainProgressRight.textContent = `${water} / ${goal} мл`;
-
-  // Перерисовываем сами стаканчики на главной под новую цель
-  if (mainGlassRow && goal > 0) {
-    mainGlassRow.innerHTML = "";
-    for (let i = 1; i <= totalGlasses; i++) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `water-glass-btn ${i <= filledGlasses ? "filled" : ""}`;
-      btn.innerHTML = `
-        <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water">
-          <path d="M15.2 22H8.8a2 2 0 0 1-2-1.79L5 3h14l-1.81 17.21A2 2 0 0 1 15.2 22Z"/>
-          <path d="M6 12h12"/>
-        </svg>
-      `;
-      
-      // Обработчик клика по стакану на главной странице
-      btn.addEventListener("click", () => {
-        let currentWater = getTodayWater();
-        if (i <= filledGlasses) {
-          // Если кликнули на уже заполненный стакан — уменьшаем воду до уровня этого стакана
-          setTodayWater((i - 1) * 250);
-        } else {
-          // Если кликнули на пустой — заполняем воду до этого стакана
-          setTodayWater(i * 250);
-        }
-        
-        if (window.Telegram?.WebApp?.HapticFeedback) {
-          window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
-        }
-        refreshHomeTrackers();
-      });
-      mainGlassRow.appendChild(btn);
-    }
-  } else if (mainGlassRow && goal === 0) {
-    mainGlassRow.innerHTML = `<div class="diary-empty" style="padding:10px 0;">Отслеживание воды выключено в настройках</div>`;
-  }
-
-  updateDailyHeartProgress();
-}
-
-// 3. Интеграция автоматического обновления при изменении настроек цели воды
-// Добавьте этот обработчик внутрь блока if (sectionId === "settings") после вставки innerHTML в overlay:
-function bindSettingsWaterEvents(settingsOverlay) {
-  const waterRadioButtons = settingsOverlay.querySelectorAll("input[name='water-goal']");
-  
-  // Устанавливаем текущее сохраненное значение выбранным в радио-кнопках
-  const currentGoal = getWaterGoal();
-  waterRadioButtons.forEach(radio => {
-    if (Number(radio.value) === currentGoal) {
-      radio.checked = true;
-    }
-    
-    // Вешаем событие изменения
-    radio.addEventListener("change", (event) => {
-      const newGoal = Number(event.target.value);
-      writeLocal(waterGoalStorageKey, newGoal);
-      
-      // Обновляем текстовое поле отображения текущей цели в меню настроек
-      const goalDisplay = settingsOverlay.querySelector(".pv2-setting-value");
-      if (goalDisplay) {
-      }
-
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-      }
-
-      // Синхронизируем данные на главной панели
-      refreshHomeTrackers();
-    });
-  });
-}
-
-
-  const water = getTodayWater();
-  const goal = getWaterGoal();
-  const percent = goal > 0 ? Math.min(150, Math.round((water / goal) * 100)) : 0;
-
-
-
-
-function pluralize(number, one, few, many) {
-  const n = Math.abs(number) % 100;
-
-  if (n >= 11 && n <= 19) return many;
-
-  const last = n % 10;
-
-  if (last === 1) return one;
-  if (last >= 2 && last <= 4) return few;
-
-  return many;
-}
-
-function openTrackerOverlay(id, title, content) {
-  const old = document.getElementById(id);
-
-  if (old) old.remove();
-
-  const overlay = document.createElement("div");
-
-  overlay.id = id;
-  overlay.className = "tracker-overlay";
-
-  overlay.innerHTML = `
-        <button class="tracker-close" type="button" aria-label="вернуться в меню">← вернуться в меню</button>
-    <div class="tracker-modal fade-in">
-      <div class="tracker-modal-kicker">molecule tracker</div>
-      <h2>${title}</h2>
-      <div class="tracker-modal-content">${content}</div>
-    </div>
-  `;
-
-  document.body.appendChild(overlay);
-  document.body.style.overflow = "hidden";
-
-  const close = () => {
-    overlay.remove();
-    document.body.style.overflow = "";
-    refreshHomeTrackers();
-  };
-
-  overlay
-    .querySelector(".tracker-close")
-    .addEventListener("click", close);
-
-  overlay.addEventListener("click", event => {
-    if (event.target === overlay) close();
-  });
-
-  return overlay;
-}
-
-function renderSupplementTracker() {
-
-const previousOverlay = document.getElementById("supplementTrackerOverlay");
-const previousScrollTop = previousOverlay?.querySelector(".tracker-modal-content")?.scrollTop ?? 0;
-const supplements = getSupplements();
-const today = new Date();
-const todayKey = trackerDate(today);
-const stateKey = "molecule-space-supplement-calendar";
-const savedState = readLocal(stateKey, {});
-
-let selectedSupplementId =
-savedState.selectedSupplementId ||
-(supplements[0]?.id || "");
-
-let calendarDate = new Date();
-
-if (savedState.month) {
-const savedDate = new Date(savedState.month);
-   
-if (!Number.isNaN(savedDate.getTime())) {
-calendarDate = savedDate;
-}
-}
-
-calendarDate.setDate(1);
-
-const monthNames = [
-          "январь",
-          "февраль",
-          "март",
-          "апрель",
-          "май",
-          "июнь",
-          "июль",
-          "август",
-          "сентябрь",
-          "октябрь",
-          "ноябрь",
-          "декабрь"
-          ];
-
-const weekDays = [
-          "пн",
-          "вт",
-          "ср",
-          "чт",
-          "пт",
-          "сб",
-          "вс"
-          ];
-
-const saveCalendarState = () => {
-writeLocal(stateKey, {
-selectedSupplementId,
-month: calendarDate.toISOString()
-});
- };
-
-const getMonthCalendar = () => {
-   
-const year = calendarDate.getFullYear();
-const month = calendarDate.getMonth();
-const firstDay = new Date(year, month, 1);
-
-let startDay = firstDay.getDay();
-
-// JS считает воскресенье первым днем недели.
-// Нам нужен понедельник.
-startDay = startDay === 0 ? 6 : startDay - 1;
-
-const daysInMonth =
-new Date(year, month + 1, 0).getDate();
-
-const cells = [];
-
-// Пустые ячейки перед первым днем месяца.
-for (let i = 0; i < startDay; i++) {
-cells.push(`
-<div class="supplement-calendar-day is-empty"></div>
-`);
-}
-
-for (let day = 1; day <= daysInMonth; day++) {
-
-const date = new Date(year, month, day);
-const key = trackerDate(date);
-const selectedSupplement =
-        supplements.find(
-        item => item.id === selectedSupplementId
-                        );
-
-const checked =
-        selectedSupplement &&
-        getSupplementTaken(selectedSupplement, key);
-
-const isToday = key === todayKey;
-
-cells.push(`
-          <button
-          class="supplement-calendar-day
-          ${checked ? "is-done" : ""}
-          ${isToday ? "is-today" : ""}"
-          type="button"
-          data-calendar-date="${key}"
-          aria-label="${day} ${monthNames[month]}"
-          >
-          <span>${day}</span>
-          ${checked ? '<i>☆</i>' : ""}
-          </button>
-          `);
-          }
-
-return cells.join("");
-  };
-
-const getSelectedSupplement = () =>
-      supplements.find(
-      item => item.id === selectedSupplementId
-                      );
-
-const selectedSupplement =
-    getSelectedSupplement();
-
-const calendar = getMonthCalendar();
-
-const supplementOptions = supplements.length
-? supplements
-.map(
-item => `
-          <button
-          type="button"
-          class="supplement-selector ${
-          item.id === selectedSupplementId
-          ? "is-active"
-          : ""
-          }"
-          data-select-supplement="${item.id}"
-          >
-          <span class="supplement-selector-icon">💊</span>
-
-          <span class="supplement-selector-name">
-          ${escapeHtml(item.name)}
-          </span>
-
-          ${
-          item.id === selectedSupplementId
-          ? '<span class="supplement-selector-check">☆</span>'
-          : ""
-          }
-          </button>
-          `
-          )
-          .join("")
-          : `
-          
-          <div class="empty-tracker-state">
-          <span>💊</span>
-          <strong>пока здесь пусто</strong>
-          <p>
-          добавь БАД или препарат, который хочешь
-          отслеживать ♡ 
-          </p>
-          </div>
-          `;
-
-const overlay = openTrackerOverlay(
-"supplementTrackerOverlay",
-          "календарь приема",
-          `
-          <div class="streak-banner">
-          <div>
-          <span>текущая серия</span>
-          <strong>
-          ${calculateSupplementStreak()} дней 🔥
-          </strong>
-          </div>
-
-          <small>
-          серия считается, когда все добавленные
-          позиции отмечены за день
-          </small>
-          </div>
-
-          ${
-          supplements.length
-          ? `
-          
-          <div class="tracker-section-heading">
-          <span>что отслеживается</span>
-          <small>${supplements.length} поз.</small>
-          </div>
-
-          <div class="supplement-selector-list">
-          ${supplementOptions}
-          </div>
-
-          <div class="supplement-calendar-header">
-          <button
-          type="button"
-          class="calendar-nav-button"
-          id="supplementCalendarPrev"
-          aria-label="предыдущий месяц"
-          >
-          ‹
-          </button>
-
-          <div class="supplement-calendar-month">
-          <strong>
-          ${monthNames[calendarDate.getMonth()]}
-          </strong>
-
-          <span>
-          ${calendarDate.getFullYear()}
-          </span>
-          </div>
-
-          <button
-          type="button"
-          class="calendar-nav-button"
-          id="supplementCalendarNext"
-          aria-label="следующий месяц"
-          >
-          ›
-          </button>
-          </div>
-
-          <div class="supplement-calendar">
-          <div class="supplement-calendar-weekdays">
-          ${weekDays
-          .map(
-          day => `
-          <span>${day}</span>
-          `
-          )
-          .join("")}
-          </div>
-
-          <div class="supplement-calendar-grid">
-          ${calendar}
-          </div>
-          </div>
-
-          <div class="calendar-selected-info">
-          ${
-          selectedSupplement
-          ? `
-          <span>сейчас отмечаешь</span>
-          <strong>
-          ${escapeHtml(
-          selectedSupplement.name
-          )}
-          </strong>
-          `
-          : ""
-          }
-          </div>
-          `
-          : ""
-          }
-
-          <div class="tracker-add-row">
-          <input
-          id="newSupplementName"
-          type="text"
-          maxlength="40"
-          placeholder="введи название"
-          autocomplete="off"
-          >
-
-          <button
-          id="addSupplementButton"
-          type="button"
-          >
-          + добавить
-          </button>
-          </div>
-
-          ${
-          supplements.length
-          ? `
-          <div class="tracker-manage-list">
-          ${supplements
-          .map(
-          item => `
-          <div class="tracker-manage-row">
-          <span>
-          ${escapeHtml(item.name)}
-          </span>
-
-          <button
-          class="mini-delete"
-          type="button"
-          data-delete-supplement="${item.id}"
-          >
-          удалить
-          </button>
-          </div>
-          `
-          )
-          .join("")}
-          </div>
-          `
-          : ""
-          }
-
-          <div class="tracker-hint">
-          выбери БАД сверху и нажимай на даты в календаре,
-          чтобы отметить или снять прием
-          <br>
-          Отметки сохраняются только на этом устройстве!!
-          </div>
-          `
-);
-
-// сохраняем положение прокрутки при обновлении календаря/списка
-if (overlay) {
-  const trackerContent = overlay.querySelector(".tracker-modal-content");
-  if (trackerContent) {
-    requestAnimationFrame(() => { trackerContent.scrollTop = previousScrollTop; });
-  }
-}
-
-// 1. Сразу при вызове функции вешаем класс плавной анимации на внутреннее содержимое оверлея
-if (overlay) {
-  // Находим контейнер внутри оверлея и даем ему класс проявления
-  const container = overlay.querySelector('.streak-banner')?.parentElement || overlay;
-  container.classList.add('calendar-fade-in');
-}
-
-// Переключение между БАДами
-overlay
-  .querySelectorAll("[data-select-supplement]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      selectedSupplementId = button.dataset.selectSupplement;
-      saveCalendarState();
-
-      // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Легкий щелчок при смене таба сверху
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-      }
-
-      setTimeout(renderSupplementTracker, 70);
-    });
-  });
-
-// Предыдущий месяц
-overlay
-  .querySelector("#supplementCalendarPrev")
-  ?.addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() - 1);
-    saveCalendarState();
-
-    // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Микро-отклик при листании календаря
-    if (window.Telegram?.WebApp?.HapticFeedback) {
-      window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-    }
-
-    setTimeout(renderSupplementTracker, 70);
-  });
-
-// Следующий месяц
-overlay
-  .querySelector("#supplementCalendarNext")
-  ?.addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() + 1);
-    saveCalendarState();
-
-    // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Микро-отклик при листании календаря
-    if (window.Telegram?.WebApp?.HapticFeedback) {
-      window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-    }
-
-    setTimeout(renderSupplementTracker, 70);
-  });
-
-// Отметка даты: обновляем только нажатую ячейку, не пересоздавая календарь.
-overlay
-  .querySelectorAll("[data-calendar-date]")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      const date = button.dataset.calendarDate;
-      const item = getSupplements().find(supplement => supplement.id === selectedSupplementId);
-      if (!item) return;
-
-      const isTaken = getSupplementTaken(item, date);
-      const nextTaken = !isTaken;
-      setSupplementTaken(item.id, date, nextTaken);
-      button.classList.toggle("is-done", nextTaken);
-      button.classList.toggle("is-taken", nextTaken);
-      const marker = button.querySelector("i");
-      if (nextTaken && !marker) button.insertAdjacentHTML("beforeend", "<i>☆</i>");
-      if (!nextTaken && marker) marker.remove();
-
-      const streakValue = overlay.querySelector(".streak-banner strong");
-      if (streakValue) streakValue.textContent = `${calculateSupplementStreak()} дней 🔥`;
-
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
-      }
-      saveCalendarState();
-    });
-  });
-
-// Удаление БАДа
-overlay
-  .querySelectorAll("[data-delete-supplement]")
-  .forEach(button => {
-    button.addEventListener("click", (event) => {
-      const id = button.dataset.deleteSupplement;
-
-      // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Мягкое предупреждение/отклик при удалении
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.notificationOccurred('warning');
-      }
-
-      const row = event.target.closest('.tracker-manage-row');
-      if (row) {
-        row.style.opacity = '0';
-        row.style.transform = 'translateX(-15px)';
-        row.style.transition = 'all 0.2s ease-out';
-      }
-
-      saveSupplements(getSupplements().filter(item => item.id !== id));
-      const remaining = getSupplements();
-
-      if (selectedSupplementId === id) {
-        selectedSupplementId = remaining[0]?.id || "";
-      }
-
-      saveCalendarState();
-      
-      setTimeout(renderSupplementTracker, 200);
-    });
-  });
-
-// Добавление нового БАДа
-const add = () => {
-  const input = overlay.querySelector("#newSupplementName");
-  const name = input?.value.trim();
-  if (!name) return;
-
-  const items = getSupplements();
-  const newItem = {
-    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-    name,
-    taken: []
-  };
-
-  items.push(newItem);
-  saveSupplements(items);
-  selectedSupplementId = newItem.id;
-  saveCalendarState();
-  
-  // 🔴 ДОБАВЛЯЕМ ВИБРАЦИЮ: Эффект «Успех!» (три быстрых вибрации), когда БАД успешно создан
-  if (window.Telegram?.WebApp?.HapticFeedback) {
-    window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-  }
-
-  renderSupplementTracker();
-};
-
-overlay
-  .querySelector("#addSupplementButton")
-  ?.addEventListener("click", () => {
-    setTimeout(add, 60);
-  });
-
-overlay
-  .querySelector("#newSupplementName")
-  ?.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      add();
-    }
-  });
-
-}
-
-function renderWaterTracker() {
-  const water = getTodayWater();
-  const goal = getWaterGoal();
-  const percent = Math.min(150, Math.round((water / goal) * 100));
-
-  // --- УМНАЯ ОБНОВЛЯЛКА БЕЗ СТИРАНИЯ ЭКРАНА ---
-  const updateWaterUI = () => {
-    const currentWater = getTodayWater();
-    const currentGoal = getWaterGoal();
-    const currentPercent = Math.min(150, Math.round((currentWater / currentGoal) * 100));
-
-    // Находим элементы на странице
-    const percentText = overlay.querySelector("#waterPercentValue");
-    const bigValueText = overlay.querySelector("#waterBigValue");
-    const progressBar = overlay.querySelector("#waterProgressBar");
-
-    // Плавно меняем их свойства напрямую!
-    if (percentText) percentText.textContent = `${currentPercent}%`;
-    if (bigValueText) bigValueText.textContent = `${currentWater} мл`;
-    if (progressBar) progressBar.style.width = `${currentPercent}%`;
-
-    // Также обновляем маленькие счетчики на главном экране (если они есть)
-    if (typeof refreshHomeTrackers === "function") {
-      refreshHomeTrackers();
-    }
-  };
-
-  // Клик по кнопкам добавления/уменьшения воды
-overlay.querySelectorAll("[data-water-add]").forEach(button => {
-    button.addEventListener("click", () => {
-      const addedAmount = Number(button.dataset.waterAdd);
-      const oldWater = getTodayWater();
-      const currentGoal = getWaterGoal();
-      
-      // Вычисляем новое значение
-      const newWater = getTodayWater() + addedAmount;
-      setTodayWater(newWater);
-      
-      // Вместо полного тяжелого рендера просто вызываем быструю и плавную обновлялку
-      updateWaterUI();
-
-      // 🔴 УМНАЯ ВИБРАЦИЯ ДЛЯ ТРЕКЕРА ВОДЫ
-      if (window.Telegram?.WebApp?.HapticFeedback) {
-        const haptic = window.Telegram.WebApp.HapticFeedback;
-        const newPercent = (newWater / currentGoal) * 100;
-        const oldPercent = (oldWater / currentGoal) * 100;
-
-        if (addedAmount > 0) {
-          // 1. Если именно ЭТИМ глотком пользователь закрыл норму на 100% (или перешагнул её впервые)
-          if (newPercent >= 100 && oldPercent < 100) {
-            haptic.notificationOccurred('success'); // Тройной победный пульс! 🔥
-          } 
-          // 2. Если выпито больше половины нормы
-          else if (newPercent >= 50) {
-            haptic.impactOccurred('medium'); // Плотный, хороший клик
-          } 
-          // 3. Если день только начался и выпито меньше 50%
-          else {
-            haptic.impactOccurred('light'); // Легкий, аккуратный щелчок
-          }
-        } else {
-          // 4. Если пользователь уменьшает количество воды (ошибся кнопкой)
-          haptic.impactOccurred('light'); // Просто легкий технический клик обратного хода
-        }
-      }
-    });
-  });
-
-}
-
-function openThemePicker() {
-   
-const themes = [
-    {
-      id: "dark",
-      name: "navy blue",
-      description: "спокойная темная тема"
-    },
-    {
-      id: "pink",
-      name: "coquette pink",
-      description: "мягкая розовая тема"
-    },
-    {
-      id: "angel",
-      name: "light angel",
-      description: "светлая воздушная тема"
-    },
-    {
-      id: "minimalism",
-      name: "strong minimal",
-      description: "чистая минималистичная тема"
-    }
-    ];
-
-const currentTheme =
-localStorage.getItem("molecule-space-theme") || "pink";
-
-const overlay = openTrackerOverlay(
-"themePickerOverlay",
-          "тема приложения",
-          `
-          <div class="theme-picker-list">
-          ${themes
-          .map(
-          theme => `
-          <button
-          type="button"
-          class="theme-picker-option ${
-          currentTheme === theme.id ? "is-active" : ""
-          }"
-          data-theme="${theme.id}"
-          >
-          <span class="theme-picker-check">
-          ${currentTheme === theme.id ? "☆" : ""}
-          </span>
-
-          <span>
-          <strong>${theme.name}</strong>
-          <small>${theme.description}</small>
-          </span>
-          </button>
-          `
-          )
-          .join("")}
-          </div>
-          `
-          );
-
-overlay
-    .querySelectorAll("[data-theme]")
-    .forEach(button => {
-button.addEventListener("click", () => {
-   
-const theme = button.dataset.theme;
-
-localStorage.setItem(
-"molecule-space-theme",
-theme
-);
-
-document.body.dataset.theme = theme;
-
-renderThemeButtons?.();
-overlay.remove();
-document.body.style.overflow = "";
-});
-});
-}
-
-function escapeHtml(value) {
-   
-return String(value ?? "")
+  return String(value ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -9475,414 +6756,1269 @@ return String(value ?? "")
     .replaceAll("'", "&#039;");
 }
 
-function ensureTrackerCards() {
-   
-const diary =
-document.getElementById("quickDiaryButton");
-
-if (!diary ||
-document.getElementById(
-"supplementsTrackerButton"
-                       )
-                       ) {
-return;
+function pluralize(number, one, few, many) {
+  const n = Math.abs(number) % 100;
+  if (n >= 11 && n <= 19) return many;
+  const last = n % 10;
+  if (last === 1) return one;
+  if (last >= 2 && last <= 4) return few;
+  return many;
 }
 
+function trackerDate(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function readLocal(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {}
+}
+
+/* ==================================================
+               МОТИВАЦИОННЫЕ ЦИТАТЫ
+================================================== */
+
+function showNextQuote() {
+  if (typeof quotes === "undefined" || !quotes.length || !quoteElement) return;
+  currentQuote++;
+  if (currentQuote >= quotes.length) {
+    currentQuote = 0;
+  }
+  quoteElement.style.opacity = "0";
+  setTimeout(() => {
+    quoteElement.textContent = quotes[currentQuote];
+    quoteElement.style.opacity = "1";
+  }, 120);
+}
+
+/* ==================================================
+                        ТЕМА
+================================================== */
+
+function applyTheme(theme) {
+  const validThemes = ["pink", "angel", "dark", "minimalism"];
+  if (!validThemes.includes(theme)) {
+    theme = "pink";
+  }
+
+  validThemes.forEach(themeName => {
+    document.body.classList.remove(`theme-${themeName}`);
+  });
+
+  document.body.classList.add(`theme-${theme}`);
+
+  if (themeToggleIcon) {
+    themeToggleIcon.textContent = theme === "dark" ? "☾" : "♡";
+  }
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", "выбрать оформление");
+  }
+
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch (error) {}
+
+  if (tg) {
+    const colors = {
+      dark: "#071426",
+      pink: "#c297b9",
+      angel: "#97acc2",
+      minimalism: "#c6cacf"
+    };
+
+    if (tg.setHeaderColor) {
+      tg.setHeaderColor(colors[theme]);
+    }
+    if (tg.setBackgroundColor) {
+      tg.setBackgroundColor(colors[theme]);
+    }
+  }
+}
+
+function initTheme() {
+  let saved = "pink";
+  try {
+    saved = localStorage.getItem(themeStorageKey) || "pink";
+  } catch (error) {}
+  applyTheme(saved);
+}
+
+/* ==================================================
+                      ДНЕВНИК
+================================================== */
+
+function getMoodEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(moodStorageKey) || "[]");
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveMoodEntry(text, mood) {
+  const entries = getMoodEntries();
+  entries.unshift({
+    id: Date.now(),
+    mood,
+    text,
+    date: new Date().toLocaleString("ru-RU", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  });
+
+  try {
+    localStorage.setItem(moodStorageKey, JSON.stringify(entries.slice(0, 100)));
+  } catch (error) {}
+}
+
+/* ==================================================
+                    КАЛЬКУЛЯТОРЫ
+================================================== */
+
+function calculateBmi() {
+  const weight = Number(document.getElementById("bmiWeight").value);
+  const heightCm = Number(document.getElementById("bmiHeight").value);
+  const result = document.getElementById("bmiResult");
+
+  if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+    result.textContent = "пожалуйста, введи массу и рост";
+    return;
+  }
+  const bmi = weight / Math.pow(heightCm / 100, 2);
+  result.innerHTML = `твой ИМТ: <strong>${bmi.toFixed(1)}</strong>`;
+}
+
+function calculateEnergy() {
+  const age = Number(document.getElementById("calAge").value);
+  const weight = Number(document.getElementById("calWeight").value);
+  const height = Number(document.getElementById("calHeight").value);
+  const sex = document.getElementById("calSex").value;
+  const activity = Number(document.getElementById("calActivity").value);
+  const result = document.getElementById("energyResult");
+
+  if (!age || age < 13 || !weight || !height) {
+    result.textContent = "УПС! твой возраст ниже 13, твой организм еще растет и тебе не нужен дефицит";
+    return;
+  }
+  const bmr = (10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161)) * activity;
+  const tdeeMin = bmr - 400;
+  const tdeeSup = bmr + 10;
+  const tdeeMax = bmr + 210;
+  result.innerHTML = `ты тратишь примерно <strong>${Math.round(bmr)}</strong> ккал/сутки с учетом активности
+    <br>
+    твой идеальный рассчет калорий:
+    <br>
+    • для снижения веса: <strong>${Math.round(tdeeMin)}</strong> ккал/сутки
+    <br>
+    • для поддержания веса: <strong>${Math.round(tdeeSup)}</strong> ккал/сутки
+    <br>
+    • для набора веса: <strong>${Math.round(tdeeMax)}</strong> ккал/сутки`;
+}
+
+/* ==================================================
+                 ПОКАЗАТЬ ГЛАВНУЮ
+================================================== */
+
+function showHome() {
+  currentSectionId = null;
+  currentArticleId = null;
+  currentPage = 0;
+
+  document.getElementById("Overlay")?.remove();
+  document.getElementById("sectionOverlay")?.remove();
+
+  document.body.style.overflow = "";
+  contentScreen?.classList.add("hidden");
+  homeScreen?.classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+const container = document.getElementById("screensContainer");
+const tabs = document.querySelectorAll(".section-tab");
+const indicator = document.getElementById("indicator");
+
+if (container && tabs.length && indicator) {
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const screenIndex = tab.getAttribute("data-screen");
+      const targetScrollLeft = container.clientWidth * screenIndex;
+      container.scrollTo({
+        left: targetScrollLeft,
+        behavior: "smooth"
+      });
+    });
+  });
+
+  container.addEventListener("scroll", () => {
+    const scrollLeft = container.scrollLeft;
+    const clientWidth = container.clientWidth;
+    const activeIndex = Math.round(scrollLeft / clientWidth);
+    const translationPercent = (scrollLeft / clientWidth) * 100;
+
+    indicator.style.transform = `translateX(${translationPercent}%)`;
+
+    tabs.forEach((tab, index) => {
+      if (index === activeIndex) {
+        tab.classList.add("section-tab-active");
+        tab.setAttribute("aria-selected", "true");
+      } else {
+        tab.classList.remove("section-tab-active");
+        tab.setAttribute("aria-selected", "false");
+      }
+    });
+  });
+}
+
+/* ==================================================
+   ОТКРЫТЬ РАЗДЕЛ
+================================================== */
+
+function openSection(sectionId) {
+  const section = sections[sectionId];
+  if (!section) return;
+
+  document.getElementById("sectionOverlay")?.remove();
+
+  /* --- 1. ДНЕВНИК НАСТРОЕНИЯ --- */
+  if (sectionId === "mood") {
+    currentSectionId = "mood";
+    currentArticleId = null;
+    currentPage = 0;
+
+    const overlay = document.createElement("div");
+    overlay.id = "sectionOverlay";
+    overlay.className = "section-overlay";
+    document.body.appendChild(overlay);
+
+    const entries = getMoodEntries();
+
+    overlay.innerHTML = `
+      <button class="back-button" id="diaryBackButton">← вернуться в меню</button>
+      <div class="section-overlay-inner">
+        <div class="screen-inner diary-page diary-fade-in">
+          <header class="section-header">
+            <p class="section-kicker">mood journal</p>
+            <h1>дневник настроения</h1>
+            <p>место для коротких заметок о своем состоянии и событиях дня ♡</p>
+          </header>
+
+          <section class="diary-compose">
+            <p class="diary-date">
+              сегодня · ${new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}
+            </p>
+
+            <div class="mood-picker" aria-label="Выбрать настроение">
+              ${["😊", "🥳", "🥰", "😕", "😣", "😭", "😡", "🫩", "🤒"].map(mood => `
+<button type="button" class="mood-choice ${selectedMood === mood ? "selected" : ""}" data-mood="${mood}">
+${mood}
+
+`).join("")}
+записать
+${entries.length ? entries.map((entry, index) => `
+
+
+${entry.mood}
+${entry.date}
+${escapeHtml(entry.text)}
+удалить
+
+
+).join("") : 
+
+здесь появятся твои записи
+
+они бережно хранятся только в этом приложении
+
+} </div> </div> </div> ;
+overlay.querySelector("#diaryBackButton").addEventListener("click", showHome);
+overlay.querySelectorAll("[data-mood]").forEach(button => {
+button.addEventListener("click", () => {
+selectedMood = button.dataset.mood;
+setTimeout(() => openSection("mood"), 60);
+});
+});
+overlay.querySelector("#saveDiaryButton").addEventListener("click", () => {
+const textarea = overlay.querySelector("#diaryText");
+const text = textarea.value.trim();
+if (!text) {
+textarea.focus();
+return;
+}
+saveMoodEntry(text, selectedMood);
+selectedMood = "😊";
+openSection("mood");
+});
+overlay.querySelectorAll("[data-delete-entry]").forEach(button => {
+button.addEventListener("click", event => {
+const index = Number(button.dataset.deleteEntry);
+const currentEntries = getMoodEntries();
+const entryCard = event.target.closest("article") || button.parentElement;
+if (entryCard) {
+entryCard.style.opacity = "0";
+entryCard.style.transform = "scale(0.9) translateY(-10px)";
+entryCard.style.transition = "all 0.2s ease";
+}
+currentEntries.splice(index, 1);
+try {
+localStorage.setItem(moodStorageKey, JSON.stringify(currentEntries.slice(0, 100)));
+} catch (error) {}
+setTimeout(() => openSection("mood"), 200);
+});
+});
+document.body.style.overflow = "hidden";
+return;
+}
+/* --- 2. ОФИЦИАЛЬНЫЕ ССЫЛКИ --- */
+if (sectionId === "links") {
+currentSectionId = "links";
+currentArticleId = null;
+currentPage = 0;
+const overlay = document.createElement("div");
+overlay.id = "sectionOverlay";
+overlay.className = "section-overlay";
+document.body.appendChild(overlay);
+overlay.innerHTML = `
+← вернуться в меню
+
+official resources
+все ссылки
+✦
+
+основной Telegram-канал
+публикуем новые артикулы ежедневно
+
+→
+☁
+
+общий чат
+самый лояльный чат, где тебя поддержат и помогут
+
+→
+♡
+
+канал с информацией
+не менее важный и информативный тгк
+
+→
+?
+
+анонимный бот
+задай вопрос или предложи тему для поста
+
+→
+♪
+
+TikTok
+тикитоки, шутки, сотрудничество
+
+→
+⚠ только официальные ссылки
+все ссылки в этом разделе — наши официальные соц.сети
+ссылки, которые не были опубликованы здесь – мошеннические!
+`;
+overlay.querySelector("#linksBackButton").addEventListener("click", showHome);
+document.body.style.overflow = "hidden";
+return;
+}
+/* --- 3. НАСТРОЙКИ --- */
+if (sectionId === "settings") {
+currentSectionId = "settings";
+currentArticleId = null;
+currentPage = 0;
+const overlay = document.createElement("div");
+overlay.id = "sectionOverlay";
+overlay.className = "section-overlay";
+document.body.appendChild(overlay);
+overlay.innerHTML = `
+
+
+← вернуться в меню
+settings
+Настройки приложения
+изменить целевое количество воды и тему приложения
+Цель воды
+
+
+
+
+
+
+
+
+1000 мл (4 стакана)
+1500 мл (6 стаканов)
+2000 мл (8 стаканов)
+2500 мл (10 стаканов)
+3000 мл (12 стаканов)
+Тема оформления
+
+
+Розовая
+
+
+
+
+
+
+coquette pink (по умолчанию)
+navy blue
+light angel
+strong minimal
+`;
+overlay.querySelector("#sectionBackButton").addEventListener("click", showHome);
+bindSettingsWaterEvents(overlay);
+const waterToggle = overlay.querySelector("#waterSettingToggle");
+const waterExpand = overlay.querySelector("#waterOptionsExpand");
+waterToggle.addEventListener("click", () => {
+waterExpand.style.maxHeight = (waterExpand.style.maxHeight === "0px" || !waterExpand.style.maxHeight) ? "300px" : "0px";
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+});
+const themeToggleBtn = overlay.querySelector("#themeSettingToggle");
+const themeExpand = overlay.querySelector("#themeOptionsExpand");
+const currentThemeValue = overlay.querySelector("#currentThemeValue");
+const themeNamesMap = {
+pink: "coquette pink",
+dark: "navy blue",
+angel: "light angel",
+minimalism: "strong minimal"
+};
+const savedTheme = localStorage.getItem(themeStorageKey) || "pink";
+if (currentThemeValue) currentThemeValue.textContent = themeNamesMap[savedTheme] || "Розовая";
+const activeThemeRadio = overlay.querySelector(input[name="theme-preference"][value="${savedTheme}"]);
+if (activeThemeRadio) activeThemeRadio.checked = true;
+themeToggleBtn.addEventListener("click", () => {
+themeExpand.style.maxHeight = (themeExpand.style.maxHeight === "0px" || !themeExpand.style.maxHeight) ? "220px" : "0px";
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+});
+overlay.querySelectorAll('input[name="theme-preference"]').forEach(radio => {
+radio.addEventListener("change", e => {
+const selectedTheme = e.target.value;
+currentThemeValue.textContent = themeNamesMap[selectedTheme];
+applyTheme(selectedTheme);
+window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+});
+});
+document.body.style.overflow = "hidden";
+return;
+}
+/* --- 4. КАЛЬКУЛЯТОРЫ --- */
+if (sectionId === "tools") {
+currentSectionId = "tools";
+currentArticleId = null;
+currentPage = 0;
+const overlay = document.createElement("div");
+overlay.id = "sectionOverlay";
+overlay.className = "section-overlay";
+document.body.appendChild(overlay);
+overlay.innerHTML = `
+
+
+← вернуться в меню
+dietary calculations
+твой виртуальный счетовод
+минималистичные калькуляторы с небольшим пояснением результата
+ИМТ
+индекс массы тела по росту и массе
+масса, кг
+рост, см
+рассчитать ИМТ
+введи данные выше
+норма и дефицит калорий
+оценка суточной нормы сжигаемых тобой калорий и дефицит калорий по формуле Миффлина — Сан Жеора
+возраст, лет
+масса, кг
+рост, см
+пол для формулы
+женский
+мужской
+
+
+уровень активности
+минимальная активность(сидячий образ жизни)
+легкая активность(физнагрузка 1-3 раз в неделю)
+умеренная активность(физнагрузка 3-5 раз в неделю)
+высокая активность(физнагрузка 6-7 раз в неделю)
+очень высокая активность(ежедневная физнагрузка)
+
+
+
+рассчитать
+введи данные выше
+
+
+
+
+`;
+document.getElementById("toolsBackButton").addEventListener("click", showHome);
+document.getElementById("calculateBmi").addEventListener("click", calculateBmi);
+document.getElementById("calculateEnergy").addEventListener("click", calculateEnergy);
+document.body.style.overflow = "hidden";
+return;
+}
+/* --- 5. ОБЫЧНЫЕ РАЗДЕЛЫ --- */
+currentSectionId = sectionId;
+currentArticleId = null;
+currentPage = 0;
+const overlay = document.createElement("div");
+overlay.id = "sectionOverlay";
+overlay.className = "section-overlay";
+overlay.innerHTML = `
+
+← вернуться в меню
+${section.kicker}
+${section.title}
+${section.description}
+${section.topics.map(topic => <button class="topic-card" ${topic.sectionId ?data-section="${topic.sectionId}":data-article="${topic.id}"`}>
+${topic.title}
+${topic.description}
+›
+
+).join("")} </div> </div> ;
+document.body.appendChild(overlay);
+document.body.style.overflow = "hidden";
+document.getElementById("sectionBackButton").addEventListener("click", () => {
+if (section.parentSectionId) {
+openSection(section.parentSectionId);
+} else {
+showHome();
+}
+});
+}
+/* ==================================================
+ОТКРЫТИЕ И РЕНДЕР СТАТЬИ
+================================================== */
+function openArticle(articleId) {
+if (!articles[articleId]) return;
+currentArticleId = articleId;
+currentPage = 0;
+renderArticle();
+}
+function renderArticle() {
+const article = articles[currentArticleId];
+if (!article) return;
+const page = article.pages[currentPage];
+const totalPages = article.pages.length;
+const isFirstPage = currentPage === 0;
+const isLastPage = currentPage === totalPages - 1;
+document.getElementById("articleOverlay")?.remove();
+const overlay = document.createElement("div");
+overlay.id = "articleOverlay";
+overlay.className = "article-overlay article-page-enter";
+overlay.style.position = "fixed";
+overlay.style.top = "0";
+overlay.style.left = "0";
+overlay.style.right = "0";
+overlay.style.bottom = "0";
+overlay.style.width = "100vw";
+overlay.innerHTML = `
+
+← вернуться к разделам
+${article.category || ""}
+${article.title}
+${article.subtitle || ""}
+${page.heading}
+${page.content}
+<button class="article-nav-button ${isFirstPage ? "disabled" : ""}" id="previousButton">← назад
+<button class="article-nav-button next ${isLastPage ? "disabled" : ""}" id="nextButton">дальше →
+\({currentPage + 1} / \){totalPages}
+`;
+document.body.appendChild(overlay);
+document.body.style.overflow = "hidden";
+document.getElementById("articleBackButton").addEventListener("click", goBackFromArticle);
+document.getElementById("previousButton").addEventListener("click", previousPage);
+document.getElementById("nextButton").addEventListener("click", nextPage);
+overlay.scrollTop = 0;
+}
+function goBackFromArticle() {
+document.getElementById("articleOverlay")?.remove();
+document.body.style.overflow = "hidden";
+currentArticleId = null;
+currentPage = 0;
+}
+function nextPage() {
+const article = articles[currentArticleId];
+if (!article) return;
+if (currentPage < article.pages.length - 1) {
+currentPage++;
+renderArticle();
+}
+}
+function previousPage() {
+if (currentPage > 0) {
+currentPage--;
+renderArticle();
+}
+}
+/* ==================================================
+СОБЫТИЯ ГЛАВНОЙ
+================================================== */
+document.addEventListener("click", event => {
+const sectionButton = event.target.closest("[data-section]");
+if (sectionButton) {
+// Блокируем открытие разделов с бантиком или строительной лентой
+if (sectionButton.classList.contains("is-gift") || sectionButton.classList.contains("is-wip")) {
+window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
+return;
+}
+openSection(sectionButton.dataset.section);
+return;
+}
+const articleButton = event.target.closest("[data-article]");
+if (articleButton) {
+openArticle(articleButton.dataset.article);
+return;
+}
+});
+newQuoteButton?.addEventListener("click", showNextQuote);
+themeToggle?.addEventListener("click", () => {
+const themes = ["dark", "pink", "angel", "minimalism"];
+const currentTheme = localStorage.getItem(themeStorageKey) || "pink";
+let currentIndex = themes.indexOf(currentTheme);
+if (currentIndex === -1) currentIndex = 0;
+const nextIndex = (currentIndex + 1) % themes.length;
+applyTheme(themes[nextIndex]);
+});
+quickDiaryButton?.addEventListener("click", () => openSection("mood"));
+if (quoteElement) {
+quoteElement.style.transition = "opacity 0.12s ease";
+}
+initTheme();
+/* ==================================================================
+ТРЕКЕРЫ БАДОВ, ВОДЫ И ПРОГРЕССА
+================================================================== */
+function getSupplements() {
+return readLocal(supplementStorageKey, []);
+}
+function saveSupplements(items) {
+writeLocal(supplementStorageKey, items);
+}
+function getWaterGoal() {
+const value = Number(readLocal(waterGoalStorageKey, 2000));
+return Number.isFinite(value) && value >= 150 ? value : 2000;
+}
+function getWaterData() {
+return readLocal(waterStorageKey, {});
+}
+function getTodayWater() {
+return Number(getWaterData()[trackerDate()] || 0);
+}
+function setTodayWater(amount) {
+const data = getWaterData();
+data[trackerDate()] = Math.max(0, Math.round(amount));
+writeLocal(waterStorageKey, data);
+}
+function getWaterGlassesCount() {
+const goal = getWaterGoal();
+if (goal <= 0) return 0;
+return Math.round(goal / 250);
+}
+function getSupplementTaken(supplement, date = trackerDate()) {
+return Array.isArray(supplement.taken) && supplement.taken.includes(date);
+}
+function setSupplementTaken(id, date, value) {
+const items = getSupplements();
+const item = items.find(s => s.id === id);
+if (!item) return;
+item.taken = Array.isArray(item.taken) ? item.taken : [];
+item.taken = value
+? [...new Set([...item.taken, date])]
+: item.taken.filter(d => d !== date);
+saveSupplements(items);
+}
+function calculateSupplementStreak() {
+const items = getSupplements();
+if (!items.length) return 0;
+let streak = 0;
+const date = new Date();
+while (true) {
+const key = trackerDate(date);
+const complete = items.every(item => getSupplementTaken(item, key));
+if (!complete) break;
+streak++;
+date.setDate(date.getDate() - 1);
+}
+return streak;
+}
+function updateDailyHeartProgress() {
+const fill = document.getElementById("dailyHeartFill");
+if (!fill) return;
+const goal = getWaterGoal();
+const water = goal > 0 ? Math.max(0, getTodayWater()) : 0;
+const waterProgress = goal > 0 ? Math.min(1, water / goal) : 0;
+const supplements = getSupplements();
+const today = trackerDate();
+const completedSupplements = supplements.filter(item => getSupplementTaken(item, today)).length;
+const taskUnits = (goal > 0 ? 1 : 0) + supplements.length;
+const completedUnits = (goal > 0 ? waterProgress : 0) + completedSupplements;
+const percent = taskUnits > 0 ? Math.round((completedUnits / taskUnits) * 100) : 0;
+const clampedPercent = Math.max(0, Math.min(100, percent));
+fill.setAttribute("y", String(246 - 246 * clampedPercent / 100));
+const percentEl = document.getElementById("dailyHeartPercent");
+const captionEl = document.getElementById("dailyHeartCaption");
+const waterEl = document.getElementById("dailyHeartWater");
+const suppEl = document.getElementById("dailyHeartSupplements");
+const tasksEl = document.getElementById("dailyHeartTasks");
+const descEl = document.getElementById("dailyHeartDesc");
+if (percentEl) percentEl.textContent = ${clampedPercent}%;
+if (captionEl) captionEl.textContent = clampedPercent === 100 ? "все выполнено ♡" : "выполнено";
+if (waterEl) waterEl.textContent = goal > 0 ? ${Math.round(waterProgress * 100)}% : "—";
+if (suppEl) suppEl.textContent = ${completedSupplements} / ${supplements.length};
+if (tasksEl) tasksEl.textContent = ${completedUnits % 1 === 0 ? completedUnits : completedUnits.toFixed(1)} / ${taskUnits};
+if (descEl) descEl.textContent = Выполнено ${clampedPercent} процентов запланированных отметок за день;
+}
+function refreshHomeTrackers() {
+const supplements = getSupplements();
+const streak = calculateSupplementStreak();
+// 1. БАДы
+const supplementSummary = document.getElementById("supplementsTrackerSummary");
+const streakElement = document.getElementById("supplementsStreak");
+if (supplementSummary) {
+supplementSummary.textContent = supplements.length
+? ${supplements.length} ${pluralize(supplements.length, "таблетка", "таблетки", "таблеток")} отметь сегодняшний прием
+: "добавь свои таблетки и отмечай прием";
+}
+if (streakElement) {
+const todayKey = trackerDate();
+const isTodayComplete = supplements.length > 0 && supplements.every(item => getSupplementTaken(item, todayKey));
+streakElement.innerHTML = <span class="streak-num">${streak}</span><span class="streak-fire-emoji">🔥</span>;
+const trackerCard = document.getElementById("supplementsTrackerButton");
+if (trackerCard) {
+trackerCard.classList.toggle("active", isTodayComplete);
+}
+}
+// 2. Вода (переменные объявлены ОДИН раз)
+const water = getTodayWater();
+const goal = getWaterGoal();
+const totalGlasses = getWaterGlassesCount();
+const filledGlasses = Math.min(totalGlasses, Math.floor(water / 250));
+const percent = goal > 0 ? Math.min(150, Math.round((water / goal) * 100)) : 0;
+const waterSummary = document.getElementById("waterTrackerSummary");
+const waterMiniProgress = document.getElementById("waterMiniProgress");
+if (waterSummary) {
+if (goal === 0) {
+waterSummary.innerHTML = Отслеживание воды отключено;
+} else {
+const glassSize = 250;
+const currentGlasses = Math.floor(water / glassSize);
+const goalGlasses = Math.floor(goal / glassSize);
+const currentLiters = (water / 1000).toFixed(2);
+const goalLiters = (goal / 1000).toFixed(1);
+waterSummary.innerHTML = <div>${currentGlasses} / ${goalGlasses} стаканов</div> <div style="font-size: 11px; opacity: 0.8;">${water} мл из ${goal} мл (${currentLiters}л / ${goalLiters}л)</div>;
+}
+}
+if (waterMiniProgress) {
+waterMiniProgress.style.width = ${percent}%;
+}
+const mainWaterCount = document.querySelector(".water-card-count");
+const mainWaterTotal = document.querySelector(".water-card-count-total");
+const mainGlassRow = document.querySelector(".water-glass-row");
+const mainProgressFill = document.querySelector(".water-progress-fill");
+const mainProgressRight = document.querySelector(".water-progress-right");
+if (mainWaterCount) mainWaterCount.textContent = filledGlasses;
+if (mainWaterTotal) mainWaterTotal.textContent = /${totalGlasses} шт;
+if (mainProgressFill) mainProgressFill.style.width = ${Math.min(100, percent)}%;
+if (mainProgressRight) mainProgressRight.textContent = ${water} / ${goal} мл;
+if (mainGlassRow && goal > 0) {
+mainGlassRow.innerHTML = "";
+for (let i = 1; i <= totalGlasses; i++) {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = water-glass-btn ${i <= filledGlasses ? "filled" : ""};
+btn.innerHTML = <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-glass-water"> <path d="M15.2 22H8.8a2 2 0 0 1-2-1.79L5 3h14l-1.81 17.21A2 2 0 0 1 15.2 22Z"/> <path d="M6 12h12"/> </svg>;
+btn.addEventListener("click", () => {
+if (i <= filledGlasses) {
+setTodayWater((i - 1) * 250);
+} else {
+setTodayWater(i * 250);
+}
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("medium");
+refreshHomeTrackers();
+});
+mainGlassRow.appendChild(btn);
+}
+} else if (mainGlassRow && goal === 0) {
+mainGlassRow.innerHTML = <div class="diary-empty" style="padding:10px 0;">Отслеживание воды выключено в настройках</div>;
+}
+updateDailyHeartProgress();
+}
+function bindSettingsWaterEvents(settingsOverlay) {
+const waterRadioButtons = settingsOverlay.querySelectorAll("input[name='water-goal']");
+const currentGoal = getWaterGoal();
+waterRadioButtons.forEach(radio => {
+if (Number(radio.value) === currentGoal) {
+radio.checked = true;
+}
+radio.addEventListener("change", event => {
+const newGoal = Number(event.target.value);
+writeLocal(waterGoalStorageKey, newGoal);
+window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+refreshHomeTrackers();
+});
+});
+}
+function openTrackerOverlay(id, title, content) {
+document.getElementById(id)?.remove();
+const overlay = document.createElement("div");
+overlay.id = id;
+overlay.className = "tracker-overlay";
+overlay.innerHTML = <button class="tracker-close" type="button" aria-label="вернуться в меню">← вернуться в меню</button> <div class="tracker-modal fade-in"> <div class="tracker-modal-kicker">molecule tracker</div> <h2>${title}</h2> <div class="tracker-modal-content">${content}</div> </div>;
+document.body.appendChild(overlay);
+document.body.style.overflow = "hidden";
+const close = () => {
+overlay.remove();
+document.body.style.overflow = "";
+refreshHomeTrackers();
+};
+overlay.querySelector(".tracker-close").addEventListener("click", close);
+overlay.addEventListener("click", event => {
+if (event.target === overlay) close();
+});
+return overlay;
+}
+function renderSupplementTracker() {
+const previousOverlay = document.getElementById("supplementTrackerOverlay");
+const previousScrollTop = previousOverlay?.querySelector(".tracker-modal-content")?.scrollTop ?? 0;
+const supplements = getSupplements();
+const today = new Date();
+const todayKey = trackerDate(today);
+const stateKey = "molecule-space-supplement-calendar";
+const savedState = readLocal(stateKey, {});
+let selectedSupplementId = savedState.selectedSupplementId || (supplements[0]?.id || "");
+let calendarDate = new Date();
+if (savedState.month) {
+const savedDate = new Date(savedState.month);
+if (!Number.isNaN(savedDate.getTime())) {
+calendarDate = savedDate;
+}
+}
+calendarDate.setDate(1);
+const monthNames = [
+"январь", "февраль", "март", "апрель", "май", "июнь",
+"июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
+];
+const weekDays = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
+const saveCalendarState = () => {
+writeLocal(stateKey, {
+selectedSupplementId,
+month: calendarDate.toISOString()
+});
+};
+const getMonthCalendar = () => {
+const year = calendarDate.getFullYear();
+const month = calendarDate.getMonth();
+const firstDay = new Date(year, month, 1);
+let startDay = firstDay.getDay();
+startDay = startDay === 0 ? 6 : startDay - 1;
+const daysInMonth = new Date(year, month + 1, 0).getDate();
+const cells = [];
+for (let i = 0; i < startDay; i++) {
+cells.push(<div class="supplement-calendar-day is-empty"></div>);
+}
+for (let day = 1; day <= daysInMonth; day++) {
+const date = new Date(year, month, day);
+const key = trackerDate(date);
+const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
+const checked = selectedSupplement && getSupplementTaken(selectedSupplement, key);
+const isToday = key === todayKey;
+cells.push(<button class="supplement-calendar-day ${checked ? "is-done" : ""} ${isToday ? "is-today" : ""}" type="button" data-calendar-date="${key}" aria-label="${day} ${monthNames[month]}" > <span>${day}</span> ${checked ? "<i>☆</i>" : ""} </button>);
+}
+return cells.join("");
+};
+const selectedSupplement = supplements.find(item => item.id === selectedSupplementId);
+const calendar = getMonthCalendar();
+const supplementOptions = supplements.length
+? supplements.map(item => <button type="button" class="supplement-selector ${item.id === selectedSupplementId ? "is-active" : ""}" data-select-supplement="${item.id}" > <span class="supplement-selector-icon">💊</span> <span class="supplement-selector-name">${escapeHtml(item.name)}</span> ${item.id === selectedSupplementId ? '<span class="supplement-selector-check">☆</span>' : ""} </button>).join("")
+: `
+
+💊
+пока здесь пусто
+добавь БАД или препарат, который хочешь отслеживать ♡
+`;
+const overlay = openTrackerOverlay(
+"supplementTrackerOverlay",
+"календарь приема",
+`
+
+
+текущая серия
+${calculateSupplementStreak()} дней 🔥
+
+серия считается, когда все добавленные позиции отмечены за день
+${supplements.length ? `
+
+что отслеживается
+${supplements.length} поз.
+${supplementOptions}
+‹
+
+${monthNames[calendarDate.getMonth()]}
+${calendarDate.getFullYear()}
+
+›
+${weekDays.map(day => <span>${day}</span>).join("")}
+
+${calendar}
+${selectedSupplement ? <span>сейчас отмечаешь</span> <strong>${escapeHtml(selectedSupplement.name)}</strong> : ""}
+
+` : ""}
++ добавить
+${supplements.length ? <div class="tracker-manage-list"> ${supplements.map(item =>
+
+${escapeHtml(item.name)}
+удалить
+
+).join("")} </div>  : ""}
+выбери БАД сверху и нажимай на даты в календаре, чтобы отметить или снять прием
+
+Отметки сохраняются только на этом устройстве!!
+
+`
+);
+if (overlay) {
+const trackerContent = overlay.querySelector(".tracker-modal-content");
+if (trackerContent) {
+requestAnimationFrame(() => {
+trackerContent.scrollTop = previousScrollTop;
+});
+}
+const innerContainer = overlay.querySelector(".streak-banner")?.parentElement || overlay;
+innerContainer.classList.add("calendar-fade-in");
+}
+overlay.querySelectorAll("[data-select-supplement]").forEach(button => {
+button.addEventListener("click", () => {
+selectedSupplementId = button.dataset.selectSupplement;
+saveCalendarState();
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+setTimeout(renderSupplementTracker, 70);
+});
+});
+overlay.querySelector("#supplementCalendarPrev")?.addEventListener("click", () => {
+calendarDate.setMonth(calendarDate.getMonth() - 1);
+saveCalendarState();
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+setTimeout(renderSupplementTracker, 70);
+});
+overlay.querySelector("#supplementCalendarNext")?.addEventListener("click", () => {
+calendarDate.setMonth(calendarDate.getMonth() + 1);
+saveCalendarState();
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+setTimeout(renderSupplementTracker, 70);
+});
+overlay.querySelectorAll("[data-calendar-date]").forEach(button => {
+button.addEventListener("click", () => {
+const date = button.dataset.calendarDate;
+const item = getSupplements().find(supplement => supplement.id === selectedSupplementId);
+if (!item) return;
+const isTaken = getSupplementTaken(item, date);
+const nextTaken = !isTaken;
+setSupplementTaken(item.id, date, nextTaken);
+button.classList.toggle("is-done", nextTaken);
+button.classList.toggle("is-taken", nextTaken);
+const marker = button.querySelector("i");
+if (nextTaken && !marker) button.insertAdjacentHTML("beforeend", "☆");
+if (!nextTaken && marker) marker.remove();
+const streakValue = overlay.querySelector(".streak-banner strong");
+if (streakValue) streakValue.textContent = ${calculateSupplementStreak()} дней 🔥;
+window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+saveCalendarState();
+});
+});
+overlay.querySelectorAll("[data-delete-supplement]").forEach(button => {
+button.addEventListener("click", event => {
+const id = button.dataset.deleteSupplement;
+window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning");
+const row = event.target.closest(".tracker-manage-row");
+if (row) {
+row.style.opacity = "0";
+row.style.transform = "translateX(-15px)";
+row.style.transition = "all 0.2s ease-out";
+}
+saveSupplements(getSupplements().filter(item => item.id !== id));
+const remaining = getSupplements();
+if (selectedSupplementId === id) {
+selectedSupplementId = remaining[0]?.id || "";
+}
+saveCalendarState();
+setTimeout(renderSupplementTracker, 200);
+});
+});
+const add = () => {
+const input = overlay.querySelector("#newSupplementName");
+const name = input?.value.trim();
+if (!name) return;
+const items = getSupplements();
+const newItem = {
+id: ${Date.now()}-${Math.random().toString(16).slice(2)},
+name,
+taken: []
+};
+items.push(newItem);
+saveSupplements(items);
+selectedSupplementId = newItem.id;
+saveCalendarState();
+window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+renderSupplementTracker();
+};
+overlay.querySelector("#addSupplementButton")?.addEventListener("click", () => {
+setTimeout(add, 60);
+});
+overlay.querySelector("#newSupplementName")?.addEventListener("keydown", event => {
+if (event.key === "Enter") {
+add();
+}
+});
+}
+function ensureTrackerCards() {
+const diary = document.getElementById("quickDiaryButton");
+if (!diary || document.getElementById("supplementsTrackerButton")) {
+return;
+}
 const wrap = document.createElement("div");
 wrap.className = "home-trackers";
 wrap.innerHTML = `
-          <button
-          class="tracker-card supplements-tracker-card"
-          id="supplementsTrackerButton"
-          type="button"
-          >
-          <span class="tracker-icon">💊</span>
 
-          <span class="tracker-card-content">
-          <strong>календарь приема</strong>
-          <small id="supplementsTrackerSummary">
-          отмечай прием и не потеряй огонек
-          </small>
-          </span>
+💊
 
-          <span
-          class="tracker-card-value"
-          id="supplementsStreak"
-          >
-          0 🔥
-          </span>
-          </button>
+календарь приема
+отмечай прием и не потеряй огонек
 
-          <button
-          class="tracker-card water-tracker-card"
-          id="waterTrackerButton"
-          type="button"
-          >
-          <span class="tracker-icon">💧</span>
+0 🔥
+💧
 
-          <span class="tracker-card-content">
-          <strong>вода</strong>
-          <small id="waterTrackerSummary">
-          0 мл из 2000 мл
-          </small>
-          </span>
+вода
+0 мл из 2000 мл
 
-          <span class="water-mini-bar">
-          <span id="waterMiniProgress"></span>
-          </span>
-          </button>
-          `;
-   
-  diary.insertAdjacentElement("afterend", wrap);
+
+
+
+
+`;
+diary.insertAdjacentElement("afterend", wrap);
 }
-
+/* ==================================================================
+ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+================================================================== */
+function initAppTrackers() {
 ensureTrackerCards();
-
-const supplementsTrackerButton =
-  document.getElementById(
-    "supplementsTrackerButton"
-  );
-
-const waterTrackerButton =
-  document.getElementById("waterTrackerButton");
-
-
-supplementsTrackerButton?.addEventListener(
-  "click",
-  renderSupplementTracker
-);
-
-waterTrackerButton?.addEventListener(
-  "click",
-  renderWaterTracker
-);
-
+document.getElementById("supplementsTrackerButton")?.addEventListener("click", renderSupplementTracker);
 refreshHomeTrackers();
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Загружаем массив веса из памяти
-  let weightHistory = JSON.parse(localStorage.getItem("user_weight_history")) || [];
-
-  const wrapper = document.getElementById("wv2-weight-module-wrapper");
-  const addForm = document.getElementById("wv2-weight-form");
-  const inputWeight = document.getElementById("wv2-weight-input");
-  const saveBtn = document.getElementById("wv2-weight-save");
-  const cancelBtn = document.getElementById("wv2-weight-cancel");
-  const historyListContainer = document.getElementById("weight-history-list");
-
-  // Главная функция отрисовки интерфейса
-  function renderModule() {
-    if (weightHistory.length === 0) {
-      // Экран для нового пользователя
-      historyListContainer.classList.remove("show");
-      wrapper.innerHTML = `
-        <button class="wv2-start-btn" id="wv2-initial-add-btn">
-          <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-          Добавить свой вес
-        </button>
-      `;
-      document.getElementById("wv2-initial-add-btn").addEventListener("click", toggleForm);
-    } else {
-      // Экран с карточкой и расчетом дельты от САМОГО первого веса в массиве [0]
-      const initialWeight = weightHistory[0];
-      const currentWeight = weightHistory[weightHistory.length - 1];
-      const diff = currentWeight - initialWeight;
-      
-      let deltaHTML = "";
-      if (diff > 0) {
-        deltaHTML = `<span class="wv2-current-delta" style="color: #ef4444; display: flex; align-items: center; gap: 4px;"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +${diff.toFixed(1)} кг за всё время</span>`;
-      } else if (diff < 0) {
-        deltaHTML = `<span class="wv2-current-delta" style="color: #22c55e;">${diff.toFixed(1)} кг за всё время</span>`;
-      } else {
-        deltaHTML = `<span class="wv2-current-delta" style="color: #6b7280;">0.0 кг за всё время</span>`;
-      }
-
-      wrapper.innerHTML = `
-        <div class="wv2-current-card">
-          <div class="wv2-current-left">
-            <span class="wv2-current-label">Текущий вес</span>
-            <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span>
-            ${deltaHTML}
-            <button type="button" class="wv2-history-jump" id="history-toggle-btn">
-              История веса (${weightHistory.length}) 
-              <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
-            </button>
-          </div>
-          <button class="wv2-add-btn" id="wv2-regular-add-btn">
-            <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-          </button>
-        </div>
-      `;
-
-      document.getElementById("wv2-regular-add-btn").addEventListener("click", toggleForm);
-      document.getElementById("history-toggle-btn").addEventListener("click", toggleHistory);
-      
-      // Если вкладка истории была открыта до этого, перерендерим её содержимое
-      if (historyListContainer.classList.contains("show")) {
-        buildHistoryList();
-      }
-    }
-  }
-
-  // Функция создания списка истории с кнопками удаления
-  function buildHistoryList() {
-    historyListContainer.innerHTML = "";
-    
-    // Создаем элементы в обратном порядке (новые сверху)
-    for (let i = weightHistory.length - 1; i >= 0; i--) {
-      const item = document.createElement("div");
-      item.className = "wv2-history-item";
-      item.innerHTML = `
-        <div class="wv2-history-info">
-          <span style="color: #6b7280;">Запись #${i + 1}</span>
-          <strong>${weightHistory[i].toFixed(1)} кг</strong>
-        </div>
-        <button class="wv2-delete-weight-btn" data-index="${i}" title="Удалить запись">&times;</button>
-      `;
-      historyListContainer.appendChild(item);
-    }
-
-    // Вешаем слушатели клика на все крестики удаления
-    const deleteButtons = historyListContainer.querySelectorAll(".wv2-delete-weight-btn");
-    deleteButtons.forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        const indexToRemove = parseInt(e.target.getAttribute("data-index"));
-        
-        // Удаляем элемент из массива по его реальному индексу
-        weightHistory.splice(indexToRemove, 1);
-        
-        // Перезаписываем память LocalStorage
-        localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
-        
-        // Перерисовываем интерфейс
-        renderModule();
-      });
-    });
-  }
-
-  function toggleForm() {
-    addForm.classList.toggle("show");
-    const regularBtn = document.getElementById("wv2-regular-add-btn");
-    if (regularBtn) {
-      const svg = regularBtn.querySelector("svg");
-      if (svg) {
-        svg.style.transition = "transform 0.3s ease";
-        svg.style.transform = addForm.classList.contains("show") ? "rotate(45deg)" : "none";
-      }
-    }
-    if (addForm.classList.contains("show")) {
-      inputWeight.focus();
-    }
-  }
-
-  function closeForm() {
-    inputWeight.value = "";
-    saveBtn.setAttribute("disabled", "true");
-    addForm.classList.remove("show");
-    const regularBtn = document.getElementById("wv2-regular-add-btn");
-    if (regularBtn && regularBtn.querySelector("svg")) {
-      regularBtn.querySelector("svg").style.transform = "none";
-    }
-  }
-
-  function toggleHistory() {
-    if (!historyListContainer.classList.contains("show")) {
-      buildHistoryList();
-      historyListContainer.classList.add("show");
-    } else {
-      historyListContainer.classList.remove("show");
-    }
-
-    const toggleBtn = document.getElementById("history-toggle-btn");
-    const arrow = toggleBtn.querySelector(".lucide-chevron-down");
-    if (arrow) {
-      arrow.style.transition = "transform 0.3s ease";
-      arrow.style.transform = historyListContainer.classList.contains("show") ? "rotate(180deg)" : "none";
-    }
-  }
-
-  inputWeight.addEventListener("input", (e) => {
-    const value = e.target.value.trim().replace(",", ".");
-    if (value !== "" && !isNaN(value) && parseFloat(value) > 0) {
-      saveBtn.removeAttribute("disabled");
-    } else {
-      saveBtn.setAttribute("disabled", "true");
-    }
-  });
-
-  saveBtn.addEventListener("click", () => {
-    const newWeight = parseFloat(inputWeight.value.trim().replace(",", "."));
-    if (newWeight) {
-      weightHistory.push(newWeight);
-      localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
-      closeForm();
-      renderModule();
-    }
-  });
-
-  cancelBtn.addEventListener("click", closeForm);
-
-  // Старт работы
-  renderModule();
+/* --- МОДУЛЬ ВЕСА --- */
+let weightHistory = JSON.parse(localStorage.getItem("user_weight_history")) || [];
+const wrapper = document.getElementById("wv2-weight-module-wrapper");
+const addForm = document.getElementById("wv2-weight-form");
+const inputWeight = document.getElementById("wv2-weight-input");
+const saveBtn = document.getElementById("wv2-weight-save");
+const cancelBtn = document.getElementById("wv2-weight-cancel");
+const historyListContainer = document.getElementById("weight-history-list");
+if (wrapper && addForm && inputWeight && saveBtn && cancelBtn && historyListContainer) {
+function renderModule() {
+if (weightHistory.length === 0) {
+historyListContainer.classList.remove("show");
+wrapper.innerHTML = <button class="wv2-start-btn" id="wv2-initial-add-btn"> <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свой вес </button>;
+document.getElementById("wv2-initial-add-btn").addEventListener("click", toggleForm);
+} else {
+const initialWeight = weightHistory[0];
+const currentWeight = weightHistory[weightHistory.length - 1];
+const diff = currentWeight - initialWeight;
+let deltaHTML = "";
+if (diff > 0) {
+deltaHTML = <span class="wv2-current-delta" style="color: #ef4444; display: flex; align-items: center; gap: 4px;"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +${diff.toFixed(1)} кг за всё время</span>;
+} else if (diff < 0) {
+deltaHTML = <span class="wv2-current-delta" style="color: #22c55e;">${diff.toFixed(1)} кг за всё время</span>;
+} else {
+deltaHTML = <span class="wv2-current-delta" style="color: #6b7280;">0.0 кг за всё время</span>;
+}
+wrapper.innerHTML = <div class="wv2-current-card"> <div class="wv2-current-left"> <span class="wv2-current-label">Текущий вес</span> <span class="wv2-current-value">${currentWeight.toFixed(1)} кг</span> ${deltaHTML} <button type="button" class="wv2-history-jump" id="history-toggle-btn"> История веса (${weightHistory.length})  <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg> </button> </div> <button class="wv2-add-btn" id="wv2-regular-add-btn"> <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> </button> </div>;
+document.getElementById("wv2-regular-add-btn").addEventListener("click", toggleForm);
+document.getElementById("history-toggle-btn").addEventListener("click", toggleHistory);
+if (historyListContainer.classList.contains("show")) {
+buildHistoryList();
+}
+}
+}
+function buildHistoryList() {
+historyListContainer.innerHTML = "";
+for (let i = weightHistory.length - 1; i >= 0; i--) {
+const item = document.createElement("div");
+item.className = "wv2-history-item";
+item.innerHTML = <div class="wv2-history-info"> <span style="color: #6b7280;">Запись #${i + 1}</span> <strong>${weightHistory[i].toFixed(1)} кг</strong> </div> <button class="wv2-delete-weight-btn" data-index="${i}" title="Удалить запись">&times;</button>;
+historyListContainer.appendChild(item);
+}
+historyListContainer.querySelectorAll(".wv2-delete-weight-btn").forEach(btn => {
+btn.addEventListener("click", e => {
+const indexToRemove = parseInt(e.target.getAttribute("data-index"));
+weightHistory.splice(indexToRemove, 1);
+localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
+renderModule();
 });
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Загружаем массив истории замеров из LocalStorage
-  let measurementsHistory = JSON.parse(localStorage.getItem("user_measurements_history")) || [];
-
-  const wrapper = document.getElementById("wv2-measurements-module-wrapper");
-  const form = document.getElementById("wv2-measurements-form");
-  const saveBtn = document.getElementById("wv2-measurements-save");
-  const cancelBtn = document.getElementById("wv2-measurements-cancel");
-  const inputs = form.querySelectorAll("input[data-prop]");
-
-  // Форматирование текущей даты (например, "26 окт.")
-  function getFormattedDate() {
-    const months = ["янв.", "февр.", "мар.", "апр.", "май", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."];
-    const d = new Date();
-    return `${d.getDate()} ${months[d.getMonth()]}`;
-  }
-
-  // Главная функция рендеринга интерфейса замеров
-  function renderMeasurementsModule() {
-    if (measurementsHistory.length === 0) {
-      // ИНТЕРФЕЙС ДЛЯ НОВОГО ПОЛЬЗОВАТЕЛЯ
-      wrapper.innerHTML = `
-        <button class="measurements-start-btn" id="wv2-measurements-start-btn">
-          <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-          Добавить свои замеры
-        </button>
-      `;
-      document.getElementById("wv2-measurements-start-btn").addEventListener("click", toggleMeasurementsForm);
-    } else {
-      // ИНТЕРФЕЙС КАРТОЧКИ С ДАННЫМИ
-      const latest = measurementsHistory[measurementsHistory.length - 1];
-      
-      // Генерируем строки истории замеров
-      let historyRowsHTML = "";
-      for (let i = measurementsHistory.length - 1; i >= 0; i--) {
-        const entry = measurementsHistory[i];
-        historyRowsHTML += `
-          <div class="measurements-history-row">
-            <span class="measurements-history-date">${entry.date}</span>
-            <span class="measurements-history-vals">шея ${entry.neck || '-'} · грудь ${entry.chest || '-'} · талия ${entry.waist || '-'} · бёдра ${entry.hips || '-'} · бедро ${entry.thigh || '-'} · рука ${entry.bicep || '-'}</span>
-            <button class="wv2-delete-btn" data-index="${i}" aria-label="Удалить замер">
-              <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </button>
-          </div>
-        `;
-      }
-
-      wrapper.innerHTML = `
-        <div class="stat-card-v2 measurements-card">
-          <div class="measurements-head">
-            <div class="measurements-title">
-              <span>Замеры</span>
-            </div>
-            <button class="measurements-add" id="wv2-measurements-reg-btn">
-              <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-              <span>Добавить</span>
-            </button>
-          </div>
-          <div class="measurements-grid">
-            <div class="measurements-cell"><span class="measurements-cell-label">Шея</span><span class="measurements-cell-value">${latest.neck ? latest.neck + ' см' : '-'}</span></div>
-            <div class="measurements-cell"><span class="measurements-cell-label">Грудь</span><span class="measurements-cell-value">${latest.chest ? latest.chest + ' см' : '-'}</span></div>
-            <div class="measurements-cell"><span class="measurements-cell-label">Талия</span><span class="measurements-cell-value">${latest.waist ? latest.waist + ' см' : '-'}</span></div>
-            <div class="measurements-cell"><span class="measurements-cell-label">Бёдра</span><span class="measurements-cell-value">${latest.hips ? latest.hips + ' см' : '-'}</span></div>
-            <div class="measurements-cell"><span class="measurements-cell-label">Бедро</span><span class="measurements-cell-value">${latest.thigh ? latest.thigh + ' см' : '-'}</span></div>
-            <div class="measurements-cell"><span class="measurements-cell-label">Рука</span><span class="measurements-cell-value">${latest.bicep ? latest.bicep + ' см' : '-'}</span></div>
-          </div>
-          <div class="measurements-date">Последний замер: ${latest.date}</div>
-          <div class="measurements-history">
-            <div class="measurements-history-title">История замеров</div>
-            ${historyRowsHTML}
-          </div>
-        </div>
-      `;
-
-      // Навешиваем события на динамические кнопки управления карточки
-      document.getElementById("wv2-measurements-reg-btn").addEventListener("click", toggleMeasurementsForm);
-      
-      // Навешиваем события удаления на все корзины
-      wrapper.querySelectorAll(".wv2-delete-btn").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const btnTarget = e.target.closest(".wv2-delete-btn");
-          const indexToRemove = parseInt(btnTarget.getAttribute("data-index"));
-          
-          measurementsHistory.splice(indexToRemove, 1);
-          localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
-          renderMeasurementsModule();
-        });
-      });
-    }
-  }
-
-  // Открытие / скрытие формы
-  function toggleMeasurementsForm() {
-    form.classList.toggle("show");
-    
-    const regBtn = document.getElementById("wv2-measurements-reg-btn");
-    if (regBtn) {
-      const svg = regBtn.querySelector("svg");
-      if (svg) {
-        svg.style.transition = "transform 0.3s ease";
-        svg.style.transform = form.classList.contains("show") ? "rotate(45deg)" : "none";
-      }
-    }
-  }
-
-  // Закрытие формы и очистка инпутов
-  function closeMeasurementsForm() {
-    inputs.forEach(input => input.value = "");
-    form.querySelector("input[data-prop='fat']").value = "";
-    saveBtn.setAttribute("disabled", "true");
-    form.classList.remove("show");
-
-    const regBtn = document.getElementById("wv2-measurements-reg-btn");
-    if (regBtn && regBtn.querySelector("svg")) {
-      regBtn.querySelector("svg").style.transform = "none";
-    }
-  }
-
-  // Валидация: Кнопка сохранения активна, если введен хотя бы один параметр
-  form.addEventListener("input", () => {
-    let hasValue = false;
-    inputs.forEach(input => {
-      if (input.value.trim() !== "") hasValue = true;
-    });
-    
-    if (hasValue) {
-      saveBtn.removeAttribute("disabled");
-    } else {
-      saveBtn.setAttribute("disabled", "true");
-    }
-  });
-
-  // Логика кнопки "Сохранить"
-  saveBtn.addEventListener("click", () => {
-    const newRecord = {
-      date: getFormattedDate(),
-      neck: form.querySelector("input[data-prop='neck']").value.trim(),
-      chest: form.querySelector("input[data-prop='chest']").value.trim(),
-      waist: form.querySelector("input[data-prop='waist']").value.trim(),
-      hips: form.querySelector("input[data-prop='hips']").value.trim(),
-      thigh: form.querySelector("input[data-prop='thigh']").value.trim(),
-      bicep: form.querySelector("input[data-prop='bicep']").value.trim(),
-      fat: form.querySelector("input[data-prop='fat']").value.trim()
-    };
-
-    measurementsHistory.push(newRecord);
-    localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
-    
-    closeMeasurementsForm();
-    renderMeasurementsModule();
-  });
-
-  // Кнопка "Отмена"
-  cancelBtn.addEventListener("click", closeMeasurementsForm);
-
-  // Инициализация при первой загрузке экрана
-  renderMeasurementsModule();
 });
+}
+function toggleForm() {
+addForm.classList.toggle("show");
+const regularBtn = document.getElementById("wv2-regular-add-btn");
+if (regularBtn) {
+const svg = regularBtn.querySelector("svg");
+if (svg) {
+svg.style.transition = "transform 0.3s ease";
+svg.style.transform = addForm.classList.contains("show") ? "rotate(45deg)" : "none";
+}
+}
+if (addForm.classList.contains("show")) inputWeight.focus();
+}
+function closeForm() {
+inputWeight.value = "";
+saveBtn.setAttribute("disabled", "true");
+addForm.classList.remove("show");
+const regularBtn = document.getElementById("wv2-regular-add-btn");
+if (regularBtn?.querySelector("svg")) {
+regularBtn.querySelector("svg").style.transform = "none";
+}
+}
+function toggleHistory() {
+if (!historyListContainer.classList.contains("show")) {
+buildHistoryList();
+historyListContainer.classList.add("show");
+} else {
+historyListContainer.classList.remove("show");
+}
+const toggleBtn = document.getElementById("history-toggle-btn");
+const arrow = toggleBtn?.querySelector(".lucide-chevron-down");
+if (arrow) {
+arrow.style.transition = "transform 0.3s ease";
+arrow.style.transform = historyListContainer.classList.contains("show") ? "rotate(180deg)" : "none";
+}
+}
+inputWeight.addEventListener("input", e => {
+const value = e.target.value.trim().replace(",", ".");
+if (value !== "" && !isNaN(value) && parseFloat(value) > 0) {
+saveBtn.removeAttribute("disabled");
+} else {
+saveBtn.setAttribute("disabled", "true");
+}
+});
+saveBtn.addEventListener("click", () => {
+const newWeight = parseFloat(inputWeight.value.trim().replace(",", "."));
+if (newWeight) {
+weightHistory.push(newWeight);
+localStorage.setItem("user_weight_history", JSON.stringify(weightHistory));
+closeForm();
+renderModule();
+}
+});
+cancelBtn.addEventListener("click", closeForm);
+renderModule();
+}
+/* --- МОДУЛЬ ЗАМЕРОВ --- */
+let measurementsHistory = JSON.parse(localStorage.getItem("user_measurements_history")) || [];
+const mWrapper = document.getElementById("wv2-measurements-module-wrapper");
+const mForm = document.getElementById("wv2-measurements-form");
+const mSaveBtn = document.getElementById("wv2-measurements-save");
+const mCancelBtn = document.getElementById("wv2-measurements-cancel");
+if (mWrapper && mForm && mSaveBtn && mCancelBtn) {
+const mInputs = mForm.querySelectorAll("input[data-prop]");
+function getFormattedDate() {
+const months = ["янв.", "февр.", "мар.", "апр.", "май", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."];
+const d = new Date();
+return ${d.getDate()} ${months[d.getMonth()]};
+}
+function renderMeasurementsModule() {
+if (measurementsHistory.length === 0) {
+mWrapper.innerHTML = <button class="measurements-start-btn" id="wv2-measurements-start-btn"> <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Добавить свои замеры </button>;
+document.getElementById("wv2-measurements-start-btn").addEventListener("click", toggleMeasurementsForm);
+} else {
+const latest = measurementsHistory[measurementsHistory.length - 1];
+let historyRowsHTML = "";
+for (let i = measurementsHistory.length - 1; i >= 0; i--) {
+const entry = measurementsHistory[i];
+historyRowsHTML += <div class="measurements-history-row"> <span class="measurements-history-date">${entry.date}</span> <span class="measurements-history-vals">шея ${entry.neck || "-"} · грудь ${entry.chest || "-"} · талия ${entry.waist || "-"} · бёдра ${entry.hips || "-"} · бедро ${entry.thigh || "-"} · рука ${entry.bicep || "-"}</span> <button class="wv2-delete-btn" data-index="${i}" aria-label="Удалить замер"> <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> </button> </div>;
+}
+mWrapper.innerHTML = <div class="stat-card-v2 measurements-card"> <div class="measurements-head"> <div class="measurements-title"> <span>Замеры</span> </div> <button class="measurements-add" id="wv2-measurements-reg-btn"> <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> <span>Добавить</span> </button> </div> <div class="measurements-grid"> <div class="measurements-cell"><span class="measurements-cell-label">Шея</span><span class="measurements-cell-value">${latest.neck ? latest.neck + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Грудь</span><span class="measurements-cell-value">${latest.chest ? latest.chest + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Талия</span><span class="measurements-cell-value">${latest.waist ? latest.waist + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Бёдра</span><span class="measurements-cell-value">${latest.hips ? latest.hips + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Бедро</span><span class="measurements-cell-value">${latest.thigh ? latest.thigh + " см" : "-"}</span></div> <div class="measurements-cell"><span class="measurements-cell-label">Рука</span><span class="measurements-cell-value">${latest.bicep ? latest.bicep + " см" : "-"}</span></div> </div> <div class="measurements-date">Последний замер: ${latest.date}</div> <div class="measurements-history"> <div class="measurements-history-title">История замеров</div> ${historyRowsHTML} </div> </div>;
+document.getElementById("wv2-measurements-reg-btn").addEventListener("click", toggleMeasurementsForm);
+mWrapper.querySelectorAll(".wv2-delete-btn").forEach(btn => {
+btn.addEventListener("click", e => {
+const btnTarget = e.target.closest(".wv2-delete-btn");
+const indexToRemove = parseInt(btnTarget.getAttribute("data-index"));
+measurementsHistory.splice(indexToRemove, 1);
+localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
+renderMeasurementsModule();
+});
+});
+}
+}
+function toggleMeasurementsForm() {
+mForm.classList.toggle("show");
+const regBtn = document.getElementById("wv2-measurements-reg-btn");
+if (regBtn) {
+const svg = regBtn.querySelector("svg");
+if (svg) {
+svg.style.transition = "transform 0.3s ease";
+svg.style.transform = mForm.classList.contains("show") ? "rotate(45deg)" : "none";
+}
+}
+}
+function closeMeasurementsForm() {
+mInputs.forEach(input => (input.value = ""));
+const fatInput = mForm.querySelector("input[data-prop='fat']");
+if (fatInput) fatInput.value = "";
+mSaveBtn.setAttribute("disabled", "true");
+mForm.classList.remove("show");
+const regBtn = document.getElementById("wv2-measurements-reg-btn");
+if (regBtn?.querySelector("svg")) {
+regBtn.querySelector("svg").style.transform = "none";
+}
+}
+mForm.addEventListener("input", () => {
+let hasValue = false;
+mInputs.forEach(input => {
+if (input.value.trim() !== "") hasValue = true;
+});
+if (hasValue) {
+mSaveBtn.removeAttribute("disabled");
+} else {
+mSaveBtn.setAttribute("disabled", "true");
+}
+});
+mSaveBtn.addEventListener("click", () => {
+const newRecord = {
+date: getFormattedDate(),
+neck: mForm.querySelector("input[data-prop='neck']")?.value.trim() || "",
+chest: mForm.querySelector("input[data-prop='chest']")?.value.trim() || "",
+waist: mForm.querySelector("input[data-prop='waist']")?.value.trim() || "",
+hips: mForm.querySelector("input[data-prop='hips']")?.value.trim() || "",
+thigh: mForm.querySelector("input[data-prop='thigh']")?.value.trim() || "",
+bicep: mForm.querySelector("input[data-prop='bicep']")?.value.trim() || "",
+fat: mForm.querySelector("input[data-prop='fat']")?.value.trim() || ""
+};
+measurementsHistory.push(newRecord);
+localStorage.setItem("user_measurements_history", JSON.stringify(measurementsHistory));
+closeMeasurementsForm();
+renderMeasurementsModule();
+});
+mCancelBtn.addEventListener("click", closeMeasurementsForm);
+renderMeasurementsModule();
+}
+}
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initAppTrackers);
+} else {
+initAppTrackers();
+}
